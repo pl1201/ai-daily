@@ -1,0 +1,68 @@
+# CLAUDE.md – quy ước cho Claude Code trong repo này
+
+Đặc tả đầy đủ ở [SPEC.md](SPEC.md). Thiết kế ở [docs/](docs/). File này là bản rút gọn để làm việc đúng.
+
+## Dự án là gì
+
+"Học mỗi ngày": site tĩnh tự cập nhật mỗi sáng (tin dev/AI, repo mới, paper, một bài học + quiz + ôn tập SM-2).
+Crawler Python chạy trên GitHub Actions, ghi JSON vào `data/`, Astro build, deploy GitHub Pages.
+Chủ dự án: AI Engineer ở Hà Nội, đọc trên điện thoại. **Giao diện tiếng Việt; tiêu đề bài gốc giữ tiếng Anh.**
+Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
+
+## Lệnh (sẽ có đủ sau Giai đoạn 1; kiểm tra `Makefile` để biết cái nào đã có)
+
+| Lệnh | Việc |
+| --- | --- |
+| `make setup` | Cài Python (uv) và Node deps |
+| `make crawl` | Chạy crawler tạo `data/<hôm nay>.json` (cần mạng) |
+| `make dev` | Chạy site local với dữ liệu mẫu, không cần mạng |
+| `make test` | pytest (không mạng) và test phía site |
+| `make lint` | ruff + kiểm tra front-matter bài học |
+
+Môi trường: Windows 11, Python 3.12, uv, Node 24, make, gh. Dùng đường dẫn `/` hoặc `pathlib`; không viết script chỉ chạy được trên Linux
+nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows → cả hai phải chạy được).
+
+## Cấu trúc
+
+`crawler/` (adapters, pipeline, agent, notify) · `schema/` · `data/` · `archive/` · `lessons/<track>/` · `glossary/` ·
+`site/` (Astro) · `config/` · `tests/` · `docs/` · `.claude/` · `.github/workflows/`. Sơ đồ trong [docs/architecture.md](docs/architecture.md).
+
+## Quy tắc về nguồn dữ liệu
+
+1. **Kiểm tra trước khi dùng.** Thêm hoặc đổi nguồn/dịch vụ: đọc tài liệu *hiện hành*, ghi endpoint, giới hạn, điều khoản và ngày
+   vào [docs/sources.md](docs/sources.md) **trước khi viết code**. Không còn miễn phí hoặc cấm tự động → báo chủ dự án và bỏ.
+2. Không scrape HTML. Không tải/chép toàn văn bài có bản quyền. Luôn link về bài gốc. Không lưu PDF arXiv.
+3. User-Agent ghi tên dự án; tôn trọng rate limit, `Retry-After` và robots.txt; retry có backoff + jitter.
+4. Một nguồn lỗi không làm hỏng cả lần chạy. Chỉ fail khi *tất cả* nguồn lỗi.
+5. Test không gọi mạng; dùng fixture trong `tests/fixtures/`.
+
+## Quy tắc về bài học
+
+- Mọi khẳng định có nguồn; `sources` trong front-matter là bắt buộc (≥ 1, ưu tiên tài liệu chính thức).
+- Không tự bịa. Không chắc thì ghi "chưa rõ", đừng đoán.
+- Template 8 mục ở SPEC mục 9; đọc 8–12 phút; bỏ qua kiến thức quá cơ bản, đi vào ứng dụng và bản chất.
+- Ví dụ code phải chạy được trên CPU hoặc GPU ≤ 8 GB VRAM.
+- "Đọc thêm": tài liệu chính thức trước, rồi paper **mới nhất xếp trước**.
+- `lesson-writer` luôn để `status: draft`. Chỉ chủ dự án chuyển sang `reviewed`.
+
+## Những việc KHÔNG được làm
+
+- Không commit secret (`.env`, token). Thêm biến mới thì cập nhật `.env.example`. Repo là public.
+- Không thêm backend, database, đăng nhập, dịch vụ trả phí hoặc thứ gì cần thẻ.
+- Không gọi GitHub Models (đã ngừng, xem ADR-0002).
+- Không đổi quyết định đã ghi ADR mà không tạo ADR mới và hỏi chủ dự án.
+- Không đánh dấu bài `reviewed`; không xóa nhãn "Bản nháp".
+- Không viết code trước khi tài liệu liên quan của giai đoạn đó được cập nhật.
+- Không để workflow commit dữ liệu hỏng schema.
+
+## Cách làm việc
+
+- Làm theo giai đoạn (SPEC mục 14). Cuối mỗi giai đoạn: chạy test, cập nhật docs liên quan và `CHANGELOG.md`, commit, rồi tóm tắt:
+  đã làm gì, cách tự kiểm tra, rủi ro còn lại.
+- Quyết định có nhiều hướng thì hỏi; quyết định đã chốt thì ghi `docs/decisions/ADR-NNNN-*.md`.
+- Commit nhỏ, thông điệp tiếng Anh dạng `phase1: add hackernews adapter`.
+- Khi đổi code, cập nhật cột "File" trong [docs/flows.md](docs/flows.md).
+
+## Trạng thái hiện tại
+
+Giai đoạn 0 (thiết kế) xong; xem [CHANGELOG.md](CHANGELOG.md).

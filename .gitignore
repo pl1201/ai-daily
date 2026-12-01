@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# node / astro
+node_modules/
+site/dist/
+site/.astro/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
