@@ -34,11 +34,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Gộp dữ liệu cũ hơn 90 ngày vào archive/
+        run: uv run python -m crawler.archive
+
       - name: Commit dữ liệu
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data archive
           if git diff --cached --quiet; then
             echo "Không có thay đổi dữ liệu."
             exit 0
@@ -88,3 +91,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  notify:
+    # Tùy chọn: chỉ gửi khi đã cấu hình secret TELEGRAM_BOT_TOKEN và TELEGRAM_CHAT_ID.
+    # Lỗi ở đây không làm workflow thất bại (script luôn thoát mã 0).
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      - name: Gửi tin Telegram
+        run: uv run python -m crawler.notify
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

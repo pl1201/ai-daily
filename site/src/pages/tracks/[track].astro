@@ -54,7 +54,7 @@ const hasEdges = lines.some((l) => l.includes("-->") || l.includes("-.->"));
 ---
 
 <Base title={TRACK_LABEL[track] ?? track}>
-  <p class="crumbs"><a href={baseUrl("/tracks")}>Lộ trình</a> ›</p>
+  <p class="crumbs"><a href={baseUrl("/tracks")}>Lộ trình</a> <span aria-hidden="true">›</span></p>
   <header class="page-head">
     <h1>{TRACK_LABEL[track] ?? track}</h1>
     <p class="sub">{lessons.length} bài · {lessons.reduce((n, l) => n + l.data.est_minutes, 0)} phút</p>

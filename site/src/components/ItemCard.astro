@@ -19,9 +19,17 @@ if (showDelta && m.stars_delta) facts.push(`+${m.stars_delta} sao so với hôm 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<article class="card" data-id={item.id}>
+<article
+  class="card item"
+  data-item
+  data-id={item.id}
+  data-title={item.title}
+  data-url={item.url}
+  data-source={sourceLabel(item.source)}
+  tabindex="-1"
+>
   <h3>
-    <a href={item.url} target="_blank" rel="noopener noreferrer">{item.title}</a>
+    <a href={item.url} target="_blank" rel="noopener noreferrer" data-item-link>{item.title}</a>
   </h3>
   <p class="meta">
     <span class="badge">{sourceLabel(item.source)}</span>
@@ -50,4 +58,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </ul>
     )
   }
+  <div class="item-actions" role="group" aria-label="Thao tác">
+    <button type="button" class="chip" data-act="save" aria-pressed="false">Lưu</button>
+    <button type="button" class="chip" data-act="read" aria-pressed="false">Đã đọc</button>
+  </div>
 </article>

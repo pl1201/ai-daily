@@ -14,10 +14,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <form novalidate>
     {
       quiz.map((item, i) => (
-        <fieldset data-index={i}>
-          <legend>
+        <div class="q" role="radiogroup" aria-labelledby={`q${i}-label`} data-index={i}>
+          <p class="qtext" id={`q${i}-label`}>
             <span class="qno">Câu {i + 1}.</span> {item.q}
-          </legend>
+          </p>
           {item.options.map((opt, j) => (
             <label class="opt">
               <input type="radio" name={`q${i}`} value={j} required />
@@ -25,7 +25,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             </label>
           ))}
           <p class="explain" hidden></p>
-        </fieldset>
+        </div>
       ))
     }
     <div class="quiz-actions">
@@ -72,7 +72,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         return;
       }
       answers.forEach((a) => {
-        const fs = form.querySelector<HTMLElement>(`fieldset[data-index="${a.index}"]`)!;
+        const fs = form.querySelector<HTMLElement>(`.q[data-index="${a.index}"]`)!;
         fs.classList.toggle("correct", a.correct);
         fs.classList.toggle("wrong", !a.correct);
         fs.querySelectorAll<HTMLElement>(".opt").forEach((lab, j) => lab.classList.toggle("is-answer", j === data[a.index].answer));
@@ -92,7 +92,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     retry.addEventListener("click", () => {
       form.reset();
       form.querySelectorAll(".explain").forEach((el) => ((el as HTMLElement).hidden = true));
-      form.querySelectorAll("fieldset").forEach((fs) => fs.classList.remove("correct", "wrong"));
+      form.querySelectorAll(".q").forEach((fs) => fs.classList.remove("correct", "wrong"));
       form.querySelectorAll(".opt").forEach((l) => l.classList.remove("is-answer"));
       result.textContent = "";
       setLocked(false);

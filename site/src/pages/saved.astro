@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import { baseUrl } from "../lib/content";
+---
+
+<Base title="Đã lưu" search={false}>
+  <header class="page-head">
+    <h1>Đã lưu</h1>
+    <p class="sub" id="saved-count" role="status">Đang tải…</p>
+  </header>
+  <noscript><p class="notice">Danh sách đã lưu nằm trong trình duyệt nên cần JavaScript.</p></noscript>
+  <div id="saved-list"></div>
+  <p class="muted">Muốn mang sang thiết bị khác? Vào <a href={baseUrl("/settings")}>Cài đặt</a> để xuất/nhập tệp JSON.</p>
+</Base>
+
+<script>
+  import { load, save } from "../lib/state.ts";
+
+  const list = document.getElementById("saved-list")!;
+  const count = document.getElementById("saved-count")!;
+
+  function render() {
+    const state = load();
+    const entries = Object.entries(state.saved).sort(([, a], [, b]) => b.saved_at.localeCompare(a.saved_at));
+    count.textContent = entries.length ? `${entries.length} mục` : "Chưa lưu mục nào. Nhấn nút Lưu (hoặc phím s) trên một tin.";
+    list.replaceChildren(
+      ...entries.map(([id, entry]) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const h = document.createElement("h3");
+        const a = Object.assign(document.createElement("a"), {
+          href: entry.snapshot.url,
+          textContent: entry.snapshot.title,
+          target: "_blank",
+          rel: "noopener noreferrer",
+        });
+        h.append(a);
+        const meta = document.createElement("p");
+        meta.className = "meta";
+        meta.textContent = `${entry.snapshot.source} · lưu ${entry.saved_at}`;
+        const rm = Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: "Bỏ lưu" });
+        rm.addEventListener("click", () => {
+          const s = load();
+          const { [id]: _removed, ...rest } = s.saved;
+          save({ ...s, saved: rest });
+          render();
+        });
+        card.append(h, meta, rm);
+        return card;
+      }),
+    );
+  }
+  render();
+</script>

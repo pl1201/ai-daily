@@ -3,9 +3,14 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description?: string;
+  /** false: loại trang khỏi chỉ mục tìm kiếm (Pagefind). */
+  search?: boolean;
 }
-const { title, description = "Tin dev và AI, repo mới, paper mới và một bài học mỗi ngày." } =
-  Astro.props;
+const {
+  title,
+  description = "Tin dev và AI, repo mới, paper mới và một bài học mỗi ngày.",
+  search = true,
+} = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = Astro.url.pathname.replace(/\/$/, "");
 const is = (p: string) => path === `${base}${p}` || path.startsWith(`${base}${p}/`);
@@ -14,8 +19,16 @@ const nav = [
   { href: `${base}/lesson`, label: "Bài học", active: is("/lesson") },
   { href: `${base}/review`, label: "Ôn tập", active: is("/review") },
   { href: `${base}/tracks`, label: "Lộ trình", active: is("/tracks") },
-  { href: `${base}/glossary`, label: "Thuật ngữ", active: is("/glossary") },
-  { href: `${base}/status`, label: "Trạng thái", active: is("/status") },
+  { href: `${base}/saved`, label: "Đã lưu", active: is("/saved") },
+  { href: `${base}/search`, label: "Tìm", active: is("/search"), search: true },
+];
+const footerLinks = [
+  { href: `${base}/start`, label: "Bắt đầu" },
+  { href: `${base}/archive`, label: "Lưu trữ" },
+  { href: `${base}/glossary`, label: "Thuật ngữ" },
+  { href: `${base}/settings`, label: "Cài đặt" },
+  { href: `${base}/status`, label: "Trạng thái" },
+  { href: `${base}/rss.xml`, label: "RSS" },
 ];
 ---
 
@@ -23,9 +36,16 @@ const nav = [
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0b5cad" />
+    <link rel="manifest" href={`${base}/manifest.webmanifest`} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={`${base}/icons/apple-touch-icon.png`} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Học mỗi ngày" />
+    <link rel="alternate" type="application/rss+xml" title="Học mỗi ngày" href={`${base}/rss.xml`} />
     <title>{title} · Học mỗi ngày</title>
     <script is:inline>
       // Áp dụng giao diện đã chọn trước khi vẽ để không bị nháy. Lỗi storage thì bỏ qua.
@@ -37,6 +57,7 @@ const nav = [
     </script>
   </head>
   <body>
+    <a class="skip" href="#main">Bỏ qua điều hướng</a>
     <header class="site-header">
       <div class="top">
         <a class="brand" href={`${base}/`}>Học mỗi ngày</a>
@@ -45,22 +66,26 @@ const nav = [
       <nav aria-label="Chính">
         {
           nav.map((n) => (
-            <a href={n.href} aria-current={n.active ? "page" : undefined}>
+            <a href={n.href} aria-current={n.active ? "page" : undefined} data-search-link={n.search ? "" : undefined}>
               {n.label}
             </a>
           ))
         }
       </nav>
     </header>
-    <main>
+    <main id="main" data-pagefind-body={search ? "" : undefined}>
       <slot />
     </main>
     <footer class="site-footer">
+      <p class="footer-links">
+        {footerLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      </p>
       <p>
         Tự động cập nhật mỗi sáng. Mọi tin đều link về bài gốc; tóm tắt lấy từ mô tả của nguồn.
         Bài học đánh dấu "Bản nháp" chưa được duyệt.
       </p>
     </footer>
+    <div id="offline-banner" role="status" hidden>Bạn đang offline. Nội dung đã xem vẫn đọc được.</div>
     <script>
       import { load } from "../lib/state.ts";
       import { todayVN } from "../lib/schedule.ts";
@@ -71,6 +96,32 @@ const nav = [
       if (el && n > 0) {
         el.textContent = `🔥 ${n} ngày`;
         el.hidden = false;
+      }
+
+      // Báo trạng thái offline.
+      const banner = document.getElementById("offline-banner")!;
+      const sync = () => (banner.hidden = navigator.onLine);
+      addEventListener("online", sync);
+      addEventListener("offline", sync);
+      sync();
+
+      // PWA: đăng ký service worker và yêu cầu nạp sẵn trang cần dùng offline.
+      if ("serviceWorker" in navigator) {
+        const base = document.querySelector<HTMLLinkElement>('link[rel="manifest"]')!.href.replace(/\/manifest\.webmanifest.*$/, "");
+        addEventListener("load", () => {
+          navigator.serviceWorker
+            .register(`${base}/sw.js`)
+            .then(() => navigator.serviceWorker.ready)
+            .then((reg) => {
+              const urls = Array.from(document.querySelectorAll<HTMLElement>("[data-precache]"))
+                .flatMap((e) => (e.dataset.precache ?? "").split(/\s+/))
+                .filter(Boolean);
+              if (urls.length) reg.active?.postMessage({ type: "precache", urls });
+            })
+            .catch(() => {
+              /* không hỗ trợ hoặc bị chặn: site vẫn chạy bình thường, chỉ không có offline */
+            });
+        });
       }
     </script>
   </body>

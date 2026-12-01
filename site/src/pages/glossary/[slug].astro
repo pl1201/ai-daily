@@ -21,7 +21,7 @@ const related = d.related_lessons.map((id) => lessons.find((l) => l.id === id)).
 ---
 
 <Base title={d.term} description={d.definition}>
-  <p class="crumbs"><a href={baseUrl("/glossary")}>Thuật ngữ</a> ›</p>
+  <p class="crumbs"><a href={baseUrl("/glossary")}>Thuật ngữ</a> <span aria-hidden="true">›</span></p>
   <h1>{d.term}</h1>
   {d.aliases.length > 0 && <p class="muted">Còn gọi: {d.aliases.join(", ")}</p>}
   <p class="definition">{d.definition}</p>

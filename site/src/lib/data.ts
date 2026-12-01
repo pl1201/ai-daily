@@ -1,4 +1,4 @@
-// Đọc data/*.json lúc build. Schema: docs/data-schema.md, schema/daily.schema.json.
+// Đọc data/*.json (và archive/*.json) lúc build. Schema: docs/data-schema.md, schema/daily.schema.json.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -40,25 +40,48 @@ export interface DailyData {
 
 interface Index {
   latest: string | null;
-  days: { date: string; items: number; sources_failed: string[] }[];
+  days: { date: string; items: number; sources_failed: string[]; lesson?: string | null }[];
+  archived_months?: string[];
 }
 
 // Chạy từ thư mục site/, nên "../data" là data/ ở gốc repo.
 const dataDir = resolve(process.env.DATA_DIR ?? "../data");
+const archiveDir = resolve(process.env.ARCHIVE_DIR ?? "../archive");
 
-function readJson<T>(file: string): T | null {
-  const path = resolve(dataDir, file);
+function readJson<T>(path: string): T | null {
   return existsSync(path) ? (JSON.parse(readFileSync(path, "utf-8")) as T) : null;
+}
+
+export function loadIndex(): Index {
+  return readJson<Index>(resolve(dataDir, "index.json")) ?? { latest: null, days: [] };
 }
 
 /** Ngày mới nhất, hoặc null khi chưa có dữ liệu (site vẫn build được). */
 export function loadLatest(): DailyData | null {
-  const index = readJson<Index>("index.json");
-  return index?.latest ? readJson<DailyData>(`${index.latest}.json`) : null;
+  const index = loadIndex();
+  return index.latest ? loadDay(index.latest) : null;
 }
 
-export function loadIndex(): Index {
-  return readJson<Index>("index.json") ?? { latest: null, days: [] };
+/** Một ngày cụ thể: ưu tiên data/, rồi archive/YYYY-MM.json. */
+export function loadDay(date: string): DailyData | null {
+  const fresh = readJson<DailyData>(resolve(dataDir, `${date}.json`));
+  if (fresh) return fresh;
+  const bundle = readJson<{ days: Record<string, DailyData> }>(resolve(archiveDir, `${date.slice(0, 7)}.json`));
+  return bundle?.days[date] ?? null;
+}
+
+/** Mọi ngày có thể xem (data/ và archive/), mới nhất trước. */
+export function listAllDays(): { date: string; items: number; archived: boolean }[] {
+  const index = loadIndex();
+  const out = index.days.map((d) => ({ date: d.date, items: d.items, archived: false }));
+  for (const month of index.archived_months ?? []) {
+    const bundle = readJson<{ days: Record<string, DailyData> }>(resolve(archiveDir, `${month}.json`));
+    for (const [date, day] of Object.entries(bundle?.days ?? {})) {
+      const s = day.sections;
+      out.push({ date, items: s.dev_news.length + s.ai_news.length + s.repos.length + s.papers.length, archived: true });
+    }
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export const SOURCE_LABEL: Record<string, string> = {
@@ -85,21 +108,24 @@ export function sourceLabel(source: string): string {
   return SOURCE_LABEL[source] ?? source.replace(/^rss:/, "");
 }
 
-const fmt = new Intl.DateTimeFormat("vi-VN", {
-  dateStyle: "full",
-  timeZone: "Asia/Ho_Chi_Minh",
-});
+const fmt = new Intl.DateTimeFormat("vi-VN", { dateStyle: "full", timeZone: "Asia/Ho_Chi_Minh" });
 
 export function formatDate(iso: string): string {
   return fmt.format(new Date(`${iso}T12:00:00+07:00`));
 }
 
 const fmtTime = new Intl.DateTimeFormat("vi-VN", {
-  dateStyle: "short",
-  timeStyle: "short",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
   timeZone: "Asia/Ho_Chi_Minh",
 });
 
+/** "06:07 03/12/2026" (giờ Việt Nam). */
 export function formatDateTime(iso: string): string {
-  return fmtTime.format(new Date(iso));
+  const p = Object.fromEntries(fmtTime.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return `${p.hour}:${p.minute} ${p.day}/${p.month}/${p.year}`;
 }

@@ -21,3 +21,8 @@ site/.astro/
 Thumbs.db
 .vscode/
 .claude/settings.local.json
+
+# playwright
+site/test-results/
+site/playwright-report/
+site/blob-report/

@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import { baseUrl } from "../lib/content";
+---
+
+<Base title="Đang offline" search={false}>
+  <header class="page-head">
+    <h1>Bạn đang offline</h1>
+    <p class="sub">Trang này chưa được lưu để xem offline.</p>
+  </header>
+  <p>
+    Trang <a href={baseUrl("/")}>Hôm nay</a> và bài học của ngày đã mở trước đó vẫn đọc được khi mất mạng. Khi có mạng lại, hãy tải lại trang.
+  </p>
+</Base>

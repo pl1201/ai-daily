@@ -1,0 +1,53 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="Tìm kiếm" search={false}>
+  <header class="page-head">
+    <h1>Tìm kiếm</h1>
+    <p class="sub">Bài học, thuật ngữ và tin trong các ngày đã lưu trữ. Chạy ngay trong trình duyệt, không gửi gì đi.</p>
+  </header>
+
+  <link rel="stylesheet" href={`${base}/pagefind/pagefind-ui.css`} />
+  <div id="search" data-base={base}></div>
+  <p id="search-missing" class="muted" hidden>
+    Chỉ mục tìm kiếm chưa được tạo. Chạy <code>npm run build</code> (có bước Pagefind) rồi mở bản build bằng <code>npm run preview</code>.
+  </p>
+</Base>
+
+<script>
+  const root = document.getElementById("search")!;
+  const base = root.dataset.base ?? "";
+  const missing = document.getElementById("search-missing")!;
+
+  function start() {
+    // @ts-expect-error PagefindUI do script của Pagefind nạp vào window
+    const ui = new window.PagefindUI({
+      element: "#search",
+      bundlePath: `${base}/pagefind/`,
+      showSubResults: true,
+      showImages: false,
+      autofocus: true,
+      translations: {
+        placeholder: "Tìm bài học, thuật ngữ, tin…",
+        clear_search: "Xóa",
+        load_more: "Xem thêm kết quả",
+        search_label: "Tìm kiếm",
+        filters_label: "Bộ lọc",
+        zero_results: "Không có kết quả cho [SEARCH_TERM]",
+        many_results: "[COUNT] kết quả cho [SEARCH_TERM]",
+        one_result: "[COUNT] kết quả cho [SEARCH_TERM]",
+        searching: "Đang tìm [SEARCH_TERM]…",
+      },
+    });
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+  }
+
+  const script = document.createElement("script");
+  script.src = `${base}/pagefind/pagefind-ui.js`;
+  script.onload = start;
+  script.onerror = () => (missing.hidden = false);
+  document.head.append(script);
+</script>

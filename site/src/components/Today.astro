@@ -1,10 +1,16 @@
 ---
 import ItemCard from "./ItemCard.astro";
 import LessonCard from "./LessonCard.astro";
-import { getLessons, getTerms } from "../lib/content";
-import { formatDate, formatDateTime, loadLatest } from "../lib/data";
+import { baseUrl, getLessons, getTerms } from "../lib/content";
+import { formatDate, formatDateTime, loadLatest, type DailyData } from "../lib/data";
 
-const day = loadLatest();
+interface Props {
+  /** Ngày cần hiển thị; bỏ trống thì lấy ngày mới nhất. */
+  day?: DailyData | null;
+  archive?: boolean;
+}
+const { archive = false } = Astro.props;
+const day = Astro.props.day === undefined ? loadLatest() : Astro.props.day;
 const lessons = await getLessons();
 const terms = await getTerms();
 const labels: Record<string, string> = {
@@ -12,7 +18,6 @@ const labels: Record<string, string> = {
   ...Object.fromEntries(terms.map((t) => [`glossary/${t.id}`, t.data.term])),
 };
 const lesson = day?.lesson_of_the_day ? lessons.find((l) => l.id === day.lesson_of_the_day) : null;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const sections = day
   ? [
       { id: "dev", title: "Tin dev", items: day.sections.dev_news },
@@ -22,6 +27,10 @@ const sections = day
     ]
   : [];
 const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === "failed") : [];
+// Trang cần có sẵn khi offline: bài học của ngày và nội dung ôn tập.
+const precache = [lesson ? baseUrl(`/lesson/${lesson.id}`) : "", baseUrl("/content.json"), baseUrl("/review")]
+  .filter(Boolean)
+  .join(" ");
 ---
 
 {
@@ -35,15 +44,16 @@ const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === 
   ) : (
     <>
       <header class="page-head">
-        <h1>Hôm nay</h1>
+        <h1>{archive ? `Ngày ${day.date}` : "Hôm nay"}</h1>
         <p class="sub">
           {formatDate(day.date)} · cập nhật {formatDateTime(day.generated_at)}
+          {archive && " · bản lưu trữ"}
         </p>
       </header>
 
       {lesson && (
         <section aria-label="Bài học hôm nay">
-          <LessonCard lesson={lesson} heading="Bài học hôm nay" />
+          <LessonCard lesson={lesson} heading={archive ? "Bài học của ngày" : "Bài học hôm nay"} />
         </section>
       )}
 
@@ -57,7 +67,7 @@ const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === 
       {failed.length > 0 && (
         <p class="notice" role="status">
           Hôm nay thiếu dữ liệu từ: {failed.map(([n]) => n).join(", ")}.{" "}
-          <a href={`${base}/status`}>Xem trạng thái</a>
+          <a href={baseUrl("/status")}>Xem trạng thái</a>
         </p>
       )}
 
@@ -83,6 +93,13 @@ const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === 
           )}
         </section>
       ))}
+
+      <p class="muted kbd-hint">Máy tính: nhấn <kbd>?</kbd> để xem phím tắt.</p>
+      {!archive && <div data-precache={precache} hidden />}
     </>
   )
 }
+
+<script>
+  import "../lib/item-actions.ts";
+</script>

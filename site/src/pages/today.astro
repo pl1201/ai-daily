@@ -1,9 +1,10 @@
 ---
 // /today là đường dẫn ngắn cố định (SPEC mục 10); cùng nội dung với trang chủ.
+// Loại khỏi chỉ mục tìm kiếm để không trùng với trang chủ và trang lưu trữ.
 import Base from "../layouts/Base.astro";
 import Today from "../components/Today.astro";
 ---
 
-<Base title="Hôm nay">
+<Base title="Hôm nay" search={false}>
   <Today />
 </Base>

@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+import { TRACKS, TRACK_LABEL } from "../lib/schedule";
+---
+
+<Base title="Cài đặt" search={false}>
+  <header class="page-head">
+    <h1>Cài đặt</h1>
+    <p class="sub">Lưu trong trình duyệt này. Không có tài khoản, không gửi dữ liệu đi đâu.</p>
+  </header>
+  <noscript><p class="notice">Cài đặt cần JavaScript.</p></noscript>
+
+  <section>
+    <h2>Lộ trình ưu tiên</h2>
+    <p class="muted">Bài học hằng ngày sẽ chọn trong các lộ trình bạn đánh dấu (bỏ trống = tất cả).</p>
+    <fieldset class="settings-tracks">
+      <legend class="visually-hidden">Lộ trình ưu tiên</legend>
+      {
+        TRACKS.map((t) => (
+          <label class="opt">
+            <input type="checkbox" name="track" value={t} />
+            <span>{TRACK_LABEL[t]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+  </section>
+
+  <section>
+    <h2>Giao diện</h2>
+    <label class="opt"><input type="radio" name="theme" value="auto" /> <span>Theo hệ thống</span></label>
+    <label class="opt"><input type="radio" name="theme" value="light" /> <span>Sáng</span></label>
+    <label class="opt"><input type="radio" name="theme" value="dark" /> <span>Tối</span></label>
+  </section>
+
+  <section>
+    <h2>Sao lưu tiến độ</h2>
+    <p class="muted" id="stats"></p>
+    <p>
+      <button type="button" id="export">Xuất JSON</button>
+      <label class="file-btn">
+        Nhập JSON
+        <input type="file" id="import" accept="application/json,.json" hidden />
+      </label>
+    </p>
+    <p role="status" id="msg" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Xóa dữ liệu</h2>
+    <p class="muted">Xóa mọi tiến độ (đã đọc, đã lưu, thẻ ôn tập, streak) khỏi trình duyệt này.</p>
+    <button type="button" id="reset" class="secondary">Xóa tất cả</button>
+  </section>
+</Base>
+
+<script>
+  import { emptyState, exportJson, importJson, load, save, type AppState } from "../lib/state.ts";
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const msg = $("msg");
+  let state: AppState = load();
+
+  function applyTheme(theme: AppState["settings"]["theme"]) {
+    if (theme === "auto") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = theme;
+  }
+
+  function paint() {
+    document.querySelectorAll<HTMLInputElement>('input[name="track"]').forEach((i) => {
+      i.checked = state.settings.priority_tracks.includes(i.value);
+    });
+    document.querySelectorAll<HTMLInputElement>('input[name="theme"]').forEach((i) => {
+      i.checked = i.value === state.settings.theme;
+    });
+    $("stats").textContent =
+      `${Object.keys(state.cards).length} thẻ ôn tập · ${Object.keys(state.saved).length} mục đã lưu · ` +
+      `${Object.keys(state.read).length} mục đã đọc · streak tốt nhất ${state.streak.best} ngày`;
+  }
+
+  function commit(next: AppState, note?: string) {
+    state = next;
+    msg.textContent = save(state) ? (note ?? "Đã lưu.") : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+    paint();
+  }
+
+  document.querySelectorAll<HTMLInputElement>('input[name="track"]').forEach((i) =>
+    i.addEventListener("change", () => {
+      const tracks = Array.from(document.querySelectorAll<HTMLInputElement>('input[name="track"]:checked')).map((x) => x.value);
+      commit({ ...state, settings: { ...state.settings, priority_tracks: tracks } });
+    }),
+  );
+  document.querySelectorAll<HTMLInputElement>('input[name="theme"]').forEach((i) =>
+    i.addEventListener("change", () => {
+      const theme = i.value as AppState["settings"]["theme"];
+      applyTheme(theme);
+      commit({ ...state, settings: { ...state.settings, theme } });
+    }),
+  );
+
+  $("export").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([exportJson(state)], { type: "application/json" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: `hoc-moi-ngay-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    msg.textContent = "Đã tạo tệp xuất.";
+  });
+
+  $<HTMLInputElement>("import").addEventListener("change", async (ev) => {
+    const file = (ev.target as HTMLInputElement).files?.[0];
+    if (!file) return;
+    try {
+      const imported = importJson(await file.text());
+      applyTheme(imported.settings.theme);
+      commit(imported, "Đã nhập tiến độ.");
+    } catch (err) {
+      msg.textContent = err instanceof Error ? err.message : "Không đọc được tệp.";
+    }
+    (ev.target as HTMLInputElement).value = "";
+  });
+
+  $("reset").addEventListener("click", () => {
+    if (confirm("Xóa toàn bộ tiến độ trong trình duyệt này? Không thể hoàn tác.")) {
+      applyTheme("auto");
+      commit(emptyState(), "Đã xóa.");
+    }
+  });
+
+  paint();
+</script>

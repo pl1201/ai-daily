@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import { baseUrl } from "../../lib/content";
+import { listAllDays } from "../../lib/data";
+
+const days = listAllDays();
+const byMonth = new Map<string, typeof days>();
+for (const d of days) byMonth.set(d.date.slice(0, 7), [...(byMonth.get(d.date.slice(0, 7)) ?? []), d]);
+---
+
+<Base title="Lưu trữ">
+  <header class="page-head">
+    <h1>Lưu trữ</h1>
+    <p class="sub">{days.length} ngày. Dữ liệu chi tiết giữ 90 ngày; cũ hơn được gộp theo tháng nhưng vẫn xem được.</p>
+  </header>
+  {days.length === 0 && <p class="muted">Chưa có ngày nào.</p>}
+  {
+    [...byMonth.entries()].map(([month, list]) => (
+      <section>
+        <h2>{month}</h2>
+        <ul class="archive-list">
+          {list.map((d) => (
+            <li>
+              <a href={baseUrl(`/archive/${d.date}`)}>{d.date}</a>
+              <span class="muted"> · {d.items} mục{d.archived ? " · đã gộp" : ""}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Base>

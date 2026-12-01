@@ -3,28 +3,28 @@
   "date": "2026-12-02",
   "generated_at": "2026-12-01T23:07:00Z",
   "run": {
-    "run_id": "909da27f799f",
+    "run_id": "ed09833e5cfe",
     "trigger": "local",
-    "duration_s": 0.06,
+    "duration_s": 0.03,
     "agent": null
   },
   "sources": {
     "hackernews": {
-      "status": "ok",
-      "count": 5,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://hn.algolia.com/api/v1/search: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "lobsters": {
-      "status": "ok",
-      "count": 1,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://lobste.rs/t/ai.rss: HTTP 500 sau 4 lần thử; https://lobste.rs/t/ml.rss: HTTP 500 sau 4 lần thử; https://lobste.rs/t/devops.rss: HTTP 500 sau 4 lần thử; https://lobste.rs/t/python.rss: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "devto": {
-      "status": "ok",
-      "count": 3,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "ai: https://dev.to/api/articles: HTTP 500 sau 4 lần thử; machinelearning: https://dev.to/api/articles: HTTP 500 sau 4 lần thử; devops: https://dev.to/api/articles: HTTP 500 sau 4 lần thử; python: https://dev.to/api/articles: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "github": {
@@ -34,21 +34,21 @@
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "arxiv": {
-      "status": "ok",
-      "count": 2,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://export.arxiv.org/api/query: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "hf_papers": {
-      "status": "ok",
-      "count": 3,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://huggingface.co/api/daily_papers: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:openai": {
-      "status": "ok",
-      "count": 3,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://openai.com/news/rss.xml: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:deepmind": {
@@ -70,9 +70,9 @@
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:huggingface": {
-      "status": "ok",
-      "count": 3,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://huggingface.co/blog/feed.xml: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:pytorch": {
@@ -88,9 +88,9 @@
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:nvidia": {
-      "status": "ok",
-      "count": 2,
-      "error": null,
+      "status": "failed",
+      "count": 0,
+      "error": "https://developer.nvidia.com/blog/feed/: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:meta-engineering": {
@@ -109,354 +109,8 @@
   "headline": null,
   "lesson_of_the_day": "devops-sre/docker-image-best-practices",
   "sections": {
-    "dev_news": [
-      {
-        "id": "b69656f84dff",
-        "title": "TPU Agent Suite: Onboard, Profile and Tune PyTorch on Cloud TPU",
-        "url": "https://dev.to/gde/tpu-agent-suite-onboard-profile-and-tune-pytorch-on-cloud-tpu-49ih",
-        "source": "devto",
-        "category": "dev_news",
-        "published_at": "2026-12-01T00:30:32Z",
-        "score": 81.8,
-        "metrics": {
-          "reactions": 13,
-          "comments": 0
-        },
-        "tags": [
-          "tpu",
-          "pytorch",
-          "agents",
-          "machinelearning"
-        ],
-        "summary": "Make it run, make it fast: how tpu-agent-suite 0.7.0 routes onboarding, XProf triage and Pallas...",
-        "why_read": null,
-        "related_lessons": [
-          "llm-engineering/prompt-injection-and-agent-security",
-          "llm-engineering/tool-calling-and-agent-loop"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "6405bab4847d",
-        "title": "A neural network that learned truco from scratch in 36 minutes",
-        "url": "https://dev.to/rfoel/a-neural-network-that-learned-truco-from-scratch-in-36-minutes-2j88",
-        "source": "devto",
-        "category": "dev_news",
-        "published_at": "2026-12-01T01:42:28Z",
-        "score": 61.0,
-        "metrics": {
-          "reactions": 12,
-          "comments": 3
-        },
-        "tags": [
-          "machinelearning",
-          "ai",
-          "gamedev",
-          "typescript"
-        ],
-        "summary": "No human games and no copying another model. A 48k-parameter network learned the Brazilian card game truco by playing itself, in TypeScript, on a Mac's CPU.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "f7437763be01",
-        "title": "TorchTPU Performance: Execution Modes, XProf and Pallas Kernels",
-        "url": "https://dev.to/gde/torchtpu-performance-execution-modes-xprof-and-pallas-kernels-5995",
-        "source": "devto",
-        "category": "dev_news",
-        "published_at": "2026-12-01T00:26:15Z",
-        "score": 59.2,
-        "metrics": {
-          "reactions": 8,
-          "comments": 0
-        },
-        "tags": [
-          "pytorch",
-          "tpu",
-          "machinelearning",
-          "performance"
-        ],
-        "summary": "Build the TPU mental model first (tiles, functional graphs, the deferred pipeline, cache tiers, MXU...",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "0540a5a85398",
-        "title": "CrowdGPT – A Collaboratively Trained AI",
-        "url": "https://www.crowdgpt.net/",
-        "source": "hackernews",
-        "category": "dev_news",
-        "published_at": "2026-11-30T19:48:01Z",
-        "score": 58.0,
-        "metrics": {
-          "points": 526,
-          "comments": 199
-        },
-        "tags": [
-          "hacker-news"
-        ],
-        "summary": "526 điểm, 199 bình luận trên Hacker News.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "602b931eb30e",
-        "title": "An Introduction to Probabilistic Programming (2021)",
-        "url": "https://arxiv.org/abs/1809.10756",
-        "source": "lobsters",
-        "category": "dev_news",
-        "published_at": "2026-11-30T18:47:51Z",
-        "score": 32.4,
-        "metrics": {},
-        "tags": [
-          "ai",
-          "plt"
-        ],
-        "summary": "",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "0e3bf56e0ae9",
-        "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
-        "url": "https://cirg.org/statements/1/",
-        "source": "hackernews",
-        "category": "dev_news",
-        "published_at": "2026-11-30T22:55:32Z",
-        "score": 30.7,
-        "metrics": {
-          "points": 723,
-          "comments": 373
-        },
-        "tags": [
-          "hacker-news"
-        ],
-        "summary": "723 điểm, 373 bình luận trên Hacker News.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "5f0ae8d40ca8",
-        "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
-        "url": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
-        "source": "hackernews",
-        "category": "dev_news",
-        "published_at": "2026-11-30T22:58:26Z",
-        "score": 29.4,
-        "metrics": {
-          "points": 526,
-          "comments": 381
-        },
-        "tags": [
-          "hacker-news"
-        ],
-        "summary": "526 điểm, 381 bình luận trên Hacker News.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "05d5efe988b7",
-        "title": "Philip Emanuel Weidmann has died",
-        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
-        "source": "hackernews",
-        "category": "dev_news",
-        "published_at": "2026-11-30T19:15:22Z",
-        "score": 28.8,
-        "metrics": {
-          "points": 542,
-          "comments": 237
-        },
-        "tags": [
-          "hacker-news"
-        ],
-        "summary": "542 điểm, 237 bình luận trên Hacker News.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "a034944dd9a6",
-        "title": "Cryptanalytic result from Anthropic: paper title leaked",
-        "url": "https://twitter.com/justalexoki/status/2127397764250456277",
-        "source": "hackernews",
-        "category": "dev_news",
-        "published_at": "2026-11-30T15:41:36Z",
-        "score": 28.3,
-        "metrics": {
-          "points": 553,
-          "comments": 761
-        },
-        "tags": [
-          "hacker-news"
-        ],
-        "summary": "553 điểm, 761 bình luận trên Hacker News.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      }
-    ],
-    "ai_news": [
-      {
-        "id": "e80673100088",
-        "title": "Post-Train NVIDIA Nemotron 3.5 Super VL for Specialized Computer-Use Agents",
-        "url": "https://developer.nvidia.com/blog/post-train-nvidia-nemotron-3-5-super-vl-for-specialized-computer-use-agents/",
-        "source": "rss:nvidia",
-        "category": "ai_news",
-        "published_at": "2026-11-30T17:00:00Z",
-        "score": 66.5,
-        "metrics": {},
-        "tags": [
-          "agentic-ai-/-generative-ai",
-          "nemotron"
-        ],
-        "summary": "Train Nemotron 3.5 Super VL on a browser workflow with NeMo Gym and NeMo RL, then measure where its behavior changes Computer-use agents must understand what is...",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "56ed04547c65",
-        "title": "Netomi unlocks the agentic web for the enterprise",
-        "url": "https://openai.com/business/customer-stories/netomi-2026",
-        "source": "rss:openai",
-        "category": "ai_news",
-        "published_at": "2026-11-30T08:00:00Z",
-        "score": 64.3,
-        "metrics": {},
-        "tags": [
-          "startup"
-        ],
-        "summary": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "59b73359242c",
-        "title": "How to Optimize NVFP4 Attention on NVIDIA RTX Blackwell Through Register Recycling",
-        "url": "https://developer.nvidia.com/blog/how-to-optimize-nvfp4-attention-on-nvidia-rtx-blackwell-through-register-recycling/",
-        "source": "rss:nvidia",
-        "category": "ai_news",
-        "published_at": "2026-11-25T19:30:00Z",
-        "score": 54.0,
-        "metrics": {},
-        "tags": [
-          "agentic-ai-/-generative-ai",
-          "developer-tools-&-techniques",
-          "simulation-/-modeling-/-design",
-          "ai-inference",
-          "inference-performance"
-        ],
-        "summary": "Attention can be a major bottleneck when serving world foundation models, where long sequences make inference computationally demanding. On NVIDIA Hopper and...",
-        "why_read": null,
-        "related_lessons": [
-          "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla",
-          "inference-optimization/flash-attention-io-awareness",
-          "inference-optimization/kv-cache-and-paged-attention"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "e093bb0035b6",
-        "title": "State of Open Source on Hugging Face: Fall 2026",
-        "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
-        "source": "rss:huggingface",
-        "category": "ai_news",
-        "published_at": "2026-11-30T22:15:02Z",
-        "score": 48.0,
-        "metrics": {},
-        "tags": [],
-        "summary": "",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "4dbb5820bd85",
-        "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
-        "url": "https://huggingface.co/blog/allenai/olmicro",
-        "source": "rss:huggingface",
-        "category": "ai_news",
-        "published_at": "2026-11-30T16:17:39Z",
-        "score": 46.3,
-        "metrics": {},
-        "tags": [],
-        "summary": "",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "7d9b2122caf5",
-        "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
-        "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
-        "source": "rss:huggingface",
-        "category": "ai_news",
-        "published_at": "2026-11-30T15:10:01Z",
-        "score": 46.0,
-        "metrics": {},
-        "tags": [],
-        "summary": "",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "42e75c4eeacc",
-        "title": "People must remain in control of the future",
-        "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-        "source": "rss:openai",
-        "category": "ai_news",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 42.6,
-        "metrics": {},
-        "tags": [
-          "company"
-        ],
-        "summary": "OpenAI proposes a starting point for shared AI safety standards to help ensure people remain in control as AI becomes more capable.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "e1c113cf7eac",
-        "title": "Smart Biz iT builds a cyber coach for small businesses with dots",
-        "url": "https://openai.com/business/customer-stories/smart-biz-it-dots",
-        "source": "rss:openai",
-        "category": "ai_news",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 19.6,
-        "metrics": {},
-        "tags": [],
-        "summary": "Founder Shawn Thornton’s dot coordinates tasks and follow-ups and catches issues, helping his small team serve clients while developing SecuriNav.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      }
-    ],
+    "dev_news": [],
+    "ai_news": [],
     "repos": [
       {
         "id": "a519f60a2170",
@@ -487,116 +141,7 @@
         "also_on": []
       }
     ],
-    "papers": [
-      {
-        "id": "62d764c5f165",
-        "title": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
-        "url": "https://arxiv.org/abs/2611.37223",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-27T00:00:00Z",
-        "score": 79.5,
-        "metrics": {
-          "upvotes": 1
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code"
-        ],
-        "summary": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text terminat…",
-        "why_read": null,
-        "related_lessons": [
-          "ai-ml-foundations/lora-and-qlora-finetuning"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "2147444ec073",
-        "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
-        "url": "https://arxiv.org/abs/2611.37149",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-27T00:00:00Z",
-        "score": 79.5,
-        "metrics": {
-          "upvotes": 1
-        },
-        "tags": [
-          "hf-daily-papers"
-        ],
-        "summary": "Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthin…",
-        "why_read": null,
-        "related_lessons": [
-          "llm-engineering/prompt-injection-and-agent-security",
-          "llm-engineering/tool-calling-and-agent-loop"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "a8f6fbebe3fe",
-        "title": "QFrBLiMa: a Quebec French Benchmark of Regional Linguistic Markers",
-        "url": "https://arxiv.org/abs/2611.41884",
-        "source": "arxiv",
-        "category": "paper",
-        "published_at": "2026-11-30T18:52:48Z",
-        "score": 69.1,
-        "metrics": {},
-        "tags": [
-          "cs.cl"
-        ],
-        "summary": "Recognizing regional linguistic variation is essential for developing language technologies that account for the diversity of language use. We introduce QFrBLiMa, a contrastive benchmark for evaluating the recognition of documented regional associations of linguistic markers in Quebec French and Me…",
-        "why_read": null,
-        "related_lessons": [
-          "evaluation-stats/eval-set-design-and-contamination"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "b194b36c2689",
-        "title": "Eureka: Lean Proofs as a Public Research Service",
-        "url": "https://arxiv.org/abs/2611.41292",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 62.7,
-        "metrics": {
-          "upvotes": 1
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code"
-        ],
-        "summary": "Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC).",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "c98bf0bb48ca",
-        "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
-        "url": "https://arxiv.org/abs/2611.41906",
-        "source": "arxiv",
-        "category": "paper",
-        "published_at": "2026-11-30T18:59:37Z",
-        "score": 59.2,
-        "metrics": {},
-        "tags": [
-          "cs.lg",
-          "cs.ai",
-          "cs.cl",
-          "math.oc"
-        ],
-        "summary": "Matrix-sign optimizers such as Muon show strong empirical gains in LLM pretraining, yet a theoretical explanation for their superiority over standard Stochastic Gradient Descent (SGD) remains elusive. A fundamental barrier is that under classical Euclidean smoothness and finite variance assumptions…",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      }
-    ]
+    "papers": []
   },
   "rising_repos": []
 }

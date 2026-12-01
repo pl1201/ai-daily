@@ -2,6 +2,7 @@
 # Kiểm tra nguồn (endpoint, giới hạn, điều khoản, ngày): docs/sources.md
 
 user_agent: "ai-daily/0.1 (+https://github.com/pl1201/ai-daily)"
+site_url: "https://pl1201.github.io/ai-daily"   # dùng trong tin Telegram và RSS
 max_items_per_section: 15
 http:
   timeout_s: 20

@@ -15,7 +15,7 @@ import yaml
 from crawler import storage
 from crawler.pipeline.rank import load_interests
 from crawler.runner import build_adapters, load_content, run
-from tests.routing import make_handler
+from tests.routing import ROUTES, make_handler
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tests" / "sample-data"
@@ -27,8 +27,13 @@ def main() -> None:
     interests = load_interests(ROOT / "config" / "interests.yaml")
     if OUT.exists():
         shutil.rmtree(OUT)
-    for offset, extra in ((0, 0), (1, 37)):
-        client = httpx.Client(transport=httpx.MockTransport(make_handler(extra_stars=extra)))
+    # Ngày 1: chỉ GitHub trả dữ liệu (các nguồn khác "lỗi"), nên /status có ví dụ nguồn lỗi và ngày 2
+    # vẫn còn đủ tin chưa lặp lại. Ngày 2: mọi nguồn OK, sao của repo tăng để có mục "sao tăng nhanh".
+    only_github = {key.split("/")[0] for key in ROUTES if not key.startswith("api.github.com")}
+    for offset, extra, fail in ((0, 0, only_github), (1, 37, set())):
+        client = httpx.Client(
+            transport=httpx.MockTransport(make_handler(extra_stars=extra, fail=fail))
+        )
         adapters = build_adapters(config, sleep=lambda _s: None)
         day = run(
             config,

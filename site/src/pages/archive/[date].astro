@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import Today from "../../components/Today.astro";
+import { baseUrl } from "../../lib/content";
+import { listAllDays, loadDay, type DailyData } from "../../lib/data";
+
+export const getStaticPaths = (() => {
+  return listAllDays().flatMap((d) => {
+    const day = loadDay(d.date);
+    return day ? [{ params: { date: d.date }, props: { day } }] : [];
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  day: DailyData;
+}
+const { day } = Astro.props;
+---
+
+<Base title={`Ngày ${day.date}`}>
+  <p class="crumbs"><a href={baseUrl("/archive")}>Lưu trữ</a> <span aria-hidden="true">›</span></p>
+  <Today day={day} archive />
+</Base>
