@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "latest": "2026-12-01",
+  "days": [
+    {
+      "date": "2026-12-01",
+      "items": 60,
+      "sources_failed": [],
+      "lesson": null
+    }
+  ],
+  "archived_months": []
+}
