@@ -1,7 +1,7 @@
 # Học mỗi ngày. Chạy `make help` để xem lệnh.
 # Windows: dùng Git Bash (đi kèm Git for Windows) để chạy make.
 .DEFAULT_GOAL := help
-.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint verify-sources papers
+.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers
 
 # uv trên một số máy Windows/proxy cần kho chứng chỉ hệ thống để tải gói.
 export UV_SYSTEM_CERTS ?= 1
@@ -44,6 +44,9 @@ schema:  ## Sinh lại schema/*.json từ model pydantic
 
 lessons-lint:  ## Kiểm tra front-matter, mục, quiz, prerequisite của bài học và thuật ngữ
 	$(PY) -m crawler.lessons
+
+lessons-run:  ## Chạy mã trong bài học và đối chiếu với kết quả đã ghi (cần uv; mất vài phút)
+	$(PY) -m crawler.run_lesson_code
 
 verify-sources:  ## Kiểm chứng link và paper arXiv trong sources của bài học (cần mạng)
 	$(PY) -m crawler.verify_sources

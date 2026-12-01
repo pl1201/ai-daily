@@ -145,10 +145,10 @@ for bits in (8, 4):
 Kết quả khi chạy với seed trên (ghi ngày 2026-12-01):
 
 ```
-int8 per-tensor  MSE=5.011e-05
-int8 group 128   MSE=4.261e-07
-int4 per-tensor  MSE=4.159e-04
-int4 group 128   MSE=3.663e-05
+int8 per-tensor MSE=5.011e-05
+int8 group 128  MSE=4.261e-07
+int4 per-tensor MSE=4.159e-04
+int4 group 128  MSE=3.663e-05
 ```
 
 Chia nhóm giảm sai số bình phương khoảng 100 lần ở int8 và khoảng 11 lần ở int4 trong thí nghiệm này. Đây là dữ liệu tổng hợp, không phải kết quả trên mô hình thật; nó chỉ minh họa cơ chế "outlier phá thước".

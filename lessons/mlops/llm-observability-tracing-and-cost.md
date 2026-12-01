@@ -84,20 +84,22 @@ flowchart TD
 Thuần Python (CPU): decorator ghi span (độ trễ, token, chi phí, lỗi), chạy 200 lời gọi giả cho hai mô hình rồi tổng hợp p50/p95, tỉ lệ lỗi và chi phí. Giá là **giả định minh họa**, hãy thay bằng bảng giá thật của bạn:
 
 ```python
-import functools, random, time
+import functools, random
 
 PRICE_PER_1K = {
     "nhỏ": {"in": 0.0002, "out": 0.0006},
     "lớn": {"in": 0.003, "out": 0.015},
 }  # GIẢ ĐỊNH, USD
 SPANS = []
+CLOCK = {"t": 0.0}  # đồng hồ giả lập (giây) để kết quả xác định; thật: time.perf_counter
+clock = lambda: CLOCK["t"]
 
 
 def traced(name, model):
     def deco(fn):
         @functools.wraps(fn)
         def wrapper(*args, **kwargs):
-            t0 = time.perf_counter()
+            t0 = clock()
             span = {"name": name, "model": model, "error": None}
             try:
                 out = fn(*args, **kwargs)
@@ -107,7 +109,7 @@ def traced(name, model):
                 span.update(tokens_in=0, tokens_out=0, error=type(exc).__name__)
                 raise
             finally:
-                span["latency_ms"] = (time.perf_counter() - t0) * 1000
+                span["latency_ms"] = (clock() - t0) * 1000
                 price = PRICE_PER_1K[model]
                 span["cost_usd"] = (
                     span["tokens_in"] / 1000 * price["in"]
@@ -125,7 +127,7 @@ random.seed(0)
 
 def fake_call(model, fail_rate):
     def call():
-        time.sleep(0.001 * random.choice([1, 1, 1, 2, 8]))  # đuôi dài: thỉnh thoảng chậm
+        CLOCK["t"] += 0.001 * random.choice([1, 1, 1, 2, 8])  # đuôi dài: thỉnh thoảng chậm
         if random.random() < fail_rate:
             raise TimeoutError("quá thời gian")
         return {"tokens_in": random.randint(200, 1500), "tokens_out": random.randint(50, 600)}
@@ -164,7 +166,7 @@ mô hình nhỏ : p50=  1.6ms p95=  8.4ms | lỗi 1.5% | chi phí $0.069 / 200 l
 mô hình lớn : p50=  1.6ms p95=  8.5ms | lỗi 8.0% | chi phí $1.376 / 200 lượt
 ```
 
-Chú ý p50 chỉ 1,6 ms nhưng p95 gấp 5 lần (đuôi dài do phân phối thời gian ngủ tự đặt), và chi phí mô hình "lớn" gấp khoảng 20 lần với cùng 200 lượt. Độ trễ ở đây dựa trên thời gian ngủ giả lập nên con số p50/p95 lệch nhẹ giữa các lần chạy (chi phí và tỉ lệ lỗi thì cố định theo seed). Độ trễ này là giả lập; mục đích là minh họa cách ghi và tổng hợp, không đo mô hình thật. Với hệ thật, dùng SDK OpenTelemetry thay cho decorator tự viết để span đi vào bộ thu thập chuẩn.
+Chú ý p50 chỉ 1,6 ms nhưng p95 gấp 5 lần (đuôi dài do phân phối thời gian ngủ tự đặt), và chi phí mô hình "lớn" gấp khoảng 20 lần với cùng 200 lượt. Độ trễ ở đây lấy từ đồng hồ giả lập nên kết quả xác định; mục đích là minh họa cách ghi và tổng hợp, không đo mô hình thật. Với hệ thật, dùng SDK OpenTelemetry thay cho decorator tự viết để span đi vào bộ thu thập chuẩn.
 
 ## Trong production
 
