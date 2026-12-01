@@ -1,0 +1,513 @@
+{
+ "lessons": [
+  {
+   "slug": "ai-ml-foundations/b3",
+   "track": "ai-ml-foundations",
+   "order": 3
+  },
+  {
+   "slug": "ai-ml-foundations/b2",
+   "track": "ai-ml-foundations",
+   "order": 2
+  },
+  {
+   "slug": "ai-ml-foundations/b1",
+   "track": "ai-ml-foundations",
+   "order": 1
+  },
+  {
+   "slug": "llm-engineering/b2",
+   "track": "llm-engineering",
+   "order": 2
+  },
+  {
+   "slug": "llm-engineering/b1",
+   "track": "llm-engineering",
+   "order": 1
+  },
+  {
+   "slug": "evaluation-stats/b1",
+   "track": "evaluation-stats",
+   "order": 1
+  },
+  {
+   "slug": "inference-optimization/b4",
+   "track": "inference-optimization",
+   "order": 4
+  },
+  {
+   "slug": "inference-optimization/b3",
+   "track": "inference-optimization",
+   "order": 3
+  },
+  {
+   "slug": "inference-optimization/b2",
+   "track": "inference-optimization",
+   "order": 2
+  },
+  {
+   "slug": "inference-optimization/b1",
+   "track": "inference-optimization",
+   "order": 1
+  },
+  {
+   "slug": "mlops/b2",
+   "track": "mlops",
+   "order": 2
+  },
+  {
+   "slug": "mlops/b1",
+   "track": "mlops",
+   "order": 1
+  },
+  {
+   "slug": "devops-sre/b3",
+   "track": "devops-sre",
+   "order": 3
+  },
+  {
+   "slug": "devops-sre/b2",
+   "track": "devops-sre",
+   "order": 2
+  },
+  {
+   "slug": "devops-sre/b1",
+   "track": "devops-sre",
+   "order": 1
+  }
+ ],
+ "cases": [
+  {
+   "date": "2026-11-28",
+   "tracks": null,
+   "expect": "llm-engineering/b2"
+  },
+  {
+   "date": "2026-11-29",
+   "tracks": null,
+   "expect": "evaluation-stats/b1"
+  },
+  {
+   "date": "2026-11-30",
+   "tracks": null,
+   "expect": "inference-optimization/b4"
+  },
+  {
+   "date": "2026-12-01",
+   "tracks": null,
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-02",
+   "tracks": null,
+   "expect": "devops-sre/b2"
+  },
+  {
+   "date": "2026-12-03",
+   "tracks": null,
+   "expect": "ai-ml-foundations/b3"
+  },
+  {
+   "date": "2026-12-04",
+   "tracks": null,
+   "expect": "llm-engineering/b1"
+  },
+  {
+   "date": "2026-12-05",
+   "tracks": null,
+   "expect": "evaluation-stats/b1"
+  },
+  {
+   "date": "2026-12-06",
+   "tracks": null,
+   "expect": "inference-optimization/b1"
+  },
+  {
+   "date": "2026-12-07",
+   "tracks": null,
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-08",
+   "tracks": null,
+   "expect": "devops-sre/b3"
+  },
+  {
+   "date": "2026-12-09",
+   "tracks": null,
+   "expect": "ai-ml-foundations/b1"
+  },
+  {
+   "date": "2026-11-28",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-11-29",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-11-30",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-01",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-02",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-03",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-04",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-05",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-06",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-07",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-08",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-09",
+   "tracks": [
+    "mlops"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-11-28",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "devops-sre/b1"
+  },
+  {
+   "date": "2026-11-29",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-11-30",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "devops-sre/b2"
+  },
+  {
+   "date": "2026-12-01",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-02",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "devops-sre/b3"
+  },
+  {
+   "date": "2026-12-03",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-04",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "devops-sre/b1"
+  },
+  {
+   "date": "2026-12-05",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-12-06",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "devops-sre/b2"
+  },
+  {
+   "date": "2026-12-07",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "mlops/b1"
+  },
+  {
+   "date": "2026-12-08",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "devops-sre/b3"
+  },
+  {
+   "date": "2026-12-09",
+   "tracks": [
+    "mlops",
+    "devops-sre"
+   ],
+   "expect": "mlops/b2"
+  },
+  {
+   "date": "2026-11-28",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-11-29",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-11-30",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-01",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-02",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-03",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-04",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-05",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-06",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-07",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-08",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-12-09",
+   "tracks": [
+    "linux-networking"
+   ],
+   "expect": null
+  },
+  {
+   "date": "2026-11-28",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "evaluation-stats/b1"
+  },
+  {
+   "date": "2026-11-29",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "inference-optimization/b3"
+  },
+  {
+   "date": "2026-11-30",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "llm-engineering/b2"
+  },
+  {
+   "date": "2026-12-01",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "evaluation-stats/b1"
+  },
+  {
+   "date": "2026-12-02",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "inference-optimization/b4"
+  },
+  {
+   "date": "2026-12-03",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "llm-engineering/b1"
+  },
+  {
+   "date": "2026-12-04",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "evaluation-stats/b1"
+  },
+  {
+   "date": "2026-12-05",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "inference-optimization/b1"
+  },
+  {
+   "date": "2026-12-06",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "llm-engineering/b2"
+  },
+  {
+   "date": "2026-12-07",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "evaluation-stats/b1"
+  },
+  {
+   "date": "2026-12-08",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "inference-optimization/b2"
+  },
+  {
+   "date": "2026-12-09",
+   "tracks": [
+    "llm-engineering",
+    "inference-optimization",
+    "evaluation-stats"
+   ],
+   "expect": "llm-engineering/b1"
+  }
+ ]
+}

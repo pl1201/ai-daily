@@ -1,0 +1,62 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import ReadingList from "../../components/ReadingList.astro";
+import { baseUrl, getLessons, getTerms, type Term } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+  const terms = await getTerms();
+  return terms.map((term) => ({ params: { slug: term.id }, props: { term } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  term: Term;
+}
+const { term } = Astro.props;
+const d = term.data;
+const { Content } = await render(term);
+const lessons = await getLessons();
+const related = d.related_lessons.map((id) => lessons.find((l) => l.id === id)).filter(Boolean);
+---
+
+<Base title={d.term} description={d.definition}>
+  <p class="crumbs"><a href={baseUrl("/glossary")}>Thuật ngữ</a> ›</p>
+  <h1>{d.term}</h1>
+  {d.aliases.length > 0 && <p class="muted">Còn gọi: {d.aliases.join(", ")}</p>}
+  <p class="definition">{d.definition}</p>
+  <div class="prose"><Content /></div>
+  {
+    related.length > 0 && (
+      <section>
+        <h2>Bài học liên quan</h2>
+        <ul>
+          {related.map((l) => <li><a href={baseUrl(`/lesson/${l!.id}`)}>{l!.data.title}</a></li>)}
+        </ul>
+      </section>
+    )
+  }
+  <ReadingList sources={d.sources} />
+  <p><button type="button" id="add-card" data-term={term.id}>Thêm vào hàng ôn tập</button> <span class="muted" id="add-status" role="status"></span></p>
+</Base>
+
+<script>
+  import { addTermCard, load, save } from "../../lib/state.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  const btn = document.getElementById("add-card") as HTMLButtonElement | null;
+  const status = document.getElementById("add-status")!;
+  if (btn) {
+    const id = `term:${btn.dataset.term}`;
+    const has = () => Boolean(load().cards[id]);
+    if (has()) {
+      btn.disabled = true;
+      status.textContent = "Đã có trong hàng ôn tập.";
+    }
+    btn.addEventListener("click", () => {
+      const ok = save(addTermCard(load(), btn.dataset.term!, todayVN()));
+      btn.disabled = ok;
+      status.textContent = ok ? "Đã thêm. Thẻ đến hạn từ hôm nay." : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+    });
+  }
+</script>

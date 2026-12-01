@@ -12,7 +12,7 @@ import yaml
 
 from crawler import http, storage
 from crawler.pipeline.rank import load_interests
-from crawler.runner import AllSourcesFailed, run
+from crawler.runner import AllSourcesFailed, load_content, run
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -36,7 +36,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with client:
             interests = load_interests(Path(args.interests))
-            day = run(config, client, data_dir, interests, trigger=args.trigger)
+            day = run(
+                config, client, data_dir, interests, content=load_content(), trigger=args.trigger
+            )
         path = storage.write_day(data_dir, day)
     except AllSourcesFailed as exc:
         logging.error("Tất cả nguồn lỗi: %s", exc)

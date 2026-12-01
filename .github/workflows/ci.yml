@@ -17,6 +17,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run ruff format --check .
+      - run: uv run python -m crawler.lessons
       - run: uv run python -m pytest -q
 
   site:
@@ -35,4 +36,5 @@ jobs:
           DATA_DIR: ../tests/sample-data
         run: |
           npm ci
+          node --test "tests/*.test.ts"
           npm run build

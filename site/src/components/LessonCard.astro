@@ -1,0 +1,21 @@
+---
+import { TRACK_LABEL } from "../lib/schedule";
+import { baseUrl, type Lesson } from "../lib/content";
+interface Props {
+  lesson: Lesson;
+  heading?: string;
+}
+const { lesson, heading } = Astro.props;
+const d = lesson.data;
+---
+
+<article class="card lesson-card" data-lesson-card>
+  {heading && <p class="eyebrow">{heading}</p>}
+  <h3><a href={baseUrl(`/lesson/${lesson.id}`)} data-lesson-link>{d.title}</a></h3>
+  <p class="meta">
+    <span class="badge">{TRACK_LABEL[d.track] ?? d.track}</span>
+    <span>{d.est_minutes} phút</span>
+    <span>{d.level === "advanced" ? "Nâng cao" : "Trung cấp"}</span>
+    {d.status === "draft" && <span class="draft" title="Chưa được chủ dự án duyệt">Bản nháp</span>}
+  </p>
+</article>

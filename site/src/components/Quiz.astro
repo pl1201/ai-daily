@@ -1,0 +1,101 @@
+---
+import type { Lesson } from "../lib/content";
+interface Props {
+  slug: string;
+  quiz: Lesson["data"]["quiz"];
+}
+const { slug, quiz } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<section id="quiz" class="quiz" data-lesson={slug} aria-labelledby="quiz-title">
+  <h2 id="quiz-title">Quiz</h2>
+  <p class="muted">Trả lời cả 3 câu rồi bấm "Kiểm tra". Câu sai sẽ vào hàng <a href={`${base}/review`}>ôn tập</a>.</p>
+  <form novalidate>
+    {
+      quiz.map((item, i) => (
+        <fieldset data-index={i}>
+          <legend>
+            <span class="qno">Câu {i + 1}.</span> {item.q}
+          </legend>
+          {item.options.map((opt, j) => (
+            <label class="opt">
+              <input type="radio" name={`q${i}`} value={j} required />
+              <span>{opt}</span>
+            </label>
+          ))}
+          <p class="explain" hidden></p>
+        </fieldset>
+      ))
+    }
+    <div class="quiz-actions">
+      <button type="submit">Kiểm tra</button>
+      <button type="button" class="secondary" data-retry hidden>Làm lại</button>
+    </div>
+    <p class="result" role="status" aria-live="polite"></p>
+  </form>
+  <script type="application/json" id="quiz-data" set:html={JSON.stringify(quiz.map((q) => ({ answer: q.answer, explain: q.explain })))} />
+</section>
+
+<script>
+  import { load, recordQuiz, save } from "../lib/state.ts";
+  import { todayVN } from "../lib/schedule.ts";
+
+  const section = document.getElementById("quiz") as HTMLElement | null;
+  if (section) {
+    const slug = section.dataset.lesson!;
+    const data: { answer: number; explain: string }[] = JSON.parse(
+      document.getElementById("quiz-data")!.textContent || "[]",
+    );
+    const form = section.querySelector("form")!;
+    const result = section.querySelector<HTMLElement>(".result")!;
+    const retry = section.querySelector<HTMLButtonElement>("[data-retry]")!;
+    const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    const prev = load().quiz_log[slug];
+    if (prev) result.textContent = `Lần làm gần nhất (${prev.date}): ${prev.correct}/${prev.total} câu đúng.`;
+
+    const setLocked = (locked: boolean) => {
+      form.querySelectorAll<HTMLInputElement>("input").forEach((i) => (i.disabled = locked));
+      submit.hidden = locked;
+      retry.hidden = !locked;
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const answers = data.map((d, index) => {
+        const picked = form.querySelector<HTMLInputElement>(`input[name="q${index}"]:checked`);
+        return { index, picked: picked ? Number(picked.value) : null, correct: picked ? Number(picked.value) === d.answer : false };
+      });
+      if (answers.some((a) => a.picked === null)) {
+        result.textContent = "Hãy trả lời đủ 3 câu trước khi kiểm tra.";
+        return;
+      }
+      answers.forEach((a) => {
+        const fs = form.querySelector<HTMLElement>(`fieldset[data-index="${a.index}"]`)!;
+        fs.classList.toggle("correct", a.correct);
+        fs.classList.toggle("wrong", !a.correct);
+        fs.querySelectorAll<HTMLElement>(".opt").forEach((lab, j) => lab.classList.toggle("is-answer", j === data[a.index].answer));
+        const ex = fs.querySelector<HTMLElement>(".explain")!;
+        ex.textContent = `${a.correct ? "Đúng." : "Chưa đúng."} ${data[a.index].explain}`;
+        ex.hidden = false;
+      });
+      const right = answers.filter((a) => a.correct).length;
+      const saved = save(recordQuiz(load(), slug, answers.map(({ index, correct }) => ({ index, correct })), todayVN()));
+      result.textContent =
+        `Kết quả: ${right}/3.` +
+        (right < 3 ? " Câu sai đã được thêm vào hàng ôn tập." : " Tuyệt!") +
+        (saved ? "" : " (Không lưu được tiến độ: trình duyệt đang chặn lưu trữ.)");
+      setLocked(true);
+    });
+
+    retry.addEventListener("click", () => {
+      form.reset();
+      form.querySelectorAll(".explain").forEach((el) => ((el as HTMLElement).hidden = true));
+      form.querySelectorAll("fieldset").forEach((fs) => fs.classList.remove("correct", "wrong"));
+      form.querySelectorAll(".opt").forEach((l) => l.classList.remove("is-answer"));
+      result.textContent = "";
+      setLocked(false);
+    });
+  }
+</script>

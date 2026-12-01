@@ -1,0 +1,87 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import MermaidLoader from "../../components/MermaidLoader.astro";
+import { baseUrl, getLessons, type Lesson } from "../../lib/content";
+import { TRACKS, TRACK_LABEL } from "../../lib/schedule";
+
+export const getStaticPaths = (async () => {
+  const all = await getLessons();
+  return TRACKS.map((track) => ({
+    params: { track },
+    props: { track, all, lessons: all.filter((l) => l.data.track === track) },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  track: string;
+  all: Lesson[];
+  lessons: Lesson[];
+}
+const { track, all, lessons } = Astro.props;
+
+// Sơ đồ: mỗi bài một nút, mũi tên từ bài tiên quyết sang bài. Bài tiên quyết ở track khác vẽ nét đứt.
+const label = (s: string) => s.replace(/["\[\]()<>{}`]/g, "").slice(0, 48);
+const ids = new Map<string, string>();
+const nodeId = (slug: string) => {
+  if (!ids.has(slug)) ids.set(slug, `n${ids.size}`);
+  return ids.get(slug)!;
+};
+const lines: string[] = ["flowchart TD"];
+for (const l of lessons) {
+  lines.push(`  ${nodeId(l.id)}["${l.data.order}. ${label(l.data.title)}"]`);
+}
+// Thứ tự gợi ý: nét liền theo `order`.
+for (let i = 1; i < lessons.length; i++) {
+  lines.push(`  ${nodeId(lessons[i - 1].id)} --> ${nodeId(lessons[i].id)}`);
+}
+// Bài tiên quyết: nét đứt (bỏ qua nếu đã trùng với mũi tên thứ tự liền kề).
+for (const [i, l] of lessons.entries()) {
+  for (const pre of l.data.prerequisites) {
+    const p = all.find((x) => x.id === pre);
+    if (!p) continue;
+    if (p.data.track !== track) {
+      lines.push(`  ${nodeId(p.id)}["${label(p.data.title)} (${label(TRACK_LABEL[p.data.track] ?? p.data.track)})"]:::ext`);
+      lines.push(`  ${nodeId(p.id)} -.-> ${nodeId(l.id)}`);
+    } else if (lessons[i - 1]?.id !== p.id) {
+      lines.push(`  ${nodeId(p.id)} -.-> ${nodeId(l.id)}`);
+    }
+  }
+}
+lines.push("  classDef ext stroke-dasharray: 4 3");
+const diagram = lines.join("\n");
+const hasEdges = lines.some((l) => l.includes("-->") || l.includes("-.->"));
+---
+
+<Base title={TRACK_LABEL[track] ?? track}>
+  <p class="crumbs"><a href={baseUrl("/tracks")}>Lộ trình</a> ›</p>
+  <header class="page-head">
+    <h1>{TRACK_LABEL[track] ?? track}</h1>
+    <p class="sub">{lessons.length} bài · {lessons.reduce((n, l) => n + l.data.est_minutes, 0)} phút</p>
+  </header>
+
+  {lessons.length === 0 && <p class="muted">Lộ trình này chưa có bài. Sẽ được thêm sau.</p>}
+
+  {
+    lessons.length > 0 && (
+      <>
+        {hasEdges && (
+          <figure class="diagram">
+            <pre class="mermaid" set:text={diagram} />
+            <figcaption class="muted">Nét liền: thứ tự học gợi ý. Nét đứt: bài tiên quyết không liền kề hoặc thuộc lộ trình khác.</figcaption>
+          </figure>
+        )}
+        <ol class="track-list">
+          {lessons.map((l) => (
+            <li>
+              <a href={baseUrl(`/lesson/${l.id}`)}>{l.data.title}</a>
+              <span class="muted"> · {l.data.est_minutes} phút</span>
+              {l.data.status === "draft" && <span class="draft">Bản nháp</span>}
+            </li>
+          ))}
+        </ol>
+      </>
+    )
+  }
+  <MermaidLoader />
+</Base>

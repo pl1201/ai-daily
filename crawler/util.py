@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import sys
 from datetime import UTC, datetime, timedelta, timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -39,6 +40,13 @@ def short_summary(text: str | None, max_sentences: int = 2, max_chars: int = 300
     if len(out) > max_chars:
         out = out[: max_chars - 1].rstrip() + "…"
     return out
+
+
+def setup_console() -> None:
+    """Console Windows mặc định cp1252 không in được tiếng Việt: ép stdout/stderr sang UTF-8."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def utc_now() -> datetime:

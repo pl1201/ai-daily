@@ -1,0 +1,136 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="Ôn tập">
+  <header class="page-head">
+    <h1>Ôn tập</h1>
+    <p class="sub" id="summary" role="status">Đang tải…</p>
+  </header>
+
+  <noscript><p class="notice">Trang này cần JavaScript để đọc tiến độ ôn tập lưu trong trình duyệt.</p></noscript>
+
+  <section id="review-card" class="card review-card" hidden aria-live="polite">
+    <p class="eyebrow" id="card-kind"></p>
+    <p class="prompt" id="card-prompt"></p>
+    <ul id="card-options" class="options" hidden></ul>
+    <div id="card-answer" hidden>
+      <p class="answer" id="card-answer-text"></p>
+      <p class="muted" id="card-explain"></p>
+    </div>
+    <div class="actions">
+      <button type="button" id="reveal">Hiện đáp án</button>
+      <div id="grades" class="grades" hidden></div>
+    </div>
+  </section>
+
+  <p id="empty" class="muted" hidden></p>
+  <p class="muted" id="manifest-error" role="alert" hidden>
+    Không tải được nội dung thẻ (có thể đang offline lần đầu). Thử lại khi có mạng.
+  </p>
+
+  <div id="app-data" data-base={base} hidden></div>
+</Base>
+
+<script>
+  import { GRADES, isDue, type Card } from "../lib/sm2.ts";
+  import { displayStreak } from "../lib/streak.ts";
+  import { gradeCard, load, save, type AppState } from "../lib/state.ts";
+  import { todayVN } from "../lib/schedule.ts";
+
+  interface Manifest {
+    lessons: { slug: string; title: string; quiz: { q: string; options: string[]; answer: number; explain: string }[] }[];
+    terms: { slug: string; term: string; definition: string }[];
+  }
+  type Resolved =
+    | { kind: "quiz"; q: string; options: string[]; answer: number; explain: string; from: string }
+    | { kind: "term"; term: string; definition: string };
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const base = $("app-data").dataset.base ?? "";
+  const today = todayVN();
+  let state: AppState = load();
+  let manifest: Manifest | null = null;
+
+  function resolve(id: string): Resolved | null {
+    if (!manifest) return null;
+    if (id.startsWith("quiz:")) {
+      const [, slug, idx] = id.match(/^quiz:(.+):(\d+)$/) ?? [];
+      const lesson = manifest.lessons.find((l) => l.slug === slug);
+      const item = lesson?.quiz[Number(idx)];
+      return lesson && item ? { kind: "quiz", ...item, from: lesson.title } : null;
+    }
+    const t = manifest.terms.find((x) => `term:${x.slug}` === id);
+    return t ? { kind: "term", term: t.term, definition: t.definition } : null;
+  }
+
+  function dueIds(): string[] {
+    return Object.entries(state.cards)
+      .filter(([id, c]) => isDue(c as Card, today) && resolve(id))
+      .sort(([a, ca], [b, cb]) => (ca as Card).due.localeCompare((cb as Card).due) || a.localeCompare(b))
+      .map(([id]) => id);
+  }
+
+  function render() {
+    const total = Object.keys(state.cards).length;
+    const due = dueIds();
+    const streak = displayStreak(state.streak, today);
+    $("summary").textContent = `${due.length} thẻ đến hạn · ${total} thẻ tổng · streak ${streak} ngày`;
+    const card = $("review-card");
+    const empty = $("empty");
+    if (due.length === 0) {
+      card.hidden = true;
+      const next = Object.values(state.cards).map((c) => c.due).sort()[0];
+      empty.hidden = false;
+      empty.textContent =
+        total === 0
+          ? "Chưa có thẻ nào. Câu quiz làm sai và thuật ngữ bạn thêm sẽ xuất hiện ở đây."
+          : `Hết thẻ cho hôm nay.${next ? ` Thẻ kế tiếp đến hạn ${next}.` : ""}`;
+      return;
+    }
+    empty.hidden = true;
+    card.hidden = false;
+    const id = due[0];
+    const r = resolve(id)!;
+    $("card-kind").textContent = r.kind === "quiz" ? `Quiz · ${r.from}` : "Thuật ngữ";
+    $("card-prompt").textContent = r.kind === "quiz" ? r.q : `${r.term} là gì?`;
+    const opts = $("card-options");
+    opts.replaceChildren();
+    if (r.kind === "quiz") r.options.forEach((o) => opts.append(Object.assign(document.createElement("li"), { textContent: o })));
+    opts.hidden = r.kind !== "quiz";
+    $("card-answer").hidden = true;
+    $("grades").hidden = true;
+    $("reveal").hidden = false;
+    $("reveal").onclick = () => {
+      $("card-answer-text").textContent = r.kind === "quiz" ? `Đáp án: ${r.options[r.answer]}` : r.definition;
+      $("card-explain").textContent = r.kind === "quiz" ? r.explain : "";
+      $("card-answer").hidden = false;
+      $("reveal").hidden = true;
+      const grades = $("grades");
+      grades.replaceChildren(
+        ...GRADES.map((g) => {
+          const b = Object.assign(document.createElement("button"), { type: "button", textContent: g.label });
+          b.onclick = () => {
+            state = gradeCard(state, id, g.q, today);
+            save(state);
+            render();
+          };
+          return b;
+        }),
+      );
+      grades.hidden = false;
+    };
+  }
+
+  fetch(`${base}/content.json`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+    .then((m: Manifest) => {
+      manifest = m;
+      render();
+    })
+    .catch(() => {
+      $("summary").textContent = "";
+      $("manifest-error").hidden = false;
+    });
+</script>

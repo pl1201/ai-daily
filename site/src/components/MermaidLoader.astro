@@ -1,0 +1,22 @@
+---
+// Vẽ các <pre class="mermaid"> trên trang. Thư viện chỉ được tải khi trang thật sự có sơ đồ.
+---
+
+<script>
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>("pre.mermaid"));
+  if (nodes.length > 0) {
+    const root = document.documentElement;
+    const dark =
+      root.dataset.theme === "dark" ||
+      (root.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    import("mermaid")
+      .then(async ({ default: mermaid }) => {
+        mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
+        await mermaid.run({ nodes });
+      })
+      .catch(() => {
+        // Không vẽ được (offline lần đầu): giữ nguyên mã nguồn sơ đồ để vẫn đọc được.
+        nodes.forEach((n) => n.classList.add("mermaid-failed"));
+      });
+  }
+</script>

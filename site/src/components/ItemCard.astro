@@ -3,8 +3,11 @@ import { sourceLabel, type Item } from "../lib/data";
 interface Props {
   item: Item;
   showDelta?: boolean;
+  /** slug bài học/thuật ngữ -> tên hiển thị */
+  labels?: Record<string, string>;
 }
-const { item, showDelta = false } = Astro.props;
+const { item, showDelta = false, labels = {} } = Astro.props;
+const label = (slug: string) => labels[slug] ?? slug.split("/").pop()!.replaceAll("-", " ");
 const m = item.metrics;
 const facts: string[] = [];
 if (m.points !== undefined) facts.push(`${m.points} điểm`);
@@ -13,6 +16,7 @@ if (m.reactions !== undefined) facts.push(`${m.reactions} lượt thích`);
 if (m.upvotes !== undefined) facts.push(`▲ ${m.upvotes}`);
 if (m.stars !== undefined) facts.push(`★ ${m.stars}`);
 if (showDelta && m.stars_delta) facts.push(`+${m.stars_delta} sao so với hôm qua`);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <article class="card" data-id={item.id}>
@@ -26,6 +30,19 @@ if (showDelta && m.stars_delta) facts.push(`+${m.stars_delta} sao so với hôm 
   </p>
   {item.why_read && <p class="why"><strong>Vì sao đáng đọc:</strong> {item.why_read}</p>}
   {item.summary && <p class="summary">{item.summary}</p>}
+  {
+    (item.related_lessons.length > 0 || item.related_terms.length > 0) && (
+      <p class="learn-more">
+        Học thêm:{" "}
+        {item.related_lessons.map((s) => (
+          <a href={`${base}/lesson/${s}`}>{label(s)}</a>
+        ))}
+        {item.related_terms.map((s) => (
+          <a href={`${base}/glossary/${s}`}>{label(`glossary/${s}`)}</a>
+        ))}
+      </p>
+    )
+  }
   {
     item.tags.length > 0 && (
       <ul class="tags" aria-label="Thẻ">

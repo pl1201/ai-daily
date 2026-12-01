@@ -1,0 +1,86 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import MermaidLoader from "../../components/MermaidLoader.astro";
+import Quiz from "../../components/Quiz.astro";
+import ReadingList from "../../components/ReadingList.astro";
+import { baseUrl, getLessons, type Lesson } from "../../lib/content";
+import { TRACK_LABEL } from "../../lib/schedule";
+
+export const getStaticPaths = (async () => {
+  const lessons = await getLessons();
+  return lessons.map((lesson) => ({
+    params: { slug: lesson.id },
+    props: { lesson, all: lessons },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  lesson: Lesson;
+  all: Lesson[];
+}
+const { lesson, all } = Astro.props;
+const d = lesson.data;
+const { Content } = await render(lesson);
+const prereqs = d.prerequisites.map((id) => all.find((l) => l.id === id)).filter(Boolean) as Lesson[];
+const siblings = all.filter((l) => l.data.track === d.track);
+const idx = siblings.findIndex((l) => l.id === lesson.id);
+const next = siblings[idx + 1];
+---
+
+<Base title={d.title} description={`Bài học ${TRACK_LABEL[d.track] ?? d.track}: ${d.title}`}>
+  <article class="lesson">
+    <p class="crumbs">
+      <a href={baseUrl("/tracks")}>Lộ trình</a> ›
+      <a href={baseUrl(`/tracks/${d.track}`)}>{TRACK_LABEL[d.track] ?? d.track}</a>
+    </p>
+    <h1>{d.title}</h1>
+    <p class="meta">
+      <span>{d.est_minutes} phút đọc</span>
+      <span>{d.level === "advanced" ? "Nâng cao" : "Trung cấp"}</span>
+      {
+        d.status === "draft" ? (
+          <span class="draft" title="Chưa được chủ dự án duyệt. Hãy đối chiếu với nguồn ở cuối bài.">Bản nháp</span>
+        ) : (
+          <span class="reviewed">Đã duyệt{d.last_verified ? ` · kiểm tra ${d.last_verified.toISOString().slice(0, 10)}` : ""}</span>
+        )
+      }
+    </p>
+    {
+      d.status === "draft" && (
+        <p class="notice" role="note">
+          Bài này đang ở trạng thái <strong>bản nháp</strong>: nội dung được viết kèm nguồn nhưng chưa được duyệt.
+          Hãy đối chiếu các khẳng định quan trọng với phần "Đọc thêm" trước khi dùng.
+        </p>
+      )
+    }
+    {
+      prereqs.length > 0 && (
+        <p class="prereq">
+          Nên biết trước:{" "}
+          {prereqs.map((p, i) => (
+            <>
+              {i > 0 && ", "}
+              <a href={baseUrl(`/lesson/${p.id}`)}>{p.data.title}</a>
+            </>
+          ))}
+        </p>
+      )
+    }
+
+    <div class="prose"><Content /></div>
+
+    <ReadingList sources={d.sources} />
+    <Quiz slug={lesson.id} quiz={d.quiz} />
+
+    {
+      next && (
+        <p class="next">
+          Bài tiếp theo trong lộ trình: <a href={baseUrl(`/lesson/${next.id}`)}>{next.data.title}</a>
+        </p>
+      )
+    }
+  </article>
+  <MermaidLoader />
+</Base>

@@ -3,7 +3,7 @@
   "date": "2026-12-02",
   "generated_at": "2026-12-01T23:07:00Z",
   "run": {
-    "run_id": "977f39762fdc",
+    "run_id": "c167964e27d9",
     "trigger": "local",
     "duration_s": 0.03,
     "agent": null
@@ -107,7 +107,7 @@
     }
   },
   "headline": null,
-  "lesson_of_the_day": null,
+  "lesson_of_the_day": "inference-optimization/quantization-ptq-gptq-awq",
   "sections": {
     "dev_news": [
       {
@@ -475,7 +475,9 @@
         ],
         "summary": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "inference-optimization/quantization-ptq-gptq-awq"
+        ],
         "related_terms": [],
         "also_on": []
       }

@@ -6,6 +6,7 @@ import logging
 import time
 import uuid
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -19,8 +20,10 @@ from crawler.adapters.hackernews import HackerNews
 from crawler.adapters.hf_papers import HfPapers
 from crawler.adapters.lobsters import Lobsters
 from crawler.adapters.rss import RssFeed
+from crawler.lessons import Lesson, LintError, Term, load_all, schedule
 from crawler.models import DailyData, Item, RunInfo, SourceStatus
 from crawler.pipeline.dedupe import dedupe
+from crawler.pipeline.link import link
 from crawler.pipeline.rank import Interests, rank
 from crawler.storage import all_items, load_previous, previous_stars
 from crawler.util import utc_now, vn_date
@@ -38,6 +41,24 @@ REGISTRY: dict[str, type[Adapter]] = {
 
 # Tin/paper đã hiện hôm trước thì không lặp lại. Repo thì có (cần theo dõi sao tăng).
 NO_REPEAT_CATEGORIES = {"dev_news", "ai_news", "paper"}
+
+
+@dataclass(frozen=True)
+class Content:
+    """Bài học và thuật ngữ đã qua lint, dùng để liên kết và chọn bài của ngày."""
+
+    lessons: list[Lesson]
+    terms: list[Term]
+
+
+def load_content() -> Content | None:
+    """Lỗi nội dung không được làm hỏng bản tin: ghi cảnh báo và chạy tiếp không có phần học."""
+    try:
+        lessons, terms = load_all()
+    except LintError as exc:
+        log.warning("bỏ qua bài học/thuật ngữ vì lint lỗi:\n%s", exc)
+        return None
+    return Content(lessons, terms)
 
 
 class AllSourcesFailed(Exception):
@@ -68,6 +89,7 @@ def run(
     data_dir: Path,
     interests: Interests,
     *,
+    content: Content | None = None,
     adapters: list[Adapter] | None = None,
     now: datetime | None = None,
     trigger: str = "local",
@@ -106,6 +128,8 @@ def run(
         items = [i for i in items if not (i.id in seen and i.category in NO_REPEAT_CATEGORIES)]
         log.info("bỏ %d item đã hiện hôm trước", before - len(items))
 
+    if content is not None:
+        link(items, content.lessons, content.terms)
     sections = rank(items, config.get("max_items_per_section", 15), interests, now)
 
     # "Sao tăng nhanh": so với file ngày gần nhất trước đó.
@@ -128,6 +152,7 @@ def run(
             duration_s=round(time.monotonic() - started, 2),
         ),
         sources=statuses,
+        lesson_of_the_day=schedule(content.lessons, day) if content else None,
         sections=sections,
         rising_repos=rising[:10],
     )

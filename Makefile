@@ -1,7 +1,7 @@
 # Học mỗi ngày. Chạy `make help` để xem lệnh.
 # Windows: dùng Git Bash (đi kèm Git for Windows) để chạy make.
 .DEFAULT_GOAL := help
-.PHONY: help setup crawl sample dev build test lint fmt schema
+.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint verify-sources papers
 
 # uv trên một số máy Windows/proxy cần kho chứng chỉ hệ thống để tải gói.
 export UV_SYSTEM_CERTS ?= 1
@@ -26,12 +26,14 @@ dev:  ## Chạy site local với dữ liệu mẫu, không cần mạng
 build:  ## Build site (đọc DATA_DIR, mặc định data/)
 	cd site && npm run build
 
-test:  ## pytest (không mạng)
+test:  ## pytest + test của site (node --test), không mạng
 	$(PY) -m pytest -q
+	cd site && node --test "tests/*.test.ts"
 
-lint:  ## ruff
+lint:  ## ruff + kiểm tra bài học
 	uv run ruff check .
 	uv run ruff format --check .
+	$(PY) -m crawler.lessons
 
 fmt:  ## Tự sửa format
 	uv run ruff check . --fix
@@ -39,3 +41,12 @@ fmt:  ## Tự sửa format
 
 schema:  ## Sinh lại schema/*.json từ model pydantic
 	$(PY) -m crawler.schema_gen
+
+lessons-lint:  ## Kiểm tra front-matter, mục, quiz, prerequisite của bài học và thuật ngữ
+	$(PY) -m crawler.lessons
+
+verify-sources:  ## Kiểm chứng link và paper arXiv trong sources của bài học (cần mạng)
+	$(PY) -m crawler.verify_sources
+
+papers:  ## Tìm paper mới nhất: make papers Q="speculative decoding"
+	$(PY) -m crawler.arxiv_search "$(Q)" --abstracts

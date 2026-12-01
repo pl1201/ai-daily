@@ -1,0 +1,57 @@
+---
+import Base from "../../layouts/Base.astro";
+import LessonCard from "../../components/LessonCard.astro";
+import { baseUrl, getLessons, toRef } from "../../lib/content";
+import { loadLatest } from "../../lib/data";
+import { schedule } from "../../lib/schedule";
+
+const lessons = await getLessons();
+const day = loadLatest();
+// Bài của ngày do crawler chọn; thiếu thì tự tính cùng thuật toán.
+const slug = day?.lesson_of_the_day ?? (day ? schedule(lessons.map(toRef), day.date) : null);
+const today = lessons.find((l) => l.id === slug) ?? lessons[0];
+const manifest = lessons.map((l) => ({
+  slug: l.id,
+  track: l.data.track,
+  order: l.data.order,
+  title: l.data.title,
+}));
+---
+
+<Base title="Bài học hôm nay">
+  <header class="page-head">
+    <h1>Bài học hôm nay</h1>
+    <p class="sub">Mỗi ngày một bài, xoay vòng giữa các lộ trình. Chọn lộ trình ưu tiên trong Cài đặt.</p>
+  </header>
+
+  {
+    today ? (
+      <LessonCard lesson={today} heading="Hôm nay" />
+    ) : (
+      <p class="muted">Chưa có bài học nào.</p>
+    )
+  }
+  <p><a href={baseUrl("/tracks")}>Xem tất cả lộ trình →</a></p>
+
+  <script type="application/json" id="manifest" set:html={JSON.stringify(manifest)} />
+</Base>
+
+<script>
+  // Nếu bạn đã chọn track ưu tiên, bài hôm nay chọn trong các track đó.
+  import { load } from "../../lib/state.ts";
+  import { schedule, todayVN } from "../../lib/schedule.ts";
+
+  const priority = load().settings.priority_tracks;
+  if (priority.length > 0) {
+    const manifest: { slug: string; track: string; order: number; title: string }[] = JSON.parse(
+      document.getElementById("manifest")!.textContent || "[]",
+    );
+    const slug = schedule(manifest, todayVN(), priority);
+    const pick = manifest.find((m) => m.slug === slug);
+    const link = document.querySelector<HTMLAnchorElement>("[data-lesson-link]");
+    if (pick && link) {
+      link.textContent = pick.title;
+      link.href = link.href.replace(/\/lesson\/.*$/, `/lesson/${pick.slug}`);
+    }
+  }
+</script>

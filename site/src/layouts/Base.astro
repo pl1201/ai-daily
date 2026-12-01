@@ -8,9 +8,14 @@ const { title, description = "Tin dev và AI, repo mới, paper mới và một 
   Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const path = Astro.url.pathname.replace(/\/$/, "");
+const is = (p: string) => path === `${base}${p}` || path.startsWith(`${base}${p}/`);
 const nav = [
-  { href: `${base}/`, label: "Hôm nay", active: path === base || path === `${base}/today` },
-  { href: `${base}/status`, label: "Trạng thái", active: path === `${base}/status` },
+  { href: `${base}/`, label: "Hôm nay", active: path === base || is("/today") },
+  { href: `${base}/lesson`, label: "Bài học", active: is("/lesson") },
+  { href: `${base}/review`, label: "Ôn tập", active: is("/review") },
+  { href: `${base}/tracks`, label: "Lộ trình", active: is("/tracks") },
+  { href: `${base}/glossary`, label: "Thuật ngữ", active: is("/glossary") },
+  { href: `${base}/status`, label: "Trạng thái", active: is("/status") },
 ];
 ---
 
@@ -22,10 +27,21 @@ const nav = [
     <meta name="description" content={description} />
     <meta name="color-scheme" content="light dark" />
     <title>{title} · Học mỗi ngày</title>
+    <script is:inline>
+      // Áp dụng giao diện đã chọn trước khi vẽ để không bị nháy. Lỗi storage thì bỏ qua.
+      try {
+        var s = JSON.parse(localStorage.getItem("ai-daily:v1") || "{}");
+        var t = s && s.settings && s.settings.theme;
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={`${base}/`}>Học mỗi ngày</a>
+      <div class="top">
+        <a class="brand" href={`${base}/`}>Học mỗi ngày</a>
+        <span class="streak" data-streak hidden title="Số ngày liên tiếp hoàn thành quiz"></span>
+      </div>
       <nav aria-label="Chính">
         {
           nav.map((n) => (
@@ -42,7 +58,20 @@ const nav = [
     <footer class="site-footer">
       <p>
         Tự động cập nhật mỗi sáng. Mọi tin đều link về bài gốc; tóm tắt lấy từ mô tả của nguồn.
+        Bài học đánh dấu "Bản nháp" chưa được duyệt.
       </p>
     </footer>
+    <script>
+      import { load } from "../lib/state.ts";
+      import { todayVN } from "../lib/schedule.ts";
+      import { displayStreak } from "../lib/streak.ts";
+
+      const n = displayStreak(load().streak, todayVN());
+      const el = document.querySelector<HTMLElement>("[data-streak]");
+      if (el && n > 0) {
+        el.textContent = `🔥 ${n} ngày`;
+        el.hidden = false;
+      }
+    </script>
   </body>
 </html>

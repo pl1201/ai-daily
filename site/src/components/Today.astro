@@ -1,8 +1,17 @@
 ---
 import ItemCard from "./ItemCard.astro";
+import LessonCard from "./LessonCard.astro";
+import { getLessons, getTerms } from "../lib/content";
 import { formatDate, formatDateTime, loadLatest } from "../lib/data";
 
 const day = loadLatest();
+const lessons = await getLessons();
+const terms = await getTerms();
+const labels: Record<string, string> = {
+  ...Object.fromEntries(lessons.map((l) => [l.id, l.data.title])),
+  ...Object.fromEntries(terms.map((t) => [`glossary/${t.id}`, t.data.term])),
+};
+const lesson = day?.lesson_of_the_day ? lessons.find((l) => l.id === day.lesson_of_the_day) : null;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const sections = day
   ? [
@@ -32,6 +41,12 @@ const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === 
         </p>
       </header>
 
+      {lesson && (
+        <section aria-label="Bài học hôm nay">
+          <LessonCard lesson={lesson} heading="Bài học hôm nay" />
+        </section>
+      )}
+
       {day.headline && day.headline.length > 0 && (
         <section class="headline" aria-label="Sáng nay có gì">
           <h2>Sáng nay có gì</h2>
@@ -54,7 +69,7 @@ const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === 
       {day.rising_repos.length > 0 && (
         <section id="rising">
           <h2>Sao tăng nhanh</h2>
-          {day.rising_repos.map((item) => <ItemCard item={item} showDelta />)}
+          {day.rising_repos.map((item) => <ItemCard item={item} showDelta labels={labels} />)}
         </section>
       )}
 
@@ -64,7 +79,7 @@ const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === 
           {s.items.length === 0 ? (
             <p class="muted">Chưa có mục nào hôm nay.</p>
           ) : (
-            s.items.map((item) => <ItemCard item={item} />)
+            s.items.map((item) => <ItemCard item={item} labels={labels} />)
           )}
         </section>
       ))}

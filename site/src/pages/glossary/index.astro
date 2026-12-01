@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import { baseUrl, getTerms } from "../../lib/content";
+
+const terms = await getTerms();
+---
+
+<Base title="Thuật ngữ">
+  <header class="page-head">
+    <h1>Thuật ngữ</h1>
+    <p class="sub">{terms.length} thuật ngữ. Mở một mục để thêm vào hàng ôn tập.</p>
+  </header>
+  {terms.length === 0 && <p class="muted">Chưa có thuật ngữ nào.</p>}
+  <dl class="glossary">
+    {
+      terms.map((t) => (
+        <div>
+          <dt><a href={baseUrl(`/glossary/${t.id}`)}>{t.data.term}</a></dt>
+          <dd>{t.data.definition}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</Base>

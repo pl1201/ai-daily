@@ -14,7 +14,7 @@ import yaml
 
 from crawler import storage
 from crawler.pipeline.rank import load_interests
-from crawler.runner import build_adapters, run
+from crawler.runner import build_adapters, load_content, run
 from tests.routing import make_handler
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +35,7 @@ def main() -> None:
             client,
             OUT,
             interests,
+            content=load_content(),
             adapters=adapters,
             now=FIRST_RUN + timedelta(days=offset),
             trigger="local",

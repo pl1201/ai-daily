@@ -1,0 +1,31 @@
+---
+import Base from "../../layouts/Base.astro";
+import { baseUrl, getLessons } from "../../lib/content";
+import { TRACKS, TRACK_LABEL } from "../../lib/schedule";
+
+const lessons = await getLessons();
+const rows = TRACKS.map((t) => ({
+  id: t,
+  label: TRACK_LABEL[t],
+  lessons: lessons.filter((l) => l.data.track === t),
+}));
+---
+
+<Base title="Lộ trình học">
+  <header class="page-head">
+    <h1>Lộ trình học</h1>
+    <p class="sub">7 lộ trình. Mỗi lộ trình có sơ đồ thứ tự và bài tiên quyết.</p>
+  </header>
+  {
+    rows.map((r) => (
+      <article class="card">
+        <h3><a href={baseUrl(`/tracks/${r.id}`)}>{r.label}</a></h3>
+        <p class="meta">
+          <span>{r.lessons.length} bài</span>
+          <span>{r.lessons.reduce((n, l) => n + l.data.est_minutes, 0)} phút</span>
+          {r.lessons.length === 0 && <span class="muted">Chưa có bài</span>}
+        </p>
+      </article>
+    ))
+  }
+</Base>

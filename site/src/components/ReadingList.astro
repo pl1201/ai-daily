@@ -1,0 +1,25 @@
+---
+import { formatPublished, readingList, type Lesson } from "../lib/content";
+interface Props {
+  sources: Lesson["data"]["sources"];
+}
+const items = readingList(Astro.props.sources);
+const kindLabel = { official: "Tài liệu chính thức", paper: "Paper", other: "Tham khảo" } as const;
+---
+
+<section class="reading">
+  <h2>Đọc thêm</h2>
+  <p class="muted">Tài liệu chính thức trước, paper mới nhất xếp trước.</p>
+  <ul>
+    {
+      items.map((s) => (
+        <li>
+          <span class={`kind ${s.kind}`}>{kindLabel[s.kind]}</span>
+          <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
+          {s.published && <span class="muted"> · {formatPublished(s.published)}</span>}
+          {s.note && <div class="note muted">{s.note}</div>}
+        </li>
+      ))
+    }
+  </ul>
+</section>
