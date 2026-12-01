@@ -162,11 +162,11 @@ for model in ("nhỏ", "lớn"):
 Kết quả khi chạy (2026-12-01):
 
 ```
-mô hình nhỏ : p50=  1.6ms p95=  8.4ms | lỗi 1.5% | chi phí $0.069 / 200 lượt
-mô hình lớn : p50=  1.6ms p95=  8.5ms | lỗi 8.0% | chi phí $1.376 / 200 lượt
+mô hình nhỏ : p50=  1.0ms p95=  8.0ms | lỗi 1.5% | chi phí $0.069 / 200 lượt
+mô hình lớn : p50=  1.0ms p95=  8.0ms | lỗi 8.0% | chi phí $1.376 / 200 lượt
 ```
 
-Chú ý p50 chỉ 1,6 ms nhưng p95 gấp 5 lần (đuôi dài do phân phối thời gian ngủ tự đặt), và chi phí mô hình "lớn" gấp khoảng 20 lần với cùng 200 lượt. Độ trễ ở đây lấy từ đồng hồ giả lập nên kết quả xác định; mục đích là minh họa cách ghi và tổng hợp, không đo mô hình thật. Với hệ thật, dùng SDK OpenTelemetry thay cho decorator tự viết để span đi vào bộ thu thập chuẩn.
+Chú ý p50 chỉ 1,0 ms nhưng p95 gấp 8 lần (đuôi dài do phân phối thời gian ngủ tự đặt), và chi phí mô hình "lớn" gấp khoảng 20 lần với cùng 200 lượt. Độ trễ ở đây lấy từ đồng hồ giả lập nên kết quả xác định; mục đích là minh họa cách ghi và tổng hợp, không đo mô hình thật. Với hệ thật, dùng SDK OpenTelemetry thay cho decorator tự viết để span đi vào bộ thu thập chuẩn.
 
 ## Trong production
 
