@@ -66,14 +66,31 @@ def write_index(data_dir: Path, day: DailyData) -> None:
     _dump(data_dir / "index.json", payload)
 
 
-def previous_stars(data_dir: Path, before: date) -> dict[str, int]:
-    """Số sao của các repo trong file ngày gần nhất trước `before` (để tính tăng nhanh)."""
+def load_previous(data_dir: Path, before: date) -> DailyData | None:
+    """File ngày gần nhất trước `before`; None nếu chưa có.
+
+    File hỏng thì bỏ qua và thử file cũ hơn, không làm vỡ cả lần chạy.
+    """
     days = sorted(
         (p for p in data_dir.glob("????-??-??.json") if p.stem < before.isoformat()),
         reverse=True,
     )
-    if not days:
+    for path in days:
+        try:
+            return DailyData.model_validate_json(path.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+    return None
+
+
+def all_items(day: DailyData) -> list[Item]:
+    sections = day.sections
+    return [*sections.dev_news, *sections.ai_news, *sections.repos, *sections.papers]
+
+
+def previous_stars(prev: DailyData | None) -> dict[str, int]:
+    """Số sao của các repo trong ngày trước (để tính "sao tăng nhanh")."""
+    if prev is None:
         return {}
-    prev = DailyData.model_validate_json(days[0].read_text(encoding="utf-8"))
-    pool: list[Item] = [*prev.sections.repos, *prev.rising_repos]
+    pool = [*prev.sections.repos, *prev.rising_repos]
     return {i.id: int(i.metrics["stars"]) for i in pool if "stars" in i.metrics}

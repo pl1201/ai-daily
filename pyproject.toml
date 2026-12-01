@@ -9,6 +9,7 @@ dependencies = [
     "pyyaml>=6.0",
     "jsonschema>=4.22",
     "truststore>=0.9",  # httpx xác thực TLS bằng kho chứng chỉ hệ thống (proxy/AV doanh nghiệp)
+    "feedparser>=6.0.14",
 ]
 
 [dependency-groups]
@@ -32,3 +33,5 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+# Docstring/comment tiếng Việt hay dài hơn 100 cột; `ruff format` đã lo phần code.
+ignore = ["E501"]

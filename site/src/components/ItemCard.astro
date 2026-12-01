@@ -9,6 +9,8 @@ const m = item.metrics;
 const facts: string[] = [];
 if (m.points !== undefined) facts.push(`${m.points} điểm`);
 if (m.comments !== undefined) facts.push(`${m.comments} bình luận`);
+if (m.reactions !== undefined) facts.push(`${m.reactions} lượt thích`);
+if (m.upvotes !== undefined) facts.push(`▲ ${m.upvotes}`);
 if (m.stars !== undefined) facts.push(`★ ${m.stars}`);
 if (showDelta && m.stars_delta) facts.push(`+${m.stars_delta} sao so với hôm qua`);
 ---

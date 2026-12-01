@@ -1,5 +1,5 @@
 # Bật/tắt nguồn và giới hạn số item. Thêm nguồn mới: xem docs/flows.md mục 4.6.
-# Kiểm tra nguồn: docs/sources.md
+# Kiểm tra nguồn (endpoint, giới hạn, điều khoản, ngày): docs/sources.md
 
 user_agent: "ai-daily/0.1 (+https://github.com/pl1201/ai-daily)"
 max_items_per_section: 15
@@ -13,6 +13,22 @@ sources:
     category: dev_news
     min_points: 50        # chỉ lấy bài từ 50 điểm trở lên trong 24 giờ qua
     hits: 50
+
+  lobsters:
+    enabled: true
+    category: dev_news
+    tags: [ai, ml, devops, python]
+    max_age_days: 2
+    delay_between_requests_s: 1
+
+  devto:
+    enabled: true
+    category: dev_news
+    tags: [ai, machinelearning, devops, python]
+    top_days: 1
+    per_page: 30
+    delay_between_requests_s: 1
+
   github:
     enabled: true
     category: repo
@@ -21,3 +37,34 @@ sources:
     min_stars: 20
     delay_between_requests_s: 2     # Search API: 30 request/phút, ta dùng thưa hơn nhiều
     topics: [llm, machine-learning, mlops, devops, inference]
+    spam_threshold: 2               # số dấu hiệu nghi ngờ để loại repo (xem docs/ranking.md)
+
+  arxiv:
+    enabled: true
+    category: paper
+    query: "cat:cs.CL OR cat:cs.LG OR cat:cs.AI"
+    max_results: 100                # một request duy nhất (luật: <= 1 request / 3 giây)
+    max_age_days: 3
+
+  hf_papers:
+    enabled: true
+    category: paper
+    limit: 50
+
+  # Mỗi feed là một nguồn riêng trong /status. Chỉ giữ blog có RSS chính thức (docs/sources.md mục 3).
+  rss:
+    enabled: true
+    category: ai_news
+    max_age_days: 7        # tin đã xuất hiện hôm trước sẽ bị loại, nên không lặp lại
+    limit_per_feed: 10
+    feeds:
+      - {name: openai, url: "https://openai.com/news/rss.xml"}
+      - {name: deepmind, url: "https://deepmind.google/blog/rss.xml"}
+      - {name: google-research, url: "https://research.google/blog/rss/"}
+      - {name: google-ai, url: "https://blog.google/technology/ai/rss/"}
+      - {name: huggingface, url: "https://huggingface.co/blog/feed.xml"}
+      - {name: pytorch, url: "https://pytorch.org/blog/feed.xml"}
+      - {name: mistral, url: "https://mistral.ai/rss.xml"}
+      - {name: nvidia, url: "https://developer.nvidia.com/blog/feed/"}
+      - {name: meta-engineering, url: "https://engineering.fb.com/category/ml-applications/feed/"}
+      - {name: aws-ml, url: "https://aws.amazon.com/blogs/machine-learning/feed/"}

@@ -1,0 +1,85 @@
+# Sở thích và công thức xếp hạng. Giải thích đầy đủ + ví dụ tính tay: docs/ranking.md
+#
+# Cách khớp từ khóa: không phân biệt hoa thường, theo ranh giới từ.
+#   - khớp trong tiêu đề: tính đủ trọng số
+#   - khớp trong tag/tóm tắt: tính nửa trọng số
+# Mỗi từ khóa chỉ tính một lần cho mỗi item.
+
+ranking:
+  weight_source: 0.45     # điểm nguồn (points, sao, upvote...) đã chuẩn hóa trong từng nguồn
+  weight_freshness: 0.25  # độ mới, giảm một nửa sau mỗi `half_life_hours`
+  weight_keyword: 0.30    # khớp sở thích
+  keyword_cap: 3.0        # tổng trọng số từ khóa đạt mức này thì được 100 điểm từ khóa
+  offtopic_penalty: 0.6   # nhân vào điểm cuối nếu không khớp từ khóa nào
+  neutral_source_score: 50  # nguồn không có chỉ số (RSS blog, arXiv)
+  cross_source_bonus: 10  # cộng cho mỗi nguồn khác cũng đăng item này (sau khử trùng lặp)
+  half_life_hours:
+    dev_news: 12
+    ai_news: 36
+    paper: 48
+    repo: 72
+
+keywords:
+  3:
+    - llm
+    - llms
+    - large language model
+    - inference
+    - quantization
+    - quantized
+    - speculative decoding
+    - kv cache
+    - vllm
+    - llama.cpp
+    - rag
+    - retrieval-augmented
+    - agent
+    - agents
+    - agentic
+    - mlops
+    - evaluation
+    - benchmark
+    - benchmarks
+    - fine-tuning
+    - lora
+    - mcp
+  2:
+    - transformer
+    - attention
+    - gpu
+    - cuda
+    - triton
+    - pytorch
+    - distillation
+    - embedding
+    - embeddings
+    - reasoning
+    - prompt
+    - tokenizer
+    - latency
+    - throughput
+    - observability
+    - kubernetes
+    - docker
+    - ci/cd
+    - sre
+    - devops
+    - terraform
+    - monitoring
+    - quant
+    - backtesting
+    - time series
+  1:
+    - ai
+    - openai
+    - gemini
+    - claude
+    - gpt
+    - model
+    - models
+    - open source
+    - python
+    - linux
+    - postgres
+    - rust
+    - security

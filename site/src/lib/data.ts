@@ -63,11 +63,26 @@ export function loadIndex(): Index {
 
 export const SOURCE_LABEL: Record<string, string> = {
   hackernews: "Hacker News",
+  lobsters: "Lobsters",
+  devto: "dev.to",
   github: "GitHub",
+  arxiv: "arXiv",
+  hf_papers: "HF Daily Papers",
+  "rss:openai": "OpenAI",
+  "rss:deepmind": "Google DeepMind",
+  "rss:google-research": "Google Research",
+  "rss:google-ai": "Google AI",
+  "rss:huggingface": "Hugging Face",
+  "rss:pytorch": "PyTorch",
+  "rss:mistral": "Mistral",
+  "rss:nvidia": "NVIDIA",
+  "rss:meta-engineering": "Meta Engineering",
+  "rss:aws-ml": "AWS ML",
 };
 
 export function sourceLabel(source: string): string {
-  return SOURCE_LABEL[source] ?? source;
+  // Nguồn lạ vẫn hiển thị được: bỏ tiền tố "rss:".
+  return SOURCE_LABEL[source] ?? source.replace(/^rss:/, "");
 }
 
 const fmt = new Intl.DateTimeFormat("vi-VN", {

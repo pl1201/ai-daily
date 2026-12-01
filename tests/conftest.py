@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -8,18 +7,21 @@ import httpx
 import pytest
 import yaml
 
-FIXTURES = Path(__file__).parent / "fixtures"
+from crawler.pipeline.rank import load_interests
+from tests.routing import fixture_json, make_handler  # noqa: F401  (re-export cho test)
+
 ROOT = Path(__file__).resolve().parent.parent
 NOW = datetime(2026, 12, 1, 23, 7, tzinfo=UTC)  # 06:07 ngày 2026-12-02 giờ VN
-
-
-def fixture_json(name: str) -> dict:
-    return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
 @pytest.fixture
 def config() -> dict:
     return yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def interests():
+    return load_interests(ROOT / "config" / "interests.yaml")
 
 
 class SleepRecorder(list):
@@ -40,20 +42,10 @@ def make_mock_client(handler) -> httpx.Client:
 
 
 def routing_handler(*, hn: bool = True, gh: bool = True):
-    def handler(request: httpx.Request) -> httpx.Response:
-        host = request.url.host
-        if host == "hn.algolia.com":
-            return (
-                httpx.Response(200, json=fixture_json("hn_algolia.json"))
-                if hn
-                else httpx.Response(500)
-            )
-        if host == "api.github.com":
-            return (
-                httpx.Response(200, json=fixture_json("github_search.json"))
-                if gh
-                else httpx.Response(500)
-            )
-        return httpx.Response(404)
-
-    return handler
+    """Tương thích ngược với test cũ: tắt hn/gh bằng cách trả 500."""
+    fail = set()
+    if not hn:
+        fail.add("hn.algolia.com")
+    if not gh:
+        fail.add("api.github.com")
+    return make_handler(fail=fail)

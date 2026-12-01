@@ -1,0 +1,363 @@
+[
+ {
+  "paper": {
+   "id": "2611.41292",
+   "authors": [
+    {
+     "_id": "6b0ecde2525c1e63e69479fc",
+     "name": "Debargha Ganguly",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e69479fd",
+     "name": "Vikash Singh",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e69479fe",
+     "name": "Wei Zhang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e69479ff",
+     "name": "Joe Stubbs",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a00",
+     "name": "Sreehari Sankar",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a01",
+     "name": "Mohsen Hariri",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a02",
+     "name": "Weicong Chen",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a03",
+     "name": "Yanyan Zhang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a04",
+     "name": "Shouren Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a05",
+     "name": "Wang Yang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a06",
+     "name": "Chaoda Song",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a07",
+     "name": "Alexander Nemecek",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a08",
+     "name": "Osama Zafar",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a09",
+     "name": "Idan Davidovich",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a0a",
+     "name": "Yuting Shao",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a0b",
+     "name": "Kai Ye",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a0c",
+     "name": "Biyao Zhang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a0d",
+     "name": "Xinpeng Li",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ecde2525c1e63e6947a0e",
+     "name": "Vipin Chaudhary",
+     "hidden": false
+    }
+   ],
+   "publishedAt": "2026-11-30T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-12-01T00:00:00.000Z",
+   "title": "Eureka: Lean Proofs as a Public Research Service",
+   "submittedOnDailyBy": {
+    "_id": "61deb0a302496c6d78da4ade",
+    "avatarUrl": "/avatars/4930b46a1f5655a2fcf2f1172bcadca4.svg",
+    "isPro": false,
+    "fullname": "Debargha Ganguly",
+    "user": "Debargha",
+    "type": "user",
+    "name": "Debargha"
+   },
+   "summary": "Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the user's statements are unchanged and replays the proof in Lean's kernel. Across eight benchmarks in competition mathematics, graduate stochastic processes and program verification, Eureka proves 1,896 of 2,012 entries (94.2%; the 12 Putnam 2025 problems also appear in PutnamBench). On PutnamBench it proves 670 of 672 problems for 0.17 per problem, counting failed attempts and pricing tokens at DeepSeek's off-peak list rates. This ties the lowest cost reported at this level of coverage; the other systems that reach it report 3.52 to $74 per problem. Eureka also proves all 12 Putnam 2025 problems, all 77 AlgoVeri tasks (writing each program as well as its proof), 188 of 189 VERINA tasks and 585 of 600 NTP4VC verification conditions, and refutes the remaining VERINA task and nine of the NTP4VC conditions. In the recorded runs, the model does most of its reasoning in the first third of a search and then tests candidate steps in Lean; model generation takes 86% of single-agent run time, and cached context accounts for 97% of tokens and 20% of cost. The harness and Lean tooling are open source, and all recorded runs are released.",
+   "upvotes": 1,
+   "discussionId": "6b0ecde2525c1e63e6947a0f",
+   "projectPage": "https://by-eureka.org/",
+   "githubRepo": "https://github.com/by-eureka/eureka",
+   "githubRepoAddedBy": "user",
+   "organization": {
+    "_id": "6518b14fb239dc7a34e6066c",
+    "name": "CWRU",
+    "fullname": "Case Western Reserve University",
+    "avatar": "https://www.gravatar.com/avatar/58b20177ec314fd6bb62f27c71067384?d=retro&size=100"
+   }
+  },
+  "publishedAt": "2026-11-29T19:00:00.000Z",
+  "title": "Eureka: Lean Proofs as a Public Research Service",
+  "summary": "Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the user's statements are unchanged and replays the proof in Lean's kernel. Across eight benchmarks in competition mathematics, graduate stochastic processes and program verification, Eureka proves 1,896 of 2,012 entries (94.2%; the 12 Putnam 2025 problems also appear in PutnamBench). On PutnamBench it proves 670 of 672 problems for 0.17 per problem, counting failed attempts and pricing tokens at DeepSeek's off-peak list rates. This ties the lowest cost reported at this level of coverage; the other systems that reach it report 3.52 to $74 per problem. Eureka also proves all 12 Putnam 2025 problems, all 77 AlgoVeri tasks (writing each program as well as its proof), 188 of 189 VERINA tasks and 585 of 600 NTP4VC verification conditions, and refutes the remaining VERINA task and nine of the NTP4VC conditions. In the recorded runs, the model does most of its reasoning in the first third of a search and then tests candidate steps in Lean; model generation takes 86% of single-agent run time, and cached context accounts for 97% of tokens and 20% of cost. The harness and Lean tooling are open source, and all recorded runs are released.",
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.41292.png",
+  "numComments": 1,
+  "submittedBy": {
+   "_id": "61deb0a302496c6d78da4ade",
+   "avatarUrl": "/avatars/4930b46a1f5655a2fcf2f1172bcadca4.svg",
+   "fullname": "Debargha Ganguly",
+   "name": "Debargha",
+   "type": "user",
+   "isPro": false,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 4,
+   "isUserFollowing": false
+  },
+  "organization": {
+   "_id": "6518b14fb239dc7a34e6066c",
+   "name": "CWRU",
+   "fullname": "Case Western Reserve University",
+   "avatar": "https://www.gravatar.com/avatar/58b20177ec314fd6bb62f27c71067384?d=retro&size=100"
+  },
+  "isAuthorParticipating": false
+ },
+ {
+  "paper": {
+   "id": "2611.37149",
+   "authors": [
+    {
+     "_id": "6b0ec48b525c1e63e69479cc",
+     "name": "Binjie Zhang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec48b525c1e63e69479cd",
+     "name": "Jiahao Tang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec48b525c1e63e69479ce",
+     "name": "Ling Xing",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec48b525c1e63e69479cf",
+     "name": "Alex Jinpeng Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec48b525c1e63e69479d0",
+     "name": "Mike Zheng Shou",
+     "hidden": false
+    }
+   ],
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/63a04fc7e648d425374bcd64/fLpxheDQH0SEVKBL4xR9S.gif"
+   ],
+   "publishedAt": "2026-11-27T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-12-01T00:00:00.000Z",
+   "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+   "submittedOnDailyBy": {
+    "_id": "63a04fc7e648d425374bcd64",
+    "avatarUrl": "/avatars/0e5133cdb4ab05ba4eb197902aa4da44.svg",
+    "isPro": false,
+    "fullname": "Binjie Zhang",
+    "user": "Benjaminzzz",
+    "type": "user",
+    "name": "Benjaminzzz"
+   },
+   "summary": "Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthinking and wastes tokens; on hard questions, passing unfinished flawed reasoning text across agents accumulates and propagates early visual errors. To overcome both limitations, we propose RELAY (Readout-Driven Early Stopping and Visual Relay), a simple, training-free early-stopping framework for multimodal multi-agent reasoning based on two core designs. First, we introduce Readout-Driven Early Stopping: while the initial agent is reasoning, we periodically read out its tentative answer and stop generation early once the prediction stabilizes with high confidence. Second, we design Context-Reset Visual Relay: when early readouts fail to stabilize with high confidence, we stop the initial agent early and reset the context by discarding its unfinished reasoning text. We then crop task-relevant image regions and pass only the visual information to a verification agent to re-evaluate the question in a clean context. Coupling these two designs saves tokens on easy questions and prevents error propagation on hard ones. Across MMStar, MathVista, and WeMath on Qwen3-VL-8B and 4B, RELAY improves accuracy by 3.1% and 3.4% over LatentMAS, reduces token cost by 24%-39%, and accelerates inference by 1.6x, while generalizing to text-based tasks without performance degradation.",
+   "upvotes": 1,
+   "discussionId": "6b0ec48b525c1e63e69479d1",
+   "ai_summary": "RELAY, a training-free early-stopping framework for multimodal multi-agent reasoning, uses confidence-based readout to stop easy questions early and resets context with cropped visual regions for hard questions, improving accuracy and reducing token cost.",
+   "ai_keywords": [
+    "vision-language models (VLMs)",
+    "multi-agent collaboration",
+    "test-time paradigm",
+    "multimodal multi-agent reasoning",
+    "training-free early-stopping",
+    "Readout-Driven Early Stopping",
+    "Context-Reset Visual Relay",
+    "verification agent",
+    "visual relay",
+    "context reset",
+    "LatentMAS",
+    "Qwen3-VL-8B",
+    "MMStar",
+    "MathVista",
+    "WeMath"
+   ],
+   "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+   "organization": {
+    "_id": "63a553c4ce5763e06f78669c",
+    "name": "showlab",
+    "fullname": "Show Lab",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1671779505215-63a55320ce5763e06f78519c.png"
+   }
+  },
+  "publishedAt": "2026-11-26T19:00:00.000Z",
+  "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+  "summary": "Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthinking and wastes tokens; on hard questions, passing unfinished flawed reasoning text across agents accumulates and propagates early visual errors. To overcome both limitations, we propose RELAY (Readout-Driven Early Stopping and Visual Relay), a simple, training-free early-stopping framework for multimodal multi-agent reasoning based on two core designs. First, we introduce Readout-Driven Early Stopping: while the initial agent is reasoning, we periodically read out its tentative answer and stop generation early once the prediction stabilizes with high confidence. Second, we design Context-Reset Visual Relay: when early readouts fail to stabilize with high confidence, we stop the initial agent early and reset the context by discarding its unfinished reasoning text. We then crop task-relevant image regions and pass only the visual information to a verification agent to re-evaluate the question in a clean context. Coupling these two designs saves tokens on easy questions and prevents error propagation on hard ones. Across MMStar, MathVista, and WeMath on Qwen3-VL-8B and 4B, RELAY improves accuracy by 3.1% and 3.4% over LatentMAS, reduces token cost by 24%-39%, and accelerates inference by 1.6x, while generalizing to text-based tasks without performance degradation.",
+  "mediaUrls": [
+   "https://cdn-uploads.huggingface.co/production/uploads/63a04fc7e648d425374bcd64/fLpxheDQH0SEVKBL4xR9S.gif"
+  ],
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37149.png",
+  "numComments": 1,
+  "submittedBy": {
+   "_id": "63a04fc7e648d425374bcd64",
+   "avatarUrl": "/avatars/0e5133cdb4ab05ba4eb197902aa4da44.svg",
+   "fullname": "Binjie Zhang",
+   "name": "Benjaminzzz",
+   "type": "user",
+   "isPro": false,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 1,
+   "isUserFollowing": false
+  },
+  "organization": {
+   "_id": "63a553c4ce5763e06f78669c",
+   "name": "showlab",
+   "fullname": "Show Lab",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1671779505215-63a55320ce5763e06f78519c.png"
+  },
+  "isAuthorParticipating": false
+ },
+ {
+  "paper": {
+   "id": "2611.37223",
+   "authors": [
+    {
+     "_id": "6b0ec38d525c1e63e69479b9",
+     "name": "Binjie Zhang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec38d525c1e63e69479ba",
+     "name": "Jiahao Tang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec38d525c1e63e69479bb",
+     "name": "Alex Jinpeng Wang",
+     "hidden": false
+    },
+    {
+     "_id": "6b0ec38d525c1e63e69479bc",
+     "name": "Mike Zheng",
+     "hidden": false
+    }
+   ],
+   "mediaUrls": [
+    "https://cdn-uploads.huggingface.co/production/uploads/63a04fc7e648d425374bcd64/9iu3-ethO-tfBz7R3KRxT.gif"
+   ],
+   "publishedAt": "2026-11-27T00:00:00.000Z",
+   "submittedOnDailyAt": "2026-12-01T00:00:00.000Z",
+   "title": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
+   "submittedOnDailyBy": {
+    "_id": "63a04fc7e648d425374bcd64",
+    "avatarUrl": "/avatars/0e5133cdb4ab05ba4eb197902aa4da44.svg",
+    "isPro": false,
+    "fullname": "Binjie Zhang",
+    "user": "Benjaminzzz",
+    "type": "user",
+    "name": "Benjaminzzz"
+   },
+   "summary": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher resolves key visual cues early in the reasoning prefix, whereas fine-grained visual ambiguities trigger repetitive self-checking in the tail until hitting the token limit. Because standard SFT selects and supervises trajectories at the endpoint, filtering by final answers (as in rejection fine-tuning, RFT) discards valid teacher prefixes whenever rollouts fail to finish, while full-trace supervision forces the student to imitate repetitive tail loops. To address both limitations, we propose Prefix Rejection Fine-Tuning (PRFT), a simple and general prefix-supervised SFT framework built on two core designs. First, Prefix Reward probes cached teacher prefix states in a single step to rescue unfinished trajectories whose early deduction already points to the correct answer. Second, Prefix Credit Assignment supervises only the informative reasoning prefix, removes the repetitive tail, and appends a clean stop-and-answer transition. Across student scales, in-domain and out-of-domain scientific VQA splits, and zero-shot external chart and math benchmarks, PRFT improves student natural accuracy over standard RFT by +6.7% on Qwen3.5-4B (68.0% -> 74.7%) and +4.7% on Qwen3.5-9B (70.8% -> 75.5%) while cutting thinking tokens by roughly half (1.97x-2.25x), outperforming existing SFT variants and online reinforcement learning baselines.",
+   "upvotes": 1,
+   "discussionId": "6b0ec38d525c1e63e69479bd",
+   "projectPage": "https://showlab.github.io/PRFT/",
+   "githubRepo": "https://github.com/showlab/PRFT",
+   "githubRepoAddedBy": "user",
+   "ai_summary": "A prefix-supervised fine-tuning method improves vision-language model reasoning on complex figures by rewarding correct early deductions and removing repetitive reasoning tails, yielding higher accuracy with fewer thinking tokens.",
+   "ai_keywords": [
+    "multimodal reasoning distillation",
+    "supervised fine-tuning (SFT)",
+    "vision-language model (VLM)",
+    "teacher model",
+    "student model",
+    "teacher trajectories",
+    "reasoning prefix",
+    "rejection fine-tuning (RFT)",
+    "Prefix Rejection Fine-Tuning (PRFT)",
+    "prefix-supervised SFT",
+    "Prefix Reward",
+    "cached teacher prefix states",
+    "Prefix Credit Assignment",
+    "stop-and-answer transition",
+    "online reinforcement learning",
+    "zero-shot",
+    "scientific VQA",
+    "thinking tokens",
+    "Qwen3.5-4B",
+    "Qwen3.5-9B"
+   ],
+   "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+   "githubStars": 0,
+   "organization": {
+    "_id": "63a553c4ce5763e06f78669c",
+    "name": "showlab",
+    "fullname": "Show Lab",
+    "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1671779505215-63a55320ce5763e06f78519c.png"
+   }
+  },
+  "publishedAt": "2026-11-26T19:00:00.000Z",
+  "title": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
+  "summary": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher resolves key visual cues early in the reasoning prefix, whereas fine-grained visual ambiguities trigger repetitive self-checking in the tail until hitting the token limit. Because standard SFT selects and supervises trajectories at the endpoint, filtering by final answers (as in rejection fine-tuning, RFT) discards valid teacher prefixes whenever rollouts fail to finish, while full-trace supervision forces the student to imitate repetitive tail loops. To address both limitations, we propose Prefix Rejection Fine-Tuning (PRFT), a simple and general prefix-supervised SFT framework built on two core designs. First, Prefix Reward probes cached teacher prefix states in a single step to rescue unfinished trajectories whose early deduction already points to the correct answer. Second, Prefix Credit Assignment supervises only the informative reasoning prefix, removes the repetitive tail, and appends a clean stop-and-answer transition. Across student scales, in-domain and out-of-domain scientific VQA splits, and zero-shot external chart and math benchmarks, PRFT improves student natural accuracy over standard RFT by +6.7% on Qwen3.5-4B (68.0% -> 74.7%) and +4.7% on Qwen3.5-9B (70.8% -> 75.5%) while cutting thinking tokens by roughly half (1.97x-2.25x), outperforming existing SFT variants and online reinforcement learning baselines.",
+  "mediaUrls": [
+   "https://cdn-uploads.huggingface.co/production/uploads/63a04fc7e648d425374bcd64/9iu3-ethO-tfBz7R3KRxT.gif"
+  ],
+  "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37223.png",
+  "numComments": 1,
+  "submittedBy": {
+   "_id": "63a04fc7e648d425374bcd64",
+   "avatarUrl": "/avatars/0e5133cdb4ab05ba4eb197902aa4da44.svg",
+   "fullname": "Binjie Zhang",
+   "name": "Benjaminzzz",
+   "type": "user",
+   "isPro": false,
+   "isHf": false,
+   "isHfAdmin": false,
+   "isMod": false,
+   "followerCount": 1,
+   "isUserFollowing": false
+  },
+  "organization": {
+   "_id": "63a553c4ce5763e06f78669c",
+   "name": "showlab",
+   "fullname": "Show Lab",
+   "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/1671779505215-63a55320ce5763e06f78519c.png"
+  },
+  "isAuthorParticipating": false
+ }
+]

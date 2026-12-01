@@ -11,6 +11,7 @@ from pathlib import Path
 import yaml
 
 from crawler import http, storage
+from crawler.pipeline.rank import load_interests
 from crawler.runner import AllSourcesFailed, run
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="crawler")
     parser.add_argument("--config", default=str(ROOT / "config" / "sources.yaml"))
+    parser.add_argument("--interests", default=str(ROOT / "config" / "interests.yaml"))
     parser.add_argument("--data-dir", default=os.environ.get("DATA_DIR", "data"))
     parser.add_argument("--trigger", choices=["schedule", "manual", "local"], default="local")
     args = parser.parse_args(argv)
@@ -33,7 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     client = http.make_client(config["user_agent"], config.get("http", {}).get("timeout_s", 20))
     try:
         with client:
-            day = run(config, client, data_dir, trigger=args.trigger)
+            interests = load_interests(Path(args.interests))
+            day = run(config, client, data_dir, interests, trigger=args.trigger)
         path = storage.write_day(data_dir, day)
     except AllSourcesFailed as exc:
         logging.error("Tất cả nguồn lỗi: %s", exc)
