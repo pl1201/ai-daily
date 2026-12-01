@@ -1,7 +1,8 @@
 # Schema dữ liệu
 
-> Trạng thái: **thiết kế (Giai đoạn 0)**. File JSON Schema thật sẽ được sinh từ model pydantic ở Giai đoạn 1
-> và đặt trong `schema/`. Tài liệu này là nguồn tham chiếu cho các trường.
+> Trạng thái: file ngày và `index.json` **đã hiện thực** (Giai đoạn 1). Model pydantic ở
+> [`crawler/models.py`](../crawler/models.py) là nguồn sự thật; `make schema` sinh [`schema/`](../schema/) từ đó và test
+> báo đỏ nếu hai bên lệch. Các mục 5–7 (agent, bài học, localStorage) vẫn là thiết kế cho giai đoạn sau.
 
 ## Mục lục
 
@@ -78,7 +79,7 @@ Ví dụ:
 | `run` | object | `run_id`, `trigger` (`schedule` / `manual`), `duration_s`, `agent` (`{provider, model, prompt_version, calls}` hoặc `null`) |
 | `sources` | object | Theo tên nguồn: `{status: "ok" \| "failed" \| "skipped", count, error?, fetched_at}`; nuôi trang `/status` |
 | `headline` | string[] \| null | 3 dòng "Sáng nay có gì" từ agent; `null` nếu không có |
-| `lesson_of_the_day` | string | slug `<track>/<slug>` theo lịch xoay vòng; chọn bài `reviewed` trước, `draft` sau |
+| `lesson_of_the_day` | string \| null | slug `<track>/<slug>` theo lịch xoay vòng; chọn bài `reviewed` trước, `draft` sau. **`null` cho tới Giai đoạn 3** (chưa có bài học) |
 | `sections` | object | `dev_news`, `ai_news`, `repos`, `papers`: mỗi mục là danh sách `Item` đã xếp hạng, tối đa 10–15 |
 | `rising_repos` | `Item[]` | Repo "tăng sao nhanh": so `stars` với file ngày trước; rỗng ở ngày đầu tiên |
 

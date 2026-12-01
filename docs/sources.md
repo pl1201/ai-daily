@@ -84,4 +84,10 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 - **Algolia HN:** trang tài liệu không trích xuất được, nên giới hạn request chưa có xác nhận chính thức; ta dùng rất ít.
 - **Telegram:** xác minh trực tiếp `chat_id` bắt buộc, độ dài tối đa 4096 và `parse_mode` khi làm Giai đoạn 4
   (bản tóm tắt của công cụ đọc trang chưa đủ tin cậy cho các chi tiết này).
+- **GitHub "repo mới theo sao" có nhiều repo rác:** lần chạy thật ngày 2026-12-01 cho thấy nhiều repo tên dạng
+  `…-windows` / `…-webui` với mô tả lặp lại và số sao bất thường (nghi bơm sao hoặc phát tán mã độc). Giai đoạn 2 phải thêm
+  bộ lọc (tuổi tài khoản/repo, tỉ lệ fork/sao, mô tả trùng lặp, chỉ lấy repo có README thật) và ghi vào `docs/ranking.md`.
+  Hiện tại chỉ link ra GitHub, không tải hay chạy gì từ các repo đó.
+- **Hacker News chưa lọc theo sở thích:** lần chạy thật có cả tin ngoài chủ đề (ví dụ đồ điện tử). `config/interests.yaml`
+  và xếp hạng theo từ khóa là việc của Giai đoạn 2.
 - **Dev.to và Lobsters:** chưa tìm thấy quy định về truy cập tự động; nếu bị 429 thì giảm tần suất hoặc bỏ nguồn.

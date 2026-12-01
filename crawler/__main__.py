@@ -1,0 +1,51 @@
+"""CLI: `python -m crawler` (hoặc `make crawl`). Ghi data/<hôm nay giờ VN>.json."""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import os
+import sys
+from pathlib import Path
+
+import yaml
+
+from crawler import http, storage
+from crawler.runner import AllSourcesFailed, run
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="crawler")
+    parser.add_argument("--config", default=str(ROOT / "config" / "sources.yaml"))
+    parser.add_argument("--data-dir", default=os.environ.get("DATA_DIR", "data"))
+    parser.add_argument("--trigger", choices=["schedule", "manual", "local"], default="local")
+    args = parser.parse_args(argv)
+    sys.stderr.reconfigure(
+        encoding="utf-8", errors="replace"
+    )  # log tiếng Việt trên console Windows
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+
+    logging.getLogger("httpx").setLevel(logging.WARNING)  # không in từng request (ồn, lộ query)
+    config = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
+    data_dir = Path(args.data_dir)
+    client = http.make_client(config["user_agent"], config.get("http", {}).get("timeout_s", 20))
+    try:
+        with client:
+            day = run(config, client, data_dir, trigger=args.trigger)
+        path = storage.write_day(data_dir, day)
+    except AllSourcesFailed as exc:
+        logging.error("Tất cả nguồn lỗi: %s", exc)
+        return 1
+    except storage.SchemaError as exc:
+        logging.error("Dữ liệu sai schema, không ghi file: %s", exc)
+        return 2
+
+    summary = {n: (s.status, s.count) for n, s in day.sources.items()}
+    logging.info("Đã ghi %s | nguồn: %s", path, summary)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

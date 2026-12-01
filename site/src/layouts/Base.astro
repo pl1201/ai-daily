@@ -1,0 +1,48 @@
+---
+import "../styles/global.css";
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Tin dev và AI, repo mới, paper mới và một bài học mỗi ngày." } =
+  Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const path = Astro.url.pathname.replace(/\/$/, "");
+const nav = [
+  { href: `${base}/`, label: "Hôm nay", active: path === base || path === `${base}/today` },
+  { href: `${base}/status`, label: "Trạng thái", active: path === `${base}/status` },
+];
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title} · Học mỗi ngày</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={`${base}/`}>Học mỗi ngày</a>
+      <nav aria-label="Chính">
+        {
+          nav.map((n) => (
+            <a href={n.href} aria-current={n.active ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>
+        Tự động cập nhật mỗi sáng. Mọi tin đều link về bài gốc; tóm tắt lấy từ mô tả của nguồn.
+      </p>
+    </footer>
+  </body>
+</html>

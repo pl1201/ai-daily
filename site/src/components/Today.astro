@@ -1,0 +1,73 @@
+---
+import ItemCard from "./ItemCard.astro";
+import { formatDate, formatDateTime, loadLatest } from "../lib/data";
+
+const day = loadLatest();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const sections = day
+  ? [
+      { id: "dev", title: "Tin dev", items: day.sections.dev_news },
+      { id: "ai", title: "Tin AI", items: day.sections.ai_news },
+      { id: "repos", title: "Repo mới", items: day.sections.repos },
+      { id: "papers", title: "Paper mới", items: day.sections.papers },
+    ]
+  : [];
+const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === "failed") : [];
+---
+
+{
+  !day ? (
+    <section class="empty">
+      <h1>Chưa có dữ liệu</h1>
+      <p>
+        Chạy <code>make crawl</code> để lấy dữ liệu thật, hoặc <code>make dev</code> để xem dữ liệu mẫu.
+      </p>
+    </section>
+  ) : (
+    <>
+      <header class="page-head">
+        <h1>Hôm nay</h1>
+        <p class="sub">
+          {formatDate(day.date)} · cập nhật {formatDateTime(day.generated_at)}
+        </p>
+      </header>
+
+      {day.headline && day.headline.length > 0 && (
+        <section class="headline" aria-label="Sáng nay có gì">
+          <h2>Sáng nay có gì</h2>
+          <ul>{day.headline.map((l) => <li>{l}</li>)}</ul>
+        </section>
+      )}
+
+      {failed.length > 0 && (
+        <p class="notice" role="status">
+          Hôm nay thiếu dữ liệu từ: {failed.map(([n]) => n).join(", ")}.{" "}
+          <a href={`${base}/status`}>Xem trạng thái</a>
+        </p>
+      )}
+
+      <nav class="jump" aria-label="Chuyển mục">
+        {sections.filter((s) => s.items.length).map((s) => <a href={`#${s.id}`}>{s.title}</a>)}
+        {day.rising_repos.length > 0 && <a href="#rising">Sao tăng nhanh</a>}
+      </nav>
+
+      {day.rising_repos.length > 0 && (
+        <section id="rising">
+          <h2>Sao tăng nhanh</h2>
+          {day.rising_repos.map((item) => <ItemCard item={item} showDelta />)}
+        </section>
+      )}
+
+      {sections.map((s) => (
+        <section id={s.id}>
+          <h2>{s.title}</h2>
+          {s.items.length === 0 ? (
+            <p class="muted">Chưa có mục nào hôm nay.</p>
+          ) : (
+            s.items.map((item) => <ItemCard item={item} />)
+          )}
+        </section>
+      ))}
+    </>
+  )
+}

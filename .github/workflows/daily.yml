@@ -1,0 +1,90 @@
+name: daily
+
+# 06:07 giờ Việt Nam (23:07 UTC). Tránh đầu giờ vì lúc đó Actions tải cao, cron dễ trễ hoặc bị bỏ.
+# Build và deploy nằm CÙNG workflow: commit bằng GITHUB_TOKEN không kích hoạt workflow khác.
+on:
+  schedule:
+    - cron: "7 23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # commit data/
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Cài phụ thuộc Python
+        run: uv sync --locked
+
+      - name: Crawl
+        # Tất cả nguồn lỗi thì lệnh này exit 1 -> job fail -> GitHub gửi email.
+        run: uv run python -m crawler --trigger ${{ github.event_name == 'schedule' && 'schedule' || 'manual' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit dữ liệu
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi dữ liệu."
+            exit 0
+          fi
+          git commit -m "data: $(date -u +%Y-%m-%d) crawl"
+          # Nếu nhánh vừa được push từ nơi khác thì rebase rồi push lại.
+          git pull --rebase origin "${{ github.event.repository.default_branch }}"
+          git push origin "HEAD:${{ github.event.repository.default_branch }}"
+
+  build:
+    needs: crawl
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Lấy commit dữ liệu vừa push, không phải commit đã kích hoạt workflow.
+          ref: ${{ github.event.repository.default_branch }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build site
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    # Build lỗi thì job này không chạy -> GitHub Pages giữ bản deploy cũ.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

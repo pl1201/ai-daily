@@ -9,17 +9,25 @@ Crawler Python chạy trên GitHub Actions, ghi JSON vào `data/`, Astro build, 
 Chủ dự án: AI Engineer ở Hà Nội, đọc trên điện thoại. **Giao diện tiếng Việt; tiêu đề bài gốc giữ tiếng Anh.**
 Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
 
-## Lệnh (sẽ có đủ sau Giai đoạn 1; kiểm tra `Makefile` để biết cái nào đã có)
+## Lệnh (`make help` liệt kê đầy đủ)
 
 | Lệnh | Việc |
 | --- | --- |
 | `make setup` | Cài Python (uv) và Node deps |
-| `make crawl` | Chạy crawler tạo `data/<hôm nay>.json` (cần mạng) |
+| `make crawl` | Chạy crawler thật, ghi `data/<hôm nay>.json` (cần mạng; dùng `GITHUB_TOKEN` nếu có) |
+| `make sample` | Sinh lại `tests/sample-data/` từ fixture (không mạng) |
 | `make dev` | Chạy site local với dữ liệu mẫu, không cần mạng |
-| `make test` | pytest (không mạng) và test phía site |
-| `make lint` | ruff + kiểm tra front-matter bài học |
+| `make build` | Build site (đọc `DATA_DIR`, mặc định `data/`) |
+| `make test` | pytest, không gọi mạng. *(Playwright: Giai đoạn 6)* |
+| `make lint` / `make fmt` | ruff |
+| `make schema` | Sinh lại `schema/*.json` từ `crawler/models.py` |
 
-Môi trường: Windows 11, Python 3.12, uv, Node 24, make, gh. Dùng đường dẫn `/` hoặc `pathlib`; không viết script chỉ chạy được trên Linux
+Môi trường: Windows 11, Python 3.12, uv, Node 24, make, gh.
+
+Bẫy đã gặp trên máy này (đừng "sửa" bằng cách tắt kiểm tra TLS):
+- `uv` cần `UV_SYSTEM_CERTS=1` (Makefile đã đặt) vì máy có chứng chỉ gốc riêng; `httpx` dùng `truststore` vì cùng lý do.
+- Chạy pytest bằng `uv run python -m pytest`, **không** `uv run pytest` (có thể gọi nhầm pytest ngoài venv).
+- pytest dùng `--basetemp=.pytest_tmp` vì `%TEMP%` bị từ chối quyền. Dùng đường dẫn `/` hoặc `pathlib`; không viết script chỉ chạy được trên Linux
 nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows → cả hai phải chạy được).
 
 ## Cấu trúc
@@ -65,4 +73,5 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 
 ## Trạng thái hiện tại
 
-Giai đoạn 0 (thiết kế) xong; xem [CHANGELOG.md](CHANGELOG.md).
+Giai đoạn 0 (thiết kế) và Giai đoạn 1 (khung chạy được, 2 nguồn) xong ở máy local; **chưa push lên GitHub**
+(chờ chủ dự án đồng ý tạo repo public). Xem [CHANGELOG.md](CHANGELOG.md).

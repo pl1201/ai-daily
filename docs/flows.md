@@ -36,17 +36,17 @@ flowchart LR
 
 | Bước | Làm gì | File |
 | --- | --- | --- |
-| cron | Kích hoạt lúc `7 23 * * *` UTC; `workflow_dispatch` nhận tham số `date` để chạy lại một ngày | `.github/workflows/daily.yml` |
-| fetch | Mỗi adapter gọi nguồn, trả danh sách thô; lỗi một nguồn không dừng các nguồn khác | `crawler/adapters/*.py`, `crawler/runner.py` |
-| norm | Đưa mọi thứ về cùng một `Item` (id, title, url, source, category, score…); cắt tóm tắt tối đa 2 câu | `crawler/pipeline/normalize.py` |
-| dedupe | Gộp theo URL đã chuẩn hóa và tiêu đề gần giống; bài HN trỏ tới repo GitHub gộp làm một | `crawler/pipeline/dedupe.py` |
-| link | Item có tag trùng bài học/thuật ngữ thì gắn `related_lessons`, `related_terms` | `crawler/pipeline/link.py` |
-| rank | Điểm nguồn chuẩn hóa + độ mới + khớp từ khóa; mỗi mục tối đa 10–15 item; tính "sao tăng nhanh" từ file các ngày trước | `crawler/pipeline/rank.py`, `config/interests.yaml` |
-| agent | Chỉ chạy khi bật; output phải qua schema, sai thì bỏ qua | `crawler/agent/` |
-| json | Validate toàn bộ file ngày với schema trước khi ghi; sai schema thì fail rõ ràng | `schema/daily.schema.json`, `crawler/storage.py` |
-| commit | Bot commit `data/` lên default branch (cũng giữ repo "có hoạt động") | `daily.yml` |
-| build/deploy | Astro đọc `data/` và `lessons/`, Pagefind sinh index, deploy bằng `actions/deploy-pages` | `site/`, `daily.yml` |
-| notify | Gửi tin 1 lần/ngày; lỗi thì chỉ ghi log | `crawler/notify/telegram.py` |
+| cron | Kích hoạt lúc `7 23 * * *` UTC. `workflow_dispatch` chạy tay lại **lần của hôm nay** (ghi đè file ngày). Không backfill được ngày cũ: các nguồn chỉ trả "24 giờ qua / 7 ngày qua" tính từ lúc gọi | [`.github/workflows/daily.yml`](../.github/workflows/daily.yml) |
+| fetch | Mỗi adapter gọi nguồn, trả danh sách `Item`; lỗi một nguồn không dừng các nguồn khác. Đã làm: Hacker News, GitHub | [`crawler/adapters/`](../crawler/adapters/), [`crawler/runner.py`](../crawler/runner.py), [`crawler/http.py`](../crawler/http.py) |
+| norm | Mỗi adapter đưa dữ liệu thô về `Item` (id = sha1 URL chuẩn hóa, tóm tắt ≤ 2 câu) bằng các hàm dùng chung | [`crawler/util.py`](../crawler/util.py), [`crawler/models.py`](../crawler/models.py) |
+| dedupe | Gộp theo URL đã chuẩn hóa; bài HN trỏ tới repo GitHub gộp làm một (giữ item GitHub, ghi `also_on`). *Tiêu đề gần giống: Giai đoạn 2* | [`crawler/pipeline/dedupe.py`](../crawler/pipeline/dedupe.py) |
+| link | *(Giai đoạn 3)* Item có tag trùng bài học/thuật ngữ thì gắn `related_lessons`, `related_terms` | `crawler/pipeline/link.py` |
+| rank | Giai đoạn 1: điểm log-chuẩn hóa theo chỉ số chính của nguồn, tối đa 15 item/mục. *Độ mới + từ khóa sở thích: Giai đoạn 2.* "Sao tăng nhanh": so sao với file ngày gần nhất trước đó | [`crawler/pipeline/rank.py`](../crawler/pipeline/rank.py), [`crawler/runner.py`](../crawler/runner.py) |
+| agent | *(Giai đoạn 5)* Chỉ chạy khi bật; output phải qua schema, sai thì bỏ qua | `crawler/agent/` |
+| json | Validate với JSON Schema **trước** khi ghi; sai schema thì không ghi gì và thoát mã 2; ghi nguyên tử (file tạm rồi đổi tên) | [`schema/`](../schema/), [`crawler/storage.py`](../crawler/storage.py) |
+| commit | Bot commit `data/` lên default branch (có rebase nếu nhánh vừa đổi) | `daily.yml` job `crawl` |
+| build/deploy | Astro đọc `data/`, deploy bằng `actions/deploy-pages`. *Pagefind: Giai đoạn 4* | [`site/`](../site/), `daily.yml` job `build`, `deploy` |
+| notify | *(Giai đoạn 4)* Gửi tin 1 lần/ngày; lỗi thì chỉ ghi log | `crawler/notify/telegram.py` |
 
 ---
 
@@ -215,10 +215,10 @@ flowchart TD
 
 | Tình huống | Hành vi | Nơi kiểm tra |
 | --- | --- | --- |
-| Một nguồn lỗi | Retry tối đa 3 lần, backoff mũ có jitter; hết thì bỏ qua; `data/…json` ghi `sources[x].status = "failed"` để `/status` hiển thị | `tests/test_runner.py` |
-| Agent lỗi/rác | Rơi về tóm tắt mặc định; vẫn ghi dữ liệu | `tests/test_agent_fallback.py` |
-| Tất cả nguồn lỗi | `exit 1` | `tests/test_runner.py` |
-| Sai schema | Fail trước khi commit, không ghi file hỏng vào repo | `tests/test_schema.py` |
+| Một nguồn lỗi | Retry tối đa 3 lần (tổng 4 lần gọi), backoff mũ có jitter, tôn trọng `Retry-After` (tối đa 60 giây); lỗi 4xx khác và lỗi chứng chỉ TLS không retry; hết thì bỏ qua; file ngày ghi `sources[x].status = "failed"` để `/status` hiển thị | [`tests/test_http.py`](../tests/test_http.py), [`tests/test_runner.py`](../tests/test_runner.py) |
+| Agent lỗi/rác | *(Giai đoạn 5)* Rơi về tóm tắt mặc định; vẫn ghi dữ liệu | `tests/test_agent_fallback.py` |
+| Tất cả nguồn lỗi | `exit 1`, không ghi file | [`tests/test_runner.py`](../tests/test_runner.py) |
+| Sai schema | `exit 2`, không ghi file hỏng vào repo | [`tests/test_schema.py`](../tests/test_schema.py) |
 | Build lỗi | Job deploy không chạy → Pages giữ bản cũ | `daily.yml` (`needs: build`) |
 | Cron không chạy | Không tự phát hiện được; `/status` hiện "cập nhật lần cuối" | `site/src/pages/status.astro`, [runbook](runbook.md) |
 

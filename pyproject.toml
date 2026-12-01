@@ -1,0 +1,34 @@
+[project]
+name = "ai-daily"
+version = "0.1.0"
+description = "Học mỗi ngày: crawler cho bản tin AI/dev tự cập nhật"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "jsonschema>=4.22",
+    "truststore>=0.9",  # httpx xác thực TLS bằng kho chứng chỉ hệ thống (proxy/AV doanh nghiệp)
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+# Thư mục tạm trong repo: tránh lỗi quyền ở %TEMP% trên một số máy Windows.
+addopts = "--basetemp=.pytest_tmp"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

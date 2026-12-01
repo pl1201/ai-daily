@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import { formatDateTime, loadIndex, loadLatest, sourceLabel } from "../lib/data";
+
+const day = loadLatest();
+const index = loadIndex();
+const rows = day ? Object.entries(day.sources) : [];
+const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e5 : null;
+---
+
+<Base title="Trạng thái">
+  <header class="page-head">
+    <h1>Trạng thái</h1>
+    <p class="sub">Lần chạy gần nhất và tình trạng từng nguồn.</p>
+  </header>
+
+  {
+    !day ? (
+      <p class="muted">Chưa có lần chạy nào.</p>
+    ) : (
+      <>
+        <dl class="facts">
+          <div><dt>Ngày dữ liệu</dt><dd>{day.date}</dd></div>
+          <div><dt>Tạo lúc</dt><dd>{formatDateTime(day.generated_at)}</dd></div>
+          <div><dt>Kích hoạt</dt><dd>{day.run.trigger}</dd></div>
+          <div><dt>Thời gian chạy</dt><dd>{day.run.duration_s}s</dd></div>
+          <div><dt>Agent</dt><dd>{day.run.agent ? "bật" : "tắt"}</dd></div>
+        </dl>
+
+        {ageHours !== null && ageHours > 36 && (
+          <p class="notice" role="status">
+            Dữ liệu đã {Math.floor(ageHours)} giờ tuổi tại thời điểm build. Nếu cron không chạy, xem
+            runbook (GitHub tự tắt cron sau 60 ngày repo không hoạt động).
+          </p>
+        )}
+
+        <h2>Nguồn</h2>
+        <table>
+          <thead><tr><th>Nguồn</th><th>Trạng thái</th><th class="num">Số item</th></tr></thead>
+          <tbody>
+            {rows.map(([name, s]) => (
+              <tr>
+                <td>{sourceLabel(name)}</td>
+                <td>
+                  <span class={`pill ${s.status}`}>{s.status === "ok" ? "OK" : s.status === "failed" ? "Lỗi" : "Bỏ qua"}</span>
+                  {s.error && <div class="err">{s.error}</div>}
+                </td>
+                <td class="num">{s.count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2>Các ngày gần đây</h2>
+        <table>
+          <thead><tr><th>Ngày</th><th class="num">Item</th><th>Nguồn lỗi</th></tr></thead>
+          <tbody>
+            {index.days.slice(0, 14).map((d) => (
+              <tr>
+                <td>{d.date}</td>
+                <td class="num">{d.items}</td>
+                <td>{d.sources_failed.length ? d.sources_failed.join(", ") : "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+</Base>

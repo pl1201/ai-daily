@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-03",
+  "generated_at": "2026-12-02T23:07:00Z",
+  "run": {
+    "run_id": "6787c7d2528a",
+    "trigger": "local",
+    "duration_s": 0.0,
+    "agent": null
+  },
+  "sources": {
+    "hackernews": {
+      "status": "ok",
+      "count": 5,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    },
+    "github": {
+      "status": "ok",
+      "count": 3,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    }
+  },
+  "headline": null,
+  "lesson_of_the_day": null,
+  "sections": {
+    "dev_news": [
+      {
+        "id": "0e3bf56e0ae9",
+        "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+        "url": "https://cirg.org/statements/1/",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-11-30T22:55:32Z",
+        "score": 100.0,
+        "metrics": {
+          "points": 723,
+          "comments": 373
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "723 điểm, 373 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "a034944dd9a6",
+        "title": "Cryptanalytic result from Anthropic: paper title leaked",
+        "url": "https://twitter.com/justalexoki/status/2127397764250456277",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-11-30T15:41:36Z",
+        "score": 95.9,
+        "metrics": {
+          "points": 553,
+          "comments": 761
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "553 điểm, 761 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "05d5efe988b7",
+        "title": "Philip Emanuel Weidmann has died",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-11-30T19:15:22Z",
+        "score": 95.6,
+        "metrics": {
+          "points": 542,
+          "comments": 237
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "542 điểm, 237 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "5f0ae8d40ca8",
+        "title": "Best Buy Putting 4K UHD Discs Back on Store Shelves",
+        "url": "https://www.mediaplaynews.com/the-odyssey-was-not-a-one-off-best-buy-putting-4k-uhd-discs-back-on-store-shelves/",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-11-30T22:58:26Z",
+        "score": 95.2,
+        "metrics": {
+          "points": 526,
+          "comments": 381
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "526 điểm, 381 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "0540a5a85398",
+        "title": "CrowdGPT – A Collaboratively Trained AI",
+        "url": "https://www.crowdgpt.net/",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-11-30T19:48:01Z",
+        "score": 95.2,
+        "metrics": {
+          "points": 526,
+          "comments": 199
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "526 điểm, 199 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "ai_news": [],
+    "repos": [
+      {
+        "id": "a519f60a2170",
+        "title": "alesha-pro/llm.asm",
+        "url": "https://github.com/alesha-pro/llm.asm",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-11-25T07:28:51Z",
+        "score": 100.0,
+        "metrics": {
+          "stars": 4481,
+          "stars_delta": 37
+        },
+        "tags": [
+          "assembly",
+          "avx2",
+          "bare-metal",
+          "llm",
+          "machine-learning",
+          "nasm",
+          "osdev",
+          "qwen"
+        ],
+        "summary": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "18bc85039c94",
+        "title": "mays69426/oobabooga-webui",
+        "url": "https://github.com/mays69426/oobabooga-webui",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-11-30T03:35:52Z",
+        "score": 74.8,
+        "metrics": {
+          "stars": 537,
+          "stars_delta": 37
+        },
+        "tags": [
+          "comfyui",
+          "llm",
+          "ollama",
+          "oobabooga",
+          "oobabooga-2026",
+          "oobabooga-installer",
+          "oobabooga-portable",
+          "oobabooga-pro"
+        ],
+        "summary": "Oobabooga Webui, Oobabooga Webui Windows, Oobabooga Webui, Oobabooga",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "6d3a3165f0ec",
+        "title": "lrahimi24/applio-fp8",
+        "url": "https://github.com/lrahimi24/applio-fp8",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-11-30T03:42:48Z",
+        "score": 70.2,
+        "metrics": {
+          "stars": 366,
+          "stars_delta": 37
+        },
+        "tags": [
+          "applio",
+          "applio-2026",
+          "applio-fp8",
+          "applio-installer",
+          "applio-portable",
+          "applio-pro",
+          "applio-setup",
+          "applio-windows"
+        ],
+        "summary": "Applio Fp8, Applio Fp8 Windows, Applio Fp8, Applio",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "papers": []
+  },
+  "rising_repos": [
+    {
+      "id": "a519f60a2170",
+      "title": "alesha-pro/llm.asm",
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-11-25T07:28:51Z",
+      "score": 100.0,
+      "metrics": {
+        "stars": 4481,
+        "stars_delta": 37
+      },
+      "tags": [
+        "assembly",
+        "avx2",
+        "bare-metal",
+        "llm",
+        "machine-learning",
+        "nasm",
+        "osdev",
+        "qwen"
+      ],
+      "summary": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "18bc85039c94",
+      "title": "mays69426/oobabooga-webui",
+      "url": "https://github.com/mays69426/oobabooga-webui",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-11-30T03:35:52Z",
+      "score": 74.8,
+      "metrics": {
+        "stars": 537,
+        "stars_delta": 37
+      },
+      "tags": [
+        "comfyui",
+        "llm",
+        "ollama",
+        "oobabooga",
+        "oobabooga-2026",
+        "oobabooga-installer",
+        "oobabooga-portable",
+        "oobabooga-pro"
+      ],
+      "summary": "Oobabooga Webui, Oobabooga Webui Windows, Oobabooga Webui, Oobabooga",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "6d3a3165f0ec",
+      "title": "lrahimi24/applio-fp8",
+      "url": "https://github.com/lrahimi24/applio-fp8",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-11-30T03:42:48Z",
+      "score": 70.2,
+      "metrics": {
+        "stars": 366,
+        "stars_delta": 37
+      },
+      "tags": [
+        "applio",
+        "applio-2026",
+        "applio-fp8",
+        "applio-installer",
+        "applio-portable",
+        "applio-pro",
+        "applio-setup",
+        "applio-windows"
+      ],
+      "summary": "Applio Fp8, Applio Fp8 Windows, Applio Fp8, Applio",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    }
+  ]
+}
