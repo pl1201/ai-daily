@@ -55,7 +55,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-RAG (retrieval-augmented generation) là mẫu thiết kế phổ biến nhất để đưa kiến thức riêng, mới và có thể trích nguồn vào LLM mà không huấn luyện lại. Nhưng "thêm vector database" không tự cho ra hệ tốt: chất lượng quyết định bởi cách chia đoạn, truy xuất, xếp ngữ cảnh và đánh giá từng tầng. Biết khung này giúp bạn gỡ lỗi có hệ thống thay vì thử bừa.
+[RAG](/glossary/rag) (retrieval-augmented generation) là mẫu thiết kế phổ biến nhất để đưa kiến thức riêng, mới và có thể trích nguồn vào LLM mà không huấn luyện lại. Nhưng "thêm vector database" không tự cho ra hệ tốt: chất lượng quyết định bởi cách chia đoạn, truy xuất, xếp ngữ cảnh và đánh giá từng tầng. Biết khung này giúp bạn gỡ lỗi có hệ thống thay vì thử bừa.
 
 ## Trực giác
 
@@ -82,7 +82,7 @@ flowchart LR
 
 **1. Chia đoạn (chunking).** Đoạn quá dài pha loãng tín hiệu và tốn ngữ cảnh; đoạn quá ngắn mất ngữ cảnh. Cắt theo cấu trúc (tiêu đề, đoạn văn) trước, theo kích thước sau; giữ metadata (tài liệu, mục, ngày) để lọc và trích nguồn; cân nhắc chồng lấn nhỏ giữa các đoạn.
 
-**2. Truy xuất.** Từ vựng (BM25), vector (embedding) hoặc kết hợp (bài sau). Đo **recall@k**: đoạn đúng có nằm trong top-k không.
+**2. Truy xuất.** Từ vựng ([BM25](/glossary/bm25)), vector ([embedding](/glossary/embedding)) hoặc kết hợp (bài sau). Đo **recall@k**: đoạn đúng có nằm trong top-k không.
 
 **3. Đóng gói ngữ cảnh.** Chọn các đoạn vừa ngân sách token. Theo "Lost in the Middle", hiệu quả thường cao nhất khi thông tin liên quan ở đầu hoặc cuối và giảm khi ở giữa; nên đặt đoạn tốt nhất ở các rìa, kể cả với mô hình ngữ cảnh dài.
 
@@ -109,13 +109,17 @@ DOCS = [
     "Quantization giảm số bit biểu diễn trọng số để mô hình chiếm ít bộ nhớ hơn.",
 ]
 QUERIES = {
-    "thủ đô của Việt Nam là gì": 0, "món ăn truyền thống Hà Nội": 1,
-    "lãi suất tiền gửi có kỳ hạn": 3, "kubernetes lập lịch container": 6,
+    "thủ đô của Việt Nam là gì": 0,
+    "món ăn truyền thống Hà Nội": 1,
+    "lãi suất tiền gửi có kỳ hạn": 3,
+    "kubernetes lập lịch container": 6,
     "giảm bộ nhớ trọng số bằng ít bit": 7,
 }
 
+
 def tok(s):
     return re.findall(r"\w+", s.lower())
+
 
 class BM25:
     def __init__(self, docs, k1=1.5, b=0.75):
@@ -133,12 +137,19 @@ class BM25:
             for t in q:
                 if t in tf:
                     f = tf[t]
-                    s += self.idf[t] * f * (self.k1 + 1) / (f + self.k1 * (1 - self.b + self.b * len(d) / self.avg))
+                    s += (
+                        self.idf[t]
+                        * f
+                        * (self.k1 + 1)
+                        / (f + self.k1 * (1 - self.b + self.b * len(d) / self.avg))
+                    )
             out.append(s)
         return out
 
+
 def top_k(scores, k):
     return sorted(range(len(scores)), key=lambda i: -scores[i])[:k]
+
 
 def pack_context(ranked_chunks, budget_chars):
     """Chọn đoạn vừa ngân sách; tốt nhất ở đầu, tốt nhì ở cuối, còn lại ở giữa."""
@@ -148,6 +159,7 @@ def pack_context(ranked_chunks, budget_chars):
             chosen.append(c)
             used += len(c)
     return chosen[0::2] + chosen[1::2][::-1]
+
 
 bm25 = BM25(DOCS)
 hits = {1: 0, 3: 0}

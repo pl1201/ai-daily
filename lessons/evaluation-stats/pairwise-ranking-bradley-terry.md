@@ -60,7 +60,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Với tác vụ mở, người ta thường không chấm điểm tuyệt đối mà **so cặp**: "câu trả lời nào tốt hơn?". Từ hàng nghìn ván so cặp, ta dựng bảng xếp hạng (Chatbot Arena là ví dụ nổi tiếng). Mô hình thống kê phía sau (Bradley-Terry) và cách đọc đúng độ bất định của bảng xếp hạng là kiến thức cần thiết cả khi bạn đọc leaderboard công khai lẫn khi tự xây bảng xếp hạng nội bộ bằng LLM-judge.
+Với tác vụ mở, người ta thường không chấm điểm tuyệt đối mà **so cặp**: "câu trả lời nào tốt hơn?". Từ hàng nghìn ván so cặp, ta dựng bảng xếp hạng (Chatbot Arena là ví dụ nổi tiếng). Mô hình thống kê phía sau ([Bradley-Terry](/glossary/bradley-terry)) và cách đọc đúng độ bất định của bảng xếp hạng là kiến thức cần thiết cả khi bạn đọc leaderboard công khai lẫn khi tự xây bảng xếp hạng nội bộ bằng LLM-judge.
 
 ## Trực giác
 
@@ -80,7 +80,7 @@ Chỉ hiệu điểm có nghĩa, nên chuẩn hóa (ví dụ trung bình bằng 
 
 **Độ bất định.** Điểm được ước từ số ván hữu hạn nên có sai số, đặc biệt các mô hình gần nhau. Hai preprint trong Đọc thêm bàn đúng điểm này: một công bố rằng các thay đổi nhắm mục tiêu dưới 1% ván có thể làm đổi mô hình đứng đầu và giảm tương quan hạng (theo abstract), một đề xuất xếp hạng kèm lượng hóa bất định thay vì chỉ ước điểm.
 
-**Khoảng hạng bằng bootstrap**: lấy mẫu lại các ván có hoàn lại, fit lại, ghi hạng, lặp nhiều lần, lấy phân vị.
+**Khoảng hạng bằng [bootstrap](/glossary/bootstrap)**: lấy mẫu lại các ván có hoàn lại, fit lại, ghi hạng, lặp nhiều lần, lấy phân vị.
 
 ```mermaid
 flowchart LR
@@ -102,16 +102,17 @@ import numpy as np
 
 rng = np.random.default_rng(0)
 K, M = 4, 300
-true_skill = np.array([1.0, 0.7, 0.6, 0.0])      # "sức mạnh" thật của 4 mô hình
+true_skill = np.array([1.0, 0.7, 0.6, 0.0])  # "sức mạnh" thật của 4 mô hình
 
 i = rng.integers(0, K, M)
-j = (i + rng.integers(1, K, M)) % K              # đối thủ khác i
+j = (i + rng.integers(1, K, M)) % K  # đối thủ khác i
 i_wins = rng.random(M) < 1 / (1 + np.exp(-(true_skill[i] - true_skill[j])))
 win, lose = np.where(i_wins, i, j), np.where(i_wins, j, i)
 
+
 def fit_bradley_terry(win, lose, iters=200):
     s = np.ones(K)
-    for _ in range(iters):                       # thuật toán MM (Zermelo)
+    for _ in range(iters):  # thuật toán MM (Zermelo)
         new = np.empty(K)
         for k in range(K):
             games = (win == k) | (lose == k)
@@ -120,11 +121,12 @@ def fit_bradley_terry(win, lose, iters=200):
         s = new / new.mean()
     return np.log(s)
 
+
 score = fit_bradley_terry(win, lose)
 print("điểm BT (chuẩn hóa):", np.round(score - score.mean(), 2))
 
 ranks = []
-for _ in range(300):                             # bootstrap theo ván đấu
+for _ in range(300):  # bootstrap theo ván đấu
     idx = rng.integers(0, M, M)
     sc = fit_bradley_terry(win[idx], lose[idx])
     ranks.append((-sc).argsort().argsort() + 1)

@@ -65,7 +65,7 @@ Attention chuẩn có chi phí bộ nhớ và thời gian tăng theo bình phư�
 
 ## Trực giác
 
-GPU có hai cấp nhớ: **HBM** (lớn, chậm tương đối) và **SRAM** trên chip (nhỏ, rất nhanh). Attention chuẩn viết ma trận điểm `N×N` ra HBM, đọc lại để softmax, ghi lại, đọc lại để nhân với V. Mỗi lượt đi về là một chuyến chở hàng đắt đỏ. FlashAttention làm theo kiểu "nấu từng mẻ nhỏ trong bếp (SRAM), không mang cả kho ra bàn": chia Q, K, V thành khối vừa SRAM, tính xong khối nào dùng luôn, và không bao giờ lưu ma trận `N×N`.
+GPU có hai cấp nhớ: **HBM** (lớn, chậm tương đối) và **SRAM** trên chip (nhỏ, rất nhanh). Attention chuẩn viết ma trận điểm `N×N` ra HBM, đọc lại để softmax, ghi lại, đọc lại để nhân với V. Mỗi lượt đi về là một chuyến chở hàng đắt đỏ. [FlashAttention](/glossary/flash-attention) làm theo kiểu "nấu từng mẻ nhỏ trong bếp (SRAM), không mang cả kho ra bàn": chia Q, K, V thành khối vừa SRAM, tính xong khối nào dùng luôn, và không bao giờ lưu ma trận `N×N`.
 
 ## Cơ chế chi tiết
 
@@ -100,7 +100,7 @@ flowchart LR
   T --> O
 ```
 
-**Với decode.** Mỗi bước chỉ có một query nên không có ma trận `N×N` lớn; vấn đề là đọc toàn bộ KV cache. Do đó hiệu quả đến từ kernel decode chuyên dụng, GQA/MQA và lượng tử KV, không phải từ tiling theo hàng query.
+**Với decode.** Mỗi bước chỉ có một query nên không có ma trận `N×N` lớn; vấn đề là đọc toàn bộ [KV cache](/glossary/kv-cache). Do đó hiệu quả đến từ kernel decode chuyên dụng, [GQA](/glossary/gqa)/MQA và lượng tử KV, không phải từ tiling theo hàng query.
 
 ## Ví dụ chạy được
 
@@ -114,27 +114,32 @@ N, d, BLOCK = 1024, 64, 128
 INV = np.float32(1 / np.sqrt(d))
 Q, K, V = (rng.standard_normal((N, d)).astype(np.float32) for _ in range(3))
 
+
 def naive(Q, K, V):
-    S = Q @ K.T * INV                              # N x N
+    S = Q @ K.T * INV  # N x N
     P = np.exp(S - S.max(axis=1, keepdims=True))
     return (P / P.sum(axis=1, keepdims=True)) @ V
 
+
 def tiled(Q, K, V, block=BLOCK):
-    m = np.full(N, -np.inf, dtype=np.float32)      # max chạy
-    l = np.zeros(N, dtype=np.float32)              # tổng mũ chạy
+    m = np.full(N, -np.inf, dtype=np.float32)  # max chạy
+    l = np.zeros(N, dtype=np.float32)  # tổng mũ chạy
     acc = np.zeros((N, d), dtype=np.float32)
     for j in range(0, N, block):
-        S = Q @ K[j:j + block].T * INV             # chỉ N x block
+        S = Q @ K[j : j + block].T * INV  # chỉ N x block
         m_new = np.maximum(m, S.max(axis=1))
         scale = np.exp(m - m_new)
         P = np.exp(S - m_new[:, None])
         l = l * scale + P.sum(axis=1)
-        acc = acc * scale[:, None] + P @ V[j:j + block]
+        acc = acc * scale[:, None] + P @ V[j : j + block]
         m = m_new
     return acc / l[:, None]
 
+
 print("sai khác lớn nhất:", float(np.abs(naive(Q, K, V) - tiled(Q, K, V)).max()))
-print(f"bộ nhớ trung gian: naive {N*N*4/2**20:.1f} MiB | tiled {N*BLOCK*4/2**20:.2f} MiB")
+print(
+    f"bộ nhớ trung gian: naive {N * N * 4 / 2**20:.1f} MiB | tiled {N * BLOCK * 4 / 2**20:.2f} MiB"
+)
 ```
 
 Kết quả khi chạy (2026-12-01):
@@ -159,7 +164,7 @@ Hai bản khác nhau cỡ sai số float32. Đây chỉ minh họa thuật toán
 2. **Mong nó tăng tốc decode batch nhỏ** như prefill; nút thắt ở đó là đọc KV cache.
 3. **Tự viết attention bằng các phép PyTorch rời** rồi ngạc nhiên vì hết bộ nhớ ở ngữ cảnh dài.
 4. **Quên mặt nạ/padding đặc biệt** không được kernel hỗ trợ nên rơi về đường chậm.
-5. **So sánh tốc độ mà không cố định kiểu dữ liệu** (fp16 vs bf16 vs fp32).
+5. **So sánh tốc độ mà không cố định kiểu dữ liệu** (fp16 vs [bf16](/glossary/bf16) vs fp32).
 
 ## Câu hỏi phỏng vấn thường gặp
 

@@ -67,7 +67,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Decode tuần tự: mỗi token cần một lần chạy mô hình, và với batch nhỏ GPU rảnh vì bị chặn bởi băng thông bộ nhớ (xem bài về KV cache và lượng tử hóa). Speculative decoding tận dụng chỗ rảnh đó để **giảm độ trễ** mà không đổi đầu ra. Đây là một trong số ít kỹ thuật tăng tốc "miễn phí về chất lượng", nên có mặt trong hầu hết framework phục vụ hiện đại, và là câu hỏi phỏng vấn quen thuộc.
+Decode tuần tự: mỗi token cần một lần chạy mô hình, và với batch nhỏ GPU rảnh vì bị chặn bởi băng thông bộ nhớ (xem bài về [KV cache](/glossary/kv-cache) và [lượng tử hóa](/glossary/quantization)). Speculative decoding tận dụng chỗ rảnh đó để **giảm độ trễ** mà không đổi đầu ra. Đây là một trong số ít kỹ thuật tăng tốc "miễn phí về chất lượng", nên có mặt trong hầu hết framework phục vụ hiện đại, và là câu hỏi phỏng vấn quen thuộc.
 
 ## Trực giác
 
@@ -110,12 +110,16 @@ Mô phỏng thuần Python (CPU) kiểm chứng hai điều: đầu ra đúng ph
 
 ```python
 import random
+
 random.seed(0)
 V = 4
-p = [0.50, 0.30, 0.15, 0.05]   # mô hình đích
-q = [0.25, 0.25, 0.25, 0.25]   # mô hình nháp
+p = [0.50, 0.30, 0.15, 0.05]  # mô hình đích
+q = [0.25, 0.25, 0.25, 0.25]  # mô hình nháp
 
-def draw(d): return random.choices(range(V), d)[0]
+
+def draw(d):
+    return random.choices(range(V), d)[0]
+
 
 def verify_one(p, q):
     x = draw(q)
@@ -125,6 +129,7 @@ def verify_one(p, q):
     z = sum(resid)
     return draw([r / z for r in resid]), False
 
+
 N = 200_000
 counts = [0] * V
 for _ in range(N):
@@ -132,7 +137,9 @@ for _ in range(N):
 print("p đích     :", p)
 print("thực nghiệm:", [round(c / N, 3) for c in counts])
 
-alpha = sum(min(a, b) for a, b in zip(p, q)); gamma = 4
+alpha = sum(min(a, b) for a, b in zip(p, q))
+gamma = 4
+
 
 def step(gamma):
     n = 0
@@ -142,8 +149,13 @@ def step(gamma):
         n += 1
     return n + 1
 
-print("token/bước:", round(sum(step(gamma) for _ in range(N)) / N, 3),
-      "| công thức", round((1 - alpha ** (gamma + 1)) / (1 - alpha), 3))
+
+print(
+    "token/bước:",
+    round(sum(step(gamma) for _ in range(N)) / N, 3),
+    "| công thức",
+    round((1 - alpha ** (gamma + 1)) / (1 - alpha), 3),
+)
 ```
 
 Kết quả khi chạy (2026-12-01):

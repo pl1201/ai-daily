@@ -59,7 +59,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Truy xuất vector (embedding) hiểu nghĩa nhưng hụt với mã định danh, tên riêng, từ hiếm; BM25 khớp từ khóa chính xác nhưng không hiểu từ đồng nghĩa hay lỗi gõ. Dùng cả hai rồi hợp nhất, và thêm một tầng xếp hạng lại cho top ứng viên, là công thức phổ biến cho chất lượng truy xuất tốt trong RAG. Biết khi nào đáng làm và đo bằng gì tránh chi phí thừa.
+Truy xuất vector ([embedding](/glossary/embedding)) hiểu nghĩa nhưng hụt với mã định danh, tên riêng, từ hiếm; [BM25](/glossary/bm25) khớp từ khóa chính xác nhưng không hiểu từ đồng nghĩa hay lỗi gõ. Dùng cả hai rồi hợp nhất, và thêm một tầng [xếp hạng lại](/glossary/reranking) cho top ứng viên, là công thức phổ biến cho chất lượng truy xuất tốt trong [RAG](/glossary/rag). Biết khi nào đáng làm và đo bằng gì tránh chi phí thừa.
 
 ## Trực giác
 
@@ -71,7 +71,7 @@ Hai thủ thư với sở trường khác nhau: một người tra mục lục t
 
 **Dense retrieval**: mã hóa câu hỏi và đoạn thành vector rồi so tương đồng. DPR cho thấy bộ truy xuất dense chỉ dùng biểu diễn học được vượt BM25 (Lucene) 9-19 điểm phần trăm tuyệt đối về độ chính xác top-20 trên các bộ QA mở mà họ thử; kết quả phụ thuộc miền, nên cần đo trên dữ liệu của bạn.
 
-**Hợp nhất bằng RRF.** Với mỗi danh sách, tài liệu ở hạng `r` nhận `1/(k + r)`; cộng qua các danh sách. Chỉ dùng hạng nên không cần chuẩn hóa điểm; `k` thường chọn cỡ vài chục (công cụ có tham số riêng, xem tài liệu Elastic).
+**Hợp nhất bằng [RRF](/glossary/reciprocal-rank-fusion).** Với mỗi danh sách, tài liệu ở hạng `r` nhận `1/(k + r)`; cộng qua các danh sách. Chỉ dùng hạng nên không cần chuẩn hóa điểm; `k` thường chọn cỡ vài chục (công cụ có tham số riêng, xem tài liệu Elastic).
 
 **Xếp hạng lại (rerank).** Cross-encoder đọc cặp (câu hỏi, đoạn) cùng lúc nên chính xác hơn nhưng đắt: ColBERT nhấn mạnh các mô hình xếp hạng dựa trên LM "increase computational cost by orders of magnitude" vì phải đưa từng cặp qua mạng lớn. ColBERT đề xuất *late interaction*: mã hóa riêng, tương tác nhẹ sau cùng. Theo BEIR, xếp hạng lại và late-interaction cho trung bình zero-shot tốt nhất nhưng tốn tính toán.
 
@@ -106,18 +106,29 @@ DOCS = [
     "Quantization giảm số bit biểu diễn trọng số để mô hình chiếm ít bộ nhớ hơn.",
 ]
 QUERIES = [
-    ("thủ đô Việt Nam", 0), ("pho mon an ha noi", 1), ("lai suat gui tiet kiem", 3),
-    ("kubernets lapp lcih", 6), ("dockr dong goi ungdung", 5), ("quantizaton giam bit", 7),
-    ("chinh sach tien te", 4), ("sông Hồng", 0), ("nuoc dung ninh xuong", 1),
-    ("lap lich container tren node", 6), ("mekong ra bien", 2), ("hanoi pho", 1),
+    ("thủ đô Việt Nam", 0),
+    ("pho mon an ha noi", 1),
+    ("lai suat gui tiet kiem", 3),
+    ("kubernets lapp lcih", 6),
+    ("dockr dong goi ungdung", 5),
+    ("quantizaton giam bit", 7),
+    ("chinh sach tien te", 4),
+    ("sông Hồng", 0),
+    ("nuoc dung ninh xuong", 1),
+    ("lap lich container tren node", 6),
+    ("mekong ra bien", 2),
+    ("hanoi pho", 1),
 ]
+
 
 def strip_accents(s):
     s = s.replace("đ", "d").replace("Đ", "D")
     return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
 
+
 def tok(s):
     return re.findall(r"\w+", strip_accents(s).lower())
+
 
 def bm25_scores(docs, query, k1=1.5, b=0.75):
     D = [tok(d) for d in docs]
@@ -133,22 +144,27 @@ def bm25_scores(docs, query, k1=1.5, b=0.75):
         out.append(s)
     return out
 
+
 def char_ngrams(s, n=3):
     s = " " + strip_accents(s.lower()) + " "
-    return Counter(s[i:i + n] for i in range(len(s) - n + 1))
+    return Counter(s[i : i + n] for i in range(len(s) - n + 1))
+
 
 def cosine(a, b):
     dot = sum(a[k] * b.get(k, 0) for k in a)
     na, nb = math.sqrt(sum(v * v for v in a.values())), math.sqrt(sum(v * v for v in b.values()))
     return dot / (na * nb) if na and nb else 0.0
 
+
 def ngram_scores(docs, query):
     q = char_ngrams(query)
     return [cosine(q, char_ngrams(d)) for d in docs]
 
+
 def ranks(scores):
     order = sorted(range(len(scores)), key=lambda i: -scores[i])
     return {doc: r for r, doc in enumerate(order, start=1)}
+
 
 def rrf(score_lists, k=60):
     fused = [0.0] * len(score_lists[0])
@@ -157,8 +173,12 @@ def rrf(score_lists, k=60):
             fused[doc] += 1 / (k + r)
     return fused
 
+
 def recall_at(scorer, k):
-    return sum(gold in sorted(range(len(DOCS)), key=lambda i: -scorer(q)[i])[:k] for q, gold in QUERIES)
+    return sum(
+        gold in sorted(range(len(DOCS)), key=lambda i: -scorer(q)[i])[:k] for q, gold in QUERIES
+    )
+
 
 lex = lambda q: bm25_scores(DOCS, q)
 sem = lambda q: ngram_scores(DOCS, q)

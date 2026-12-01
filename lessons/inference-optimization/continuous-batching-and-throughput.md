@@ -59,7 +59,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Cùng một GPU và cùng một mô hình, cách **lập lịch yêu cầu** có thể làm thông lượng chênh nhau gần gấp đôi, và cũng quyết định độ trễ đuôi (p99) người dùng cảm nhận. Nếu bạn tự vận hành dịch vụ LLM, hầu hết cờ tinh chỉnh quan trọng (số chuỗi đồng thời, số token mỗi bước, chunked prefill) đều nằm ở đây.
+Cùng một GPU và cùng một mô hình, cách **lập lịch yêu cầu** có thể làm thông lượng chênh nhau gần gấp đôi, và cũng quyết định độ trễ đuôi (p99) người dùng cảm nhận. Nếu bạn tự vận hành dịch vụ LLM, hầu hết cờ tinh chỉnh quan trọng (số chuỗi đồng thời, số token mỗi bước, [chunked prefill](/glossary/chunked-prefill)) đều nằm ở đây.
 
 ## Trực giác
 
@@ -69,7 +69,7 @@ Xe buýt tĩnh: đợi đủ 8 khách, chạy hết tuyến, ai xuống sớm th
 
 ## Cơ chế chi tiết
 
-**Continuous (iteration-level) batching.** Bộ lập lịch quyết định thành phần batch ở **mỗi bước giải mã**, không phải mỗi mẻ. Yêu cầu xong thì rời đi ngay, yêu cầu mới vào ngay nếu còn chỗ và còn KV cache. Bài Orca đề xuất lập lịch ở mức vòng lặp; vLLM kết hợp với PagedAttention để chỗ trống về KV cũng được lấp.
+**Continuous (iteration-level) batching.** Bộ lập lịch quyết định thành phần batch ở **mỗi bước giải mã**, không phải mỗi mẻ. Yêu cầu xong thì rời đi ngay, yêu cầu mới vào ngay nếu còn chỗ và còn [KV cache](/glossary/kv-cache). Bài Orca đề xuất lập lịch ở mức vòng lặp; vLLM kết hợp với [PagedAttention](/glossary/paged-attention) để chỗ trống về KV cũng được lấp.
 
 **Các số đo.** TTFT (thời gian tới token đầu) chịu ảnh hưởng của hàng đợi và prefill; TPOT/ITL (thời gian giữa các token) chịu ảnh hưởng của kích thước batch decode và việc prefill xen vào; thông lượng (token/giây) tăng theo batch nhưng độ trễ mỗi token cũng tăng.
 
@@ -98,12 +98,15 @@ Mô phỏng thuần Python so batching tĩnh với liên tục: 2.000 yêu cầu
 
 ```python
 import random
+
 random.seed(0)
 SLOTS, N = 8, 2000
 out_len = [random.randint(10, 500) for _ in range(N)]
 
+
 def static_batching(lengths, slots):
-    return sum(max(lengths[i:i + slots]) for i in range(0, len(lengths), slots))
+    return sum(max(lengths[i : i + slots]) for i in range(0, len(lengths), slots))
+
 
 def continuous_batching(lengths, slots):
     queue, running, steps = list(lengths), [], 0
@@ -114,10 +117,13 @@ def continuous_batching(lengths, slots):
         running = [r - 1 for r in running if r - 1 > 0]
     return steps
 
+
 total = sum(out_len)
 for name, fn in (("tĩnh", static_batching), ("liên tục", continuous_batching)):
     s = fn(out_len, SLOTS)
-    print(f"{name:<9} {s:>7} bước | {total/s:5.2f} token/bước | lấp đầy {total/(s*SLOTS):5.1%}")
+    print(
+        f"{name:<9} {s:>7} bước | {total / s:5.2f} token/bước | lấp đầy {total / (s * SLOTS):5.1%}"
+    )
 ```
 
 Kết quả khi chạy (2026-12-01):
@@ -133,7 +139,7 @@ Cùng khối lượng công việc, liên tục dùng ít hơn khoảng 1,76 l�
 
 - **Đặt giới hạn có chủ đích**: số chuỗi đồng thời tối đa và số token tối đa mỗi bước. Quá thấp thì bỏ phí GPU; quá cao thì độ trễ mỗi token tăng và KV cache cạn.
 - **Chunked prefill** thường đáng bật khi có prompt dài trộn với yêu cầu ngắn; đo p99 của ITL trước và sau.
-- **Đo theo SLO** (ví dụ TTFT p95 dưới X giây, ITL p95 dưới Y ms) rồi tìm thông lượng lớn nhất thỏa SLO, thay vì tối đa thông lượng một mình.
+- **Đo theo [SLO](/glossary/slo)** (ví dụ TTFT p95 dưới X giây, ITL p95 dưới Y ms) rồi tìm thông lượng lớn nhất thỏa SLO, thay vì tối đa thông lượng một mình.
 - **Tách prefill và decode** ra các nhóm máy riêng là hướng khác khi quy mô lớn; chỉ cân nhắc khi đã đo được vấn đề.
 - **Giữ headroom**: tải biến động; dùng Little để tính số chuỗi đồng thời lúc đỉnh.
 
@@ -147,6 +153,6 @@ Cùng khối lượng công việc, liên tục dùng ít hơn khoảng 1,76 l�
 
 ## Câu hỏi phỏng vấn thường gặp
 
-1. **Continuous batching khác static batching thế nào và vì sao tốt hơn?** Gợi ý: lập lịch ở mỗi bước, lấp chỗ trống ngay, không chờ yêu cầu dài nhất; lấp đầy GPU hơn.
+1. **[Continuous batching](/glossary/continuous-batching) khác static batching thế nào và vì sao tốt hơn?** Gợi ý: lập lịch ở mỗi bước, lấp chỗ trống ngay, không chờ yêu cầu dài nhất; lấp đầy GPU hơn.
 2. **Prefill và decode khác nhau ra sao, vì sao ghép chúng khó?** Gợi ý: prefill chặn bởi tính toán, decode chặn bởi băng thông; prefill lớn làm decode khựng; chunked prefill giải quyết.
 3. **Làm sao chọn kích thước batch/số chuỗi đồng thời?** Gợi ý: bắt đầu từ SLO độ trễ, dùng Little để tính đồng thời, đối chiếu giới hạn KV cache, đo p95/p99.

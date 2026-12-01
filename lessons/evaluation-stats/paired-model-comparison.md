@@ -64,9 +64,9 @@ Với câu `i`, `aᵢ` và `bᵢ` là đúng (1) hoặc sai (0) của mô hình 
 
 **Khoảng tin cậy cho hiệu:** xét `dᵢ = aᵢ − bᵢ` rồi tính trung bình và sai số chuẩn của `d`. Phương sai của hiệu nhỏ hơn nhiều khi `a` và `b` tương quan dương (hầu như luôn đúng vì câu khó thì cả hai cùng khó).
 
-**Kiểm định McNemar:** đếm `n_AB` (chỉ A đúng) và `n_BA` (chỉ B đúng). Dưới giả thuyết "hai mô hình như nhau", mỗi câu bất đồng nghiêng về A với xác suất 0,5, nên `n_AB ~ Binomial(n_AB + n_BA, 0,5)`. Bản chính xác (exact) dùng phân phối nhị thức; bản xấp xỉ dùng thống kê chi bình phương, kém tin cậy khi số câu bất đồng ít.
+**Kiểm định [McNemar](/glossary/mcnemar-test):** đếm `n_AB` (chỉ A đúng) và `n_BA` (chỉ B đúng). Dưới giả thuyết "hai mô hình như nhau", mỗi câu bất đồng nghiêng về A với xác suất 0,5, nên `n_AB ~ Binomial(n_AB + n_BA, 0,5)`. Bản chính xác (exact) dùng phân phối nhị thức; bản xấp xỉ dùng thống kê chi bình phương, kém tin cậy khi số câu bất đồng ít.
 
-**Khi điểm không phải đúng/sai** (rubric, LLM-judge): dùng hiệu theo câu và bootstrap theo câu; vẫn là ghép cặp.
+**Khi điểm không phải đúng/sai** (rubric, LLM-judge): dùng hiệu theo câu và [bootstrap](/glossary/bootstrap) theo câu; vẫn là ghép cặp.
 
 **Nhiều so sánh:** nếu thử nhiều prompt/mô hình rồi chọn cái tốt nhất, p-value cần hiệu chỉnh (Bonferroni, Holm) hoặc giữ tập test riêng cho lựa chọn cuối.
 
@@ -92,9 +92,9 @@ import numpy as np
 
 rng = np.random.default_rng(1)
 N = 400
-p_a = rng.uniform(0.45, 0.95, N)                 # mỗi câu có độ khó riêng
-p_b = np.clip(p_a - 0.02, 0, 1)                  # B kém A khoảng 2 điểm
-u = rng.random(N)                                # cùng một "may rủi" cho cả hai mô hình trên mỗi câu
+p_a = rng.uniform(0.45, 0.95, N)  # mỗi câu có độ khó riêng
+p_b = np.clip(p_a - 0.02, 0, 1)  # B kém A khoảng 2 điểm
+u = rng.random(N)  # cùng một "may rủi" cho cả hai mô hình trên mỗi câu
 a = (u < p_a).astype(float)
 b = (u < p_b).astype(float)
 
@@ -109,7 +109,7 @@ only_a = int(((a == 1) & (b == 0)).sum())
 only_b = int(((a == 0) & (b == 1)).sum())
 n = only_a + only_b
 k = min(only_a, only_b)
-p_value = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2**n)   # McNemar exact, hai phía
+p_value = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2**n)  # McNemar exact, hai phía
 print(f"chỉ A đúng: {only_a}, chỉ B đúng: {only_b}, p-value exact = {p_value:.4f}")
 ```
 

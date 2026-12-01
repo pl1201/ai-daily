@@ -58,7 +58,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Phần mềm cần đầu ra mà chương trình phân tích được: JSON theo schema, lời gọi hàm, SQL, YAML. Nếu chỉ nhờ prompt, tỉ lệ vỡ định dạng nhỏ nhưng khác không; ở quy mô triệu lời gọi, đó là vô số lỗi phân tích và vòng thử lại tốn tiền. **Giải mã bị ràng buộc** chuyển yêu cầu "hãy trả JSON" từ lời cầu xin thành bảo đảm của hệ thống.
+Phần mềm cần đầu ra mà chương trình phân tích được: JSON theo schema, lời gọi hàm, SQL, YAML. Nếu chỉ nhờ prompt, tỉ lệ vỡ định dạng nhỏ nhưng khác không; ở quy mô triệu lời gọi, đó là vô số lỗi phân tích và vòng thử lại tốn tiền. **[Giải mã bị ràng buộc](/glossary/constrained-decoding)** chuyển yêu cầu "hãy trả JSON" từ lời cầu xin thành bảo đảm của hệ thống.
 
 ## Trực giác
 
@@ -72,7 +72,7 @@ Viết thư theo biểu mẫu có sẵn ô: bạn chỉ được điền vào ch
 - **Outlines** viết lại sinh văn bản thành chuyển trạng thái của máy hữu hạn và xây **chỉ mục trên từ vựng** nên tra tập token hợp lệ nhanh; hỗ trợ regex và CFG, độc lập mô hình, ít chi phí thêm theo paper.
 - **XGrammar** thực thi ngữ pháp phi ngữ cảnh hiệu quả bằng cách chia từ vựng thành token *độc lập ngữ cảnh* (kiểm trước được) và token *phụ thuộc ngữ cảnh* (diễn giải khi chạy), nhờ vậy tăng tốc việc thực thi ngữ pháp.
 
-**Kết hợp với speculative decoding.** Preprint trong Đọc thêm nhận xét: với đầu ra có cấu trúc, mô hình nháp không biết ràng buộc nên hay nháp sai các khóa/dấu phân cách trong khi bộ máy ngữ pháp đã biết chính xác token kế tiếp; họ dùng ngữ pháp như bộ nháp thứ hai.
+**Kết hợp với [speculative decoding](/glossary/speculative-decoding).** Preprint trong Đọc thêm nhận xét: với đầu ra có cấu trúc, mô hình nháp không biết ràng buộc nên hay nháp sai các khóa/dấu phân cách trong khi bộ máy ngữ pháp đã biết chính xác token kế tiếp; họ dùng ngữ pháp như bộ nháp thứ hai.
 
 ```mermaid
 flowchart LR
@@ -96,11 +96,16 @@ Thuần Python (CPU): một "mô hình ngôn ngữ" giả lập định viết `
 import json, random
 
 random.seed(0)
-VOCAB = ['{', '}', '"', 'a', 'b', ':', ',', ' ', 'true', 'false', 'ok', 'x', '1', '[', ']']
-TARGETS = [['{', '"', 'ok', '"', ':', ' ', 'true', '}'], ['{', '"', 'ok', '"', ':', ' ', 'false', '}']]
+VOCAB = ["{", "}", '"', "a", "b", ":", ",", " ", "true", "false", "ok", "x", "1", "[", "]"]
+TARGETS = [
+    ["{", '"', "ok", '"', ":", " ", "true", "}"],
+    ["{", '"', "ok", '"', ":", " ", "false", "}"],
+]
+
 
 def random_logits():
     return {t: random.random() for t in VOCAB}
+
 
 def fake_lm_logits(intended):
     """97% mỗi bước nghiêng mạnh về token định viết, 3% bị 'trượt' sang token ngẫu nhiên."""
@@ -109,14 +114,17 @@ def fake_lm_logits(intended):
         logits[intended] += 5
     return logits
 
+
 def allowed_next(prefix):
     """Ôtômát: các token tiếp theo sao cho prefix vẫn là tiền tố của một chuỗi đích."""
     n = len(prefix)
     return {t[n] for t in TARGETS if len(t) > n and t[:n] == prefix}
 
+
 def sample(logits, mask=None):
     cand = [t for t in logits if mask is None or t in mask]
     return max(cand, key=lambda t: logits[t] + random.random() * 0.1)
+
 
 def generate(constrained, max_len=8):
     plan = random.choice(TARGETS)
@@ -128,12 +136,14 @@ def generate(constrained, max_len=8):
         out.append(sample(fake_lm_logits(plan[step]), mask))
     return "".join(out)
 
+
 def valid(s):
     try:
         obj = json.loads(s)
         return isinstance(obj, dict) and set(obj) == {"ok"} and isinstance(obj["ok"], bool)
     except ValueError:
         return False
+
 
 N = 2000
 for name, flag in (("không ràng buộc", False), ("có ôtômát che token", True)):

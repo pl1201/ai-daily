@@ -55,7 +55,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Fine-tune đầy đủ một mô hình 8B cần cỡ 128 GB cho trạng thái huấn luyện (bài trước), không khả thi trên GPU 8 GB. LoRA và QLoRA cho phép thích nghi mô hình lớn với dữ liệu của bạn bằng cách chỉ huấn luyện một phần rất nhỏ tham số, trên phần cứng nhỏ. Đây là kỹ thuật fine-tune phổ biến nhất hiện nay và là nền cho nhiều câu hỏi phỏng vấn.
+Fine-tune đầy đủ một mô hình 8B cần cỡ 128 GB cho trạng thái huấn luyện (bài trước), không khả thi trên GPU 8 GB. [LoRA](/glossary/lora) và [QLoRA](/glossary/qlora) cho phép thích nghi mô hình lớn với dữ liệu của bạn bằng cách chỉ huấn luyện một phần rất nhỏ tham số, trên phần cứng nhỏ. Đây là kỹ thuật fine-tune phổ biến nhất hiện nay và là nền cho nhiều câu hỏi phỏng vấn.
 
 ## Trực giác
 
@@ -67,7 +67,7 @@ Thay vì sơn lại cả tòa nhà, bạn dán một lớp giấy dán tường 
 
 **QLoRA.** Giữ mô hình gốc ở 4 bit (kiểu dữ liệu NormalFloat NF4) và đóng băng; gradient lan truyền ngược qua nó vào adapter LoRA. Theo abstract, đủ để fine-tune mô hình 65B trên một GPU 48 GB mà giữ chất lượng của fine-tune 16 bit đầy đủ; họ cũng giới thiệu quantization kép và paged optimizers.
 
-**Điều LoRA không làm.** Bộ nhớ activation vẫn tăng tuyến tính theo độ dài chuỗi: preprint trong Đọc thêm nêu đúng điểm này (các phương pháp hiệu quả tham số giảm phía tham số nhưng không đụng tới activation), nên vẫn cần gradient checkpointing và batch/độ dài hợp lý.
+**Điều LoRA không làm.** Bộ nhớ activation vẫn tăng tuyến tính theo độ dài chuỗi: preprint trong Đọc thêm nêu đúng điểm này (các phương pháp hiệu quả tham số giảm phía tham số nhưng không đụng tới activation), nên vẫn cần [gradient checkpointing](/glossary/gradient-checkpointing) và batch/độ dài hợp lý.
 
 ```mermaid
 flowchart LR
@@ -93,19 +93,19 @@ d, k, r, alpha = 4096, 4096, 16, 32
 full, lora = d * k, r * (d + k)
 print(f"W: {full:,} tham số | LoRA r={r}: {lora:,} tham số = {lora / full:.2%}")
 
-d_s, k_s, r_s = 64, 48, 4                           # kiểm chứng trên ma trận nhỏ
+d_s, k_s, r_s = 64, 48, 4  # kiểm chứng trên ma trận nhỏ
 W = rng.standard_normal((d_s, k_s))
-A = rng.standard_normal((r_s, k_s)) * 0.01          # khởi tạo ngẫu nhiên
-B = np.zeros((d_s, r_s))                            # khởi tạo bằng 0: lúc đầu ΔW = 0
+A = rng.standard_normal((r_s, k_s)) * 0.01  # khởi tạo ngẫu nhiên
+B = np.zeros((d_s, r_s))  # khởi tạo bằng 0: lúc đầu ΔW = 0
 x = rng.standard_normal(k_s)
 scale = alpha / r_s
 y0 = W @ x
 y_adapter = W @ x + scale * (B @ (A @ x))
 print("lúc đầu đầu ra giống mô hình gốc:", bool(np.allclose(y0, y_adapter)))
 
-B = rng.standard_normal((d_s, r_s)) * 0.1           # giả sử đã huấn luyện
+B = rng.standard_normal((d_s, r_s)) * 0.1  # giả sử đã huấn luyện
 y_adapter = W @ x + scale * (B @ (A @ x))
-W_merged = W + scale * (B @ A)                      # gộp adapter vào trọng số để phục vụ
+W_merged = W + scale * (B @ A)  # gộp adapter vào trọng số để phục vụ
 print("gộp trọng số cho cùng kết quả:", bool(np.allclose(y_adapter, W_merged @ x)))
 print("hạng của ΔW:", np.linalg.matrix_rank(scale * (B @ A)), "(<= r =", r_s, ")")
 ```
@@ -142,4 +142,4 @@ Một ma trận 4096×4096 chỉ cần 0,78% số tham số khi dùng `r = 16`. 
 
 1. **LoRA hoạt động thế nào và vì sao tiết kiệm bộ nhớ?** Gợi ý: đóng băng W, học BA hạng thấp; chỉ gradient và optimizer cho adapter; 0,78% tham số ở r=16.
 2. **QLoRA thêm gì so với LoRA?** Gợi ý: mô hình gốc 4-bit NF4 đóng băng, quantization kép, paged optimizers; gradient qua mô hình lượng tử vào adapter.
-3. **Khi nào chọn RAG, khi nào chọn fine-tune?** Gợi ý: RAG cho kiến thức thay đổi/trích nguồn; fine-tune cho hành vi/định dạng/phong cách; thường kết hợp.
+3. **Khi nào chọn [RAG](/glossary/rag), khi nào chọn fine-tune?** Gợi ý: RAG cho kiến thức thay đổi/trích nguồn; fine-tune cho hành vi/định dạng/phong cách; thường kết hợp.

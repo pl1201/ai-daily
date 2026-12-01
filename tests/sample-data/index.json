@@ -6,13 +6,13 @@
       "date": "2026-12-03",
       "items": 1,
       "sources_failed": [],
-      "lesson": "inference-optimization/quantization-ptq-gptq-awq"
+      "lesson": "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla"
     },
     {
       "date": "2026-12-02",
       "items": 23,
       "sources_failed": [],
-      "lesson": "inference-optimization/quantization-ptq-gptq-awq"
+      "lesson": "devops-sre/docker-image-best-practices"
     }
   ],
   "archived_months": []

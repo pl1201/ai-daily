@@ -54,7 +54,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-"Mô hình 8B chạy được bao nhiêu token mỗi giây trên GPU của tôi?" là câu hỏi hằng ngày. Trả lời đúng cần một mô hình đơn giản: một phép toán chạy nhanh bằng **số nhỏ hơn** của hai giới hạn, tính toán hoặc băng thông bộ nhớ. Với LLM sinh từng token, giới hạn gần như luôn là băng thông. Nắm điều này giải thích vì sao lượng tử hóa giúp decode, vì sao batch lớn tăng thông lượng, và tại sao đổi GPU nhiều TFLOPs hơn mà ít băng thông hơn lại không nhanh hơn.
+"Mô hình 8B chạy được bao nhiêu token mỗi giây trên GPU của tôi?" là câu hỏi hằng ngày. Trả lời đúng cần một mô hình đơn giản: một phép toán chạy nhanh bằng **số nhỏ hơn** của hai giới hạn, tính toán hoặc băng thông bộ nhớ. Với LLM sinh từng token, giới hạn gần như luôn là băng thông. Nắm điều này giải thích vì sao [lượng tử hóa](/glossary/quantization) giúp decode, vì sao batch lớn tăng thông lượng, và tại sao đổi GPU nhiều TFLOPs hơn mà ít băng thông hơn lại không nhanh hơn.
 
 ## Trực giác
 
@@ -64,9 +64,9 @@ Một quầy bếp với đầu bếp rất nhanh (tính toán) nhưng kho nguy�
 
 **Hai đại lượng.** Mỗi token đi qua toàn bộ mô hình. Với `N` tham số:
 - **Tính toán**: xấp xỉ `2N` FLOP mỗi token (một nhân và một cộng cho mỗi tham số, bỏ qua phần attention theo độ dài ngữ cảnh).
-- **Bộ nhớ**: phải đọc trọng số (`N × byte mỗi tham số`) và KV cache của ngữ cảnh.
+- **Bộ nhớ**: phải đọc trọng số (`N × byte mỗi tham số`) và [KV cache](/glossary/kv-cache) của ngữ cảnh.
 
-**Arithmetic intensity.** FLOP chia byte. Phần cứng có mức cân bằng = (FLOP/s đỉnh) / (byte/s đỉnh). Phép toán có cường độ dưới mức đó bị chặn bởi băng thông (hướng dẫn hiệu năng của NVIDIA trình bày khái niệm này), trên mức đó bị chặn bởi tính toán. Survey về "roofline" áp dụng khung này để phân tích các phương pháp suy luận LLM.
+**[Arithmetic intensity](/glossary/arithmetic-intensity).** FLOP chia byte. Phần cứng có mức cân bằng = (FLOP/s đỉnh) / (byte/s đỉnh). Phép toán có cường độ dưới mức đó bị chặn bởi băng thông (hướng dẫn hiệu năng của NVIDIA trình bày khái niệm này), trên mức đó bị chặn bởi tính toán. Survey về "roofline" áp dụng khung này để phân tích các phương pháp suy luận LLM.
 
 **Decode batch `B`.** Trọng số đọc một lần cho cả batch, tính toán tăng tuyến tính theo `B`. Thời gian một bước ≈ `max(t_đọc, B·t_tính_một_token)`; điểm hòa vốn là `B* = t_đọc / t_tính`.
 
@@ -88,15 +88,17 @@ flowchart LR
 Thuần Python (CPU). Thông số phần cứng là **giả định để minh họa** (300 GB/s, 20 TFLOP/s); hãy thay bằng thông số GPU của bạn:
 
 ```python
-BANDWIDTH_GBPS = 300      # băng thông bộ nhớ (GB/s), giả định
-PEAK_TFLOPS = 20          # đỉnh tính toán dùng được (TFLOP/s), giả định
+BANDWIDTH_GBPS = 300  # băng thông bộ nhớ (GB/s), giả định
+PEAK_TFLOPS = 20  # đỉnh tính toán dùng được (TFLOP/s), giả định
+
 
 def decode_limits(params_billion, bits_per_weight):
     weight_bytes = params_billion * 1e9 * bits_per_weight / 8
-    t_memory = weight_bytes / (BANDWIDTH_GBPS * 1e9)            # thời gian đọc toàn bộ trọng số 1 lần
-    flops_per_token = 2 * params_billion * 1e9                  # ~2 FLOP mỗi tham số mỗi token
+    t_memory = weight_bytes / (BANDWIDTH_GBPS * 1e9)  # thời gian đọc toàn bộ trọng số 1 lần
+    flops_per_token = 2 * params_billion * 1e9  # ~2 FLOP mỗi tham số mỗi token
     t_compute = flops_per_token / (PEAK_TFLOPS * 1e12)
     return weight_bytes / 1e9, 1 / t_memory, t_memory / t_compute
+
 
 print(f"{'cấu hình':<14}{'trọng số':>10}{'tối đa tok/s':>14}{'batch hòa vốn':>15}")
 for name, p, bits in (("8B fp16", 8, 16), ("8B 4-bit", 8, 4.125), ("1.5B fp16", 1.5, 16)):
@@ -119,7 +121,7 @@ cấu hình        trọng số  tối đa tok/s  batch hòa vốn
 
 - **Ước lượng nhanh trước khi đo**: `tok/s tối đa ≈ băng thông / byte trọng số` ở batch 1. Nếu số đo thật thấp hơn nhiều, tìm kernel hoặc overhead.
 - **Chọn GPU theo băng thông** cho suy luận độ trễ thấp, theo FLOP/s cho prefill nặng và batch lớn.
-- **Batch động (continuous batching)** là cách tận dụng "đọc trọng số miễn phí" ở thực tế; xem bài về batching.
+- **Batch động ([continuous batching](/glossary/continuous-batching))** là cách tận dụng "đọc trọng số miễn phí" ở thực tế; xem bài về batching.
 - **Lượng tử hóa trọng số** giảm byte phải đọc nên cải thiện decode; xem bài lượng tử hóa.
 - **Ngữ cảnh dài**: KV cache thêm byte phải đọc cho mỗi token, nên tốc độ giảm khi ngữ cảnh dài ra.
 

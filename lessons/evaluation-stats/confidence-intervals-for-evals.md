@@ -64,7 +64,7 @@ Miller coi mỗi câu hỏi là một mẫu rút từ một "siêu quần thể"
 **Ba cách tạo khoảng 95%:**
 - **CLT/Wald**: `p ± 1,96·SE`. Đơn giản, đúng khi `n` lớn và `p` không sát 0/1. Paper "Don't Use the CLT" cho thấy với tập vài chục đến vài trăm câu thường **quá hẹp**.
 - **Wilson**: điều chỉnh khoảng cho tỉ lệ, hoạt động tốt hơn ở `n` nhỏ và `p` sát biên.
-- **Bootstrap phân vị**: lấy mẫu lại có hoàn lại các câu, tính điểm mỗi lần, lấy phân vị 2,5% và 97,5%. Linh hoạt cho nhiều chỉ số (F1, điểm rubric trung bình).
+- **[Bootstrap](/glossary/bootstrap) phân vị**: lấy mẫu lại có hoàn lại các câu, tính điểm mỗi lần, lấy phân vị 2,5% và 97,5%. Linh hoạt cho nhiều chỉ số (F1, điểm rubric trung bình).
 
 **Điểm thật có thể chùm**: nhiều câu từ cùng nguồn (cùng tài liệu, cùng người dùng) tương quan với nhau nên số mẫu độc lập thấp hơn `n`; cần bootstrap theo cụm (lấy mẫu lại theo tài liệu thay vì theo câu).
 
@@ -77,10 +77,12 @@ import numpy as np
 
 rng = np.random.default_rng(0)
 
+
 def clt_ci(x):
     p, n = x.mean(), len(x)
     se = np.sqrt(p * (1 - p) / n)
     return p - 1.96 * se, p + 1.96 * se
+
 
 def wilson_ci(x, z=1.96):
     n, p = len(x), x.mean()
@@ -89,9 +91,11 @@ def wilson_ci(x, z=1.96):
     half = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / den
     return centre - half, centre + half
 
+
 def bootstrap_ci(x, B=1000):
     means = rng.choice(x, (B, len(x))).mean(axis=1)
     return tuple(np.percentile(means, [2.5, 97.5]))
+
 
 TRUE_P, N, TRIALS = 0.90, 30, 2000
 hits = {"CLT": 0, "Wilson": 0, "bootstrap": 0}

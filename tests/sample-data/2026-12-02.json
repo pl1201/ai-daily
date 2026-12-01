@@ -3,9 +3,9 @@
   "date": "2026-12-02",
   "generated_at": "2026-12-01T23:07:00Z",
   "run": {
-    "run_id": "c167964e27d9",
+    "run_id": "909da27f799f",
     "trigger": "local",
-    "duration_s": 0.03,
+    "duration_s": 0.06,
     "agent": null
   },
   "sources": {
@@ -107,7 +107,7 @@
     }
   },
   "headline": null,
-  "lesson_of_the_day": "inference-optimization/quantization-ptq-gptq-awq",
+  "lesson_of_the_day": "devops-sre/docker-image-best-practices",
   "sections": {
     "dev_news": [
       {
@@ -130,7 +130,10 @@
         ],
         "summary": "Make it run, make it fast: how tpu-agent-suite 0.7.0 routes onboarding, XProf triage and Pallas...",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
         "related_terms": [],
         "also_on": []
       },
@@ -363,7 +366,11 @@
         ],
         "summary": "Attention can be a major bottleneck when serving world foundation models, where long sequences make inference computationally demanding. On NVIDIA Hopper and...",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla",
+          "inference-optimization/flash-attention-io-awareness",
+          "inference-optimization/kv-cache-and-paged-attention"
+        ],
         "related_terms": [],
         "also_on": []
       },
@@ -475,9 +482,7 @@
         ],
         "summary": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
         "why_read": null,
-        "related_lessons": [
-          "inference-optimization/quantization-ptq-gptq-awq"
-        ],
+        "related_lessons": [],
         "related_terms": [],
         "also_on": []
       }
@@ -500,7 +505,9 @@
         ],
         "summary": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text terminat…",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "ai-ml-foundations/lora-and-qlora-finetuning"
+        ],
         "related_terms": [],
         "also_on": []
       },
@@ -520,7 +527,10 @@
         ],
         "summary": "Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthin…",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
         "related_terms": [],
         "also_on": []
       },
@@ -538,7 +548,9 @@
         ],
         "summary": "Recognizing regional linguistic variation is essential for developing language technologies that account for the diversity of language use. We introduce QFrBLiMa, a contrastive benchmark for evaluating the recognition of documented regional associations of linguistic markers in Quebec French and Me…",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "evaluation-stats/eval-set-design-and-contamination"
+        ],
         "related_terms": [],
         "also_on": []
       },

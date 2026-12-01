@@ -67,9 +67,9 @@ Hình dung một thực tập sinh nhanh nhưng đôi khi tự tin quá mức. B
 
 ## Cơ chế chi tiết
 
-**Tool calling.** Bạn khai báo công cụ (tên, mô tả, schema tham số). Mô hình trả về yêu cầu gọi công cụ với tham số có cấu trúc; mã của bạn thực thi và gửi kết quả (hoặc lỗi) lại. Model Context Protocol chuẩn hóa cách kết nối công cụ và dữ liệu với mô hình.
+**[Tool calling](/glossary/tool-calling).** Bạn khai báo công cụ (tên, mô tả, schema tham số). Mô hình trả về yêu cầu gọi công cụ với tham số có cấu trúc; mã của bạn thực thi và gửi kết quả (hoặc lỗi) lại. Model Context Protocol chuẩn hóa cách kết nối công cụ và dữ liệu với mô hình.
 
-**Nền tảng nghiên cứu.** ReAct xen kẽ vết suy luận và hành động: suy luận giúp lập và cập nhật kế hoạch, hành động lấy thêm thông tin ngoài. Toolformer cho thấy mô hình có thể tự học khi nào gọi API nào, với đối số gì và cách đưa kết quả vào dự đoán tiếp theo.
+**Nền tảng nghiên cứu.** [ReAct](/glossary/react) xen kẽ vết suy luận và hành động: suy luận giúp lập và cập nhật kế hoạch, hành động lấy thêm thông tin ngoài. Toolformer cho thấy mô hình có thể tự học khi nào gọi API nào, với đối số gì và cách đưa kết quả vào dự đoán tiếp theo.
 
 ```mermaid
 flowchart TD
@@ -104,20 +104,31 @@ Thuần Python (CPU): runtime tối giản với bốn chốt chặn. Một kị
 import ast, operator
 
 TOOLS = {}
+
+
 def tool(fn):
     TOOLS[fn.__name__] = fn
     return fn
 
+
 @tool
 def calculator(expression: str) -> str:
-    ops = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+    ops = {
+        ast.Add: operator.add,
+        ast.Sub: operator.sub,
+        ast.Mult: operator.mul,
+        ast.Div: operator.truediv,
+    }
+
     def ev(n):
         if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)):
             return n.value
         if isinstance(n, ast.BinOp) and type(n.op) in ops:
             return ops[type(n.op)](ev(n.left), ev(n.right))
         raise ValueError("biểu thức không được phép")
+
     return str(ev(ast.parse(expression, mode="eval").body))
+
 
 @tool
 def lookup(key: str) -> str:
@@ -126,37 +137,42 @@ def lookup(key: str) -> str:
         raise KeyError(f"không có khóa {key}")
     return facts[key]
 
+
 SCHEMA = {"calculator": {"expression"}, "lookup": {"key"}}
 
-SCRIPT = iter([                                                # thay cho LLM
-    {"tool": "lookup", "args": {"key": "giá_vé"}},
-    {"tool": "lookup", "args": {"key": "số_người"}},
-    {"tool": "lookup", "args": {"key": "ghi_chú"}},             # sẽ lỗi, agent nhận lỗi và đi tiếp
-    {"tool": "calculator", "args": {"expression": "120000 * 7"}},
-    {"tool": "delete_everything", "args": {}},                  # không nằm trong danh sách cho phép
-    {"final": "Tổng tiền vé: 840000"},
-])
+SCRIPT = iter(
+    [  # thay cho LLM
+        {"tool": "lookup", "args": {"key": "giá_vé"}},
+        {"tool": "lookup", "args": {"key": "số_người"}},
+        {"tool": "lookup", "args": {"key": "ghi_chú"}},  # sẽ lỗi, agent nhận lỗi và đi tiếp
+        {"tool": "calculator", "args": {"expression": "120000 * 7"}},
+        {"tool": "delete_everything", "args": {}},  # không nằm trong danh sách cho phép
+        {"final": "Tổng tiền vé: 840000"},
+    ]
+)
+
 
 def run_agent(max_steps=8):
     trace = []
     for step in range(1, max_steps + 1):
-        action = next(SCRIPT)                                   # LLM thật: gọi mô hình ở đây
+        action = next(SCRIPT)  # LLM thật: gọi mô hình ở đây
         if "final" in action:
             trace.append((step, "FINAL", action["final"]))
             return trace
         name, args = action["tool"], action["args"]
-        if name not in TOOLS:                                   # chốt 1: danh sách cho phép
+        if name not in TOOLS:  # chốt 1: danh sách cho phép
             trace.append((step, name, "BỊ CHẶN: công cụ không tồn tại"))
             continue
-        if set(args) != SCHEMA[name]:                           # chốt 2: kiểm tra tham số
+        if set(args) != SCHEMA[name]:  # chốt 2: kiểm tra tham số
             trace.append((step, name, "BỊ CHẶN: tham số sai"))
             continue
         try:
             trace.append((step, name, TOOLS[name](**args)))
-        except Exception as exc:                                # chốt 3: lỗi thành quan sát
+        except Exception as exc:  # chốt 3: lỗi thành quan sát
             trace.append((step, name, f"LỖI: {exc}"))
-    trace.append((max_steps, "STOP", "vượt quá số bước tối đa"))   # chốt 4: giới hạn bước
+    trace.append((max_steps, "STOP", "vượt quá số bước tối đa"))  # chốt 4: giới hạn bước
     return trace
+
 
 for step, name, result in run_agent():
     print(f"bước {step}: {name:<18} -> {result}")
@@ -181,8 +197,8 @@ Lưu ý `calculator` phân tích cú pháp AST thay vì dùng `eval`: không bao
 - **Idempotency và xác nhận** cho hành động có tác dụng phụ; có chế độ "dry run".
 - **Chi phí**: mỗi vòng đưa lại cả lịch sử vào ngữ cảnh; cắt tỉa quan sát dài, đặt trần token.
 - **Đánh giá**: bộ tác vụ với kết quả kiểm chứng tự động, đo tỉ lệ hoàn thành, số bước, chi phí, và loại lỗi (chọn sai công cụ, tham số sai, không kết luận).
-- **Quan sát được**: trace mỗi bước, ghi tên công cụ, độ trễ, lỗi. Bài MLOps về observability nói thêm.
-- **Bảo mật**: kết quả công cụ có thể chứa chỉ dẫn độc hại; xem bài về prompt injection.
+- **Quan sát được**: trace mỗi bước, ghi tên công cụ, độ trễ, lỗi. Bài MLOps về [observability](/glossary/observability) nói thêm.
+- **Bảo mật**: kết quả công cụ có thể chứa chỉ dẫn độc hại; xem bài về [prompt injection](/glossary/prompt-injection).
 
 ## Lỗi hay gặp
 

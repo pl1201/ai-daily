@@ -91,16 +91,18 @@ Kiểm tra trùng n-gram giữa tập test và một kho văn bản (thuần Pyt
 ```python
 import re
 
+
 def ngrams(text, n=8):
     words = re.findall(r"\w+", text.lower())
-    return {" ".join(words[i:i + n]) for i in range(len(words) - n + 1)}
+    return {" ".join(words[i : i + n]) for i in range(len(words) - n + 1)}
+
 
 corpus = [
     "The quick brown fox jumps over the lazy dog near the river bank every single morning",
     "Photosynthesis converts light energy into chemical energy stored in glucose molecules",
 ]
 test = [
-    "the quick brown fox jumps over the lazy dog near the river",      # trích từ kho
+    "the quick brown fox jumps over the lazy dog near the river",  # trích từ kho
     "Explain why the sky appears blue during the day and red at sunset",  # không có trong kho
 ]
 
@@ -140,5 +142,5 @@ tỉ lệ nhiễm: 1/2
 ## Câu hỏi phỏng vấn thường gặp
 
 1. **Làm sao bạn xây bộ đánh giá cho một tính năng LLM mới?** Gợi ý: mẫu từ tác vụ thật, nhãn rà soát, slice, tách dev/test, phiên bản hóa, kích thước đủ phân biệt; thêm ca lỗi liên tục.
-2. **Benchmark contamination là gì và phát hiện thế nào?** Gợi ý: mô hình đã thấy benchmark khi huấn luyện; kiểm tra trùng chuỗi, so điểm giữa bản gốc và bản biến đổi, dùng tập giữ riêng.
+2. **[Benchmark contamination](/glossary/benchmark-contamination) là gì và phát hiện thế nào?** Gợi ý: mô hình đã thấy benchmark khi huấn luyện; kiểm tra trùng chuỗi, so điểm giữa bản gốc và bản biến đổi, dùng tập giữ riêng.
 3. **Vì sao điểm trung bình có thể gây hiểu lầm?** Gợi ý: che giấu slice yếu, nhiễu do cỡ mẫu nhỏ, nhãn nhập nhằng.

@@ -62,13 +62,13 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Khi bạn chạy một LLM để phục vụ nhiều người, thứ hết trước thường không phải là phép tính mà là **bộ nhớ GPU**: trọng số chiếm một khoản cố định, phần còn lại chia cho KV cache của từng yêu cầu. KV cache quyết định bạn xử lý được bao nhiêu yêu cầu đồng thời và ngữ cảnh dài tới đâu. Hiểu nó giúp bạn ước lượng sức chứa trước khi mua GPU hay đặt cờ cấu hình, và hiểu vì sao hai cấu hình trông giống nhau lại chênh nhau hàng chục lần về thông lượng.
+Khi bạn chạy một LLM để phục vụ nhiều người, thứ hết trước thường không phải là phép tính mà là **bộ nhớ GPU**: trọng số chiếm một khoản cố định, phần còn lại chia cho [KV cache](/glossary/kv-cache) của từng yêu cầu. KV cache quyết định bạn xử lý được bao nhiêu yêu cầu đồng thời và ngữ cảnh dài tới đâu. Hiểu nó giúp bạn ước lượng sức chứa trước khi mua GPU hay đặt cờ cấu hình, và hiểu vì sao hai cấu hình trông giống nhau lại chênh nhau hàng chục lần về thông lượng.
 
 ## Trực giác
 
 Khi sinh token thứ 1.000, attention cần *key* và *value* của 999 token trước. Tính lại mỗi lần thì lãng phí, nên ta **lưu** chúng: đó là KV cache. Đổi lại, ta trả bằng bộ nhớ: mỗi token mới thêm một lát K và V cho mọi lớp.
 
-Giống một bãi đỗ xe: nếu dành sẵn cho mỗi xe một chỗ dài bằng xe dài nhất có thể, phần lớn chỗ bỏ trống mà người khác không được dùng. PagedAttention chia bãi thành các ô nhỏ cố định, xe nào cần bao nhiêu ô thì cấp bấy nhiêu, các ô không cần liền nhau.
+Giống một bãi đỗ xe: nếu dành sẵn cho mỗi xe một chỗ dài bằng xe dài nhất có thể, phần lớn chỗ bỏ trống mà người khác không được dùng. [PagedAttention](/glossary/paged-attention) chia bãi thành các ô nhỏ cố định, xe nào cần bao nhiêu ô thì cấp bấy nhiêu, các ô không cần liền nhau.
 
 ## Cơ chế chi tiết
 
@@ -79,7 +79,7 @@ KV mỗi token = 2 · L · H_kv · d · b
 KV một chuỗi = KV mỗi token · số token
 ```
 
-Số `H_kv` là đòn bẩy lớn nhất. Multi-query attention (MQA) dùng một cặp K/V chung cho mọi head; GQA là mức giữa: nhóm các query-head dùng chung một kv-head. Theo abstract, GQA cho chất lượng gần MHA với tốc độ gần MQA. DeepSeek-V2 theo hướng khác (MLA): nén KV thành vector tiềm ẩn.
+Số `H_kv` là đòn bẩy lớn nhất. Multi-query attention ([MQA](/glossary/mqa)) dùng một cặp K/V chung cho mọi head; [GQA](/glossary/gqa) là mức giữa: nhóm các query-head dùng chung một kv-head. Theo abstract, GQA cho chất lượng gần MHA với tốc độ gần MQA. DeepSeek-V2 theo hướng khác ([MLA](/glossary/mla)): nén KV thành vector tiềm ẩn.
 
 **Vấn đề phân mảnh.** Số token cuối cùng của mỗi yêu cầu không biết trước. Hệ thống cấp liền khối theo độ dài tối đa sẽ lãng phí phần lớn. PagedAttention chia KV cache thành **khối** cố định (ví dụ 16 token); mỗi chuỗi có một **bảng khối** ánh xạ vị trí logic sang khối vật lý. Khối được cấp khi cần, trả lại khi xong. Các yêu cầu có chung tiền tố (system prompt, few-shot) có thể **chia sẻ khối** (copy-on-write khi lệch nhau).
 
@@ -115,14 +115,16 @@ Thuần Python, chạy trên CPU. Phần 1 tính KV cache; phần 2 mô phỏng 
 ```python
 import random
 
+
 def kv_bytes_per_token(layers, kv_heads, head_dim, bytes_per_elem=2):
-    return 2 * layers * kv_heads * head_dim * bytes_per_elem   # 2 = K và V
+    return 2 * layers * kv_heads * head_dim * bytes_per_elem  # 2 = K và V
+
 
 # Cấu hình giống Llama-3-8B (đối chiếu config.json của mô hình bạn dùng)
 gqa = kv_bytes_per_token(layers=32, kv_heads=8, head_dim=128)
 mha = kv_bytes_per_token(layers=32, kv_heads=32, head_dim=128)
 for name, b in (("GQA 8 kv-head", gqa), ("MHA 32 kv-head", mha)):
-    print(f"{name:<15} {b/1024:6.0f} KiB/token | 8k ngữ cảnh: {b*8192/2**30:5.2f} GiB/chuỗi")
+    print(f"{name:<15} {b / 1024:6.0f} KiB/token | 8k ngữ cảnh: {b * 8192 / 2**30:5.2f} GiB/chuỗi")
 
 random.seed(0)
 MAX_LEN, BLOCK = 4096, 16
@@ -130,8 +132,8 @@ lens = [random.randint(50, 1500) for _ in range(1000)]
 used = sum(lens)
 contiguous = MAX_LEN * len(lens)
 paged = sum(-(-n // BLOCK) * BLOCK for n in lens)
-print(f"cấp liền khối  : lãng phí {1 - used/contiguous:5.1%}")
-print(f"phân trang 16  : lãng phí {1 - used/paged:5.1%}")
+print(f"cấp liền khối  : lãng phí {1 - used / contiguous:5.1%}")
+print(f"phân trang 16  : lãng phí {1 - used / paged:5.1%}")
 ```
 
 Kết quả khi chạy (2026-12-01):

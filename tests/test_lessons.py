@@ -316,3 +316,20 @@ def test_link_attaches_lessons_and_terms(dirs):
     link([hit, miss], ls, ts)
     assert hit.related_lessons == ["mlops/bai-a"] and hit.related_terms == ["kv-cache"]
     assert miss.related_lessons == [] and miss.related_terms == []
+
+
+def test_link_ignores_generic_tags(dirs):
+    lessons, glossary = dirs
+    write_lesson(lessons)  # có tag chung "inference" và tag riêng "kv-cache"
+    ls, ts = load_all(lessons, glossary)
+    generic_only = Item(
+        id="c" * 12,
+        title="Some unrelated post",
+        url="https://a.test/3",
+        source="rss:x",
+        category="ai_news",
+        published_at=NOW,
+        tags=["llm", "inference", "python"],
+    )
+    link([generic_only], ls, ts)
+    assert generic_only.related_lessons == []

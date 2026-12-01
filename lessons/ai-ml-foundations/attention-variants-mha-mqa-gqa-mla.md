@@ -59,11 +59,11 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Khi bạn đọc cấu hình của một mô hình mở (Llama, Mistral, Qwen, DeepSeek…), trường `num_key_value_heads` hay thuật ngữ "MLA" quyết định mô hình ăn bao nhiêu KV cache, tức là phục vụ được bao nhiêu người dùng hay ngữ cảnh dài tới đâu trên một GPU. Hiểu các biến thể attention giúp bạn ước lượng sức chứa và hiểu vì sao các mô hình đời mới đều bỏ MHA thuần.
+Khi bạn đọc cấu hình của một mô hình mở (Llama, Mistral, Qwen, DeepSeek…), trường `num_key_value_heads` hay thuật ngữ "[MLA](/glossary/mla)" quyết định mô hình ăn bao nhiêu [KV cache](/glossary/kv-cache), tức là phục vụ được bao nhiêu người dùng hay ngữ cảnh dài tới đâu trên một GPU. Hiểu các biến thể attention giúp bạn ước lượng sức chứa và hiểu vì sao các mô hình đời mới đều bỏ MHA thuần.
 
 ## Trực giác
 
-Trong attention, mỗi "người hỏi" (query-head) cần tra cứu một "thư viện" (K và V). MHA: mỗi người hỏi có thư viện riêng, chính xác nhưng kho khổng lồ. MQA: tất cả dùng chung một thư viện, kho nhỏ nhưng ít góc nhìn. GQA: chia người hỏi thành nhóm, mỗi nhóm một thư viện: điểm giữa. MLA: giữ một bản "nén" của thư viện và giải nén khi cần.
+Trong attention, mỗi "người hỏi" (query-head) cần tra cứu một "thư viện" (K và V). MHA: mỗi người hỏi có thư viện riêng, chính xác nhưng kho khổng lồ. [MQA](/glossary/mqa): tất cả dùng chung một thư viện, kho nhỏ nhưng ít góc nhìn. [GQA](/glossary/gqa): chia người hỏi thành nhóm, mỗi nhóm một thư viện: điểm giữa. MLA: giữ một bản "nén" của thư viện và giải nén khi cần.
 
 ## Cơ chế chi tiết
 
@@ -105,6 +105,7 @@ import numpy as np
 
 rng = np.random.default_rng(0)
 
+
 def attention(x, Wq, Wk, Wv, n_heads, n_kv_heads):
     """n_kv_heads = n_heads: MHA; = 1: MQA; ở giữa: GQA."""
     T, d_model = x.shape
@@ -112,7 +113,7 @@ def attention(x, Wq, Wk, Wv, n_heads, n_kv_heads):
     q = (x @ Wq).reshape(T, n_heads, hd)
     k = (x @ Wk).reshape(T, n_kv_heads, hd)
     v = (x @ Wv).reshape(T, n_kv_heads, hd)
-    group = n_heads // n_kv_heads                              # số query-head dùng chung một kv-head
+    group = n_heads // n_kv_heads  # số query-head dùng chung một kv-head
     out = np.zeros_like(q)
     mask = np.triu(np.full((T, T), -np.inf), 1)
     for h in range(n_heads):
@@ -122,6 +123,7 @@ def attention(x, Wq, Wk, Wv, n_heads, n_kv_heads):
         out[:, h] = (p / p.sum(axis=1, keepdims=True)) @ v[:, kv]
     return out.reshape(T, d_model)
 
+
 T, d_model, n_heads = 16, 64, 8
 hd = d_model // n_heads
 x = rng.standard_normal((T, d_model))
@@ -130,7 +132,7 @@ for n_kv in (8, 2, 1):
     Wk = rng.standard_normal((d_model, n_kv * hd)) * 0.1
     Wv = rng.standard_normal((d_model, n_kv * hd)) * 0.1
     y = attention(x, Wq, Wk, Wv, n_heads, n_kv)
-    kv_bytes = 2 * n_kv * hd * 2                              # K và V, fp16, mỗi token mỗi lớp
+    kv_bytes = 2 * n_kv * hd * 2  # K và V, fp16, mỗi token mỗi lớp
     name = {8: "MHA", 2: "GQA", 1: "MQA"}[n_kv]
     print(f"{name} kv_heads={n_kv}: đầu ra {y.shape}, KV/token/lớp = {kv_bytes} byte")
 

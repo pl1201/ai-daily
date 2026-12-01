@@ -49,7 +49,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Chọn kiểu dữ liệu số quyết định bộ nhớ, tốc độ và độ ổn định của cả huấn luyện lẫn suy luận. Những lỗi như loss thành `NaN`, mô hình không học, hay kết quả khác nhau giữa các máy thường bắt nguồn từ tràn số, mất độ chính xác hoặc gradient biến mất ở độ chính xác thấp. Hiểu vài định dạng cơ bản giúp bạn chẩn đoán nhanh và chọn đúng giữa fp16, bf16, FP8.
+Chọn kiểu dữ liệu số quyết định bộ nhớ, tốc độ và độ ổn định của cả huấn luyện lẫn suy luận. Những lỗi như loss thành `NaN`, mô hình không học, hay kết quả khác nhau giữa các máy thường bắt nguồn từ tràn số, mất độ chính xác hoặc gradient biến mất ở độ chính xác thấp. Hiểu vài định dạng cơ bản giúp bạn chẩn đoán nhanh và chọn đúng giữa fp16, [bf16](/glossary/bf16), [FP8](/glossary/fp8).
 
 ## Trực giác
 
@@ -64,7 +64,7 @@ Số dấu phẩy động có hai "núm vặn": **phạm vi** (bao nhiêu bit ch
 | bf16 | 8 | 7 | phạm vi như fp32; thô hơn fp16; thường không cần loss scaling |
 | FP8 (E4M3, E5M2) | 4 hoặc 5 | 3 hoặc 2 | paper đề xuất hai mã hóa; cho kết quả khớp huấn luyện 16 bit trên nhiều tác vụ |
 
-**Huấn luyện độ chính xác hỗn hợp** (Micikevicius et al.): lưu trọng số, kích hoạt, gradient ở nửa độ chính xác; hai kỹ thuật bù mất mát: (1) giữ bản sao trọng số fp32 để tích lũy cập nhật; (2) **loss scaling** để gradient nhỏ không biến mất. PyTorch cung cấp `torch.amp` (autocast chọn kiểu từng phép toán và `GradScaler` cho fp16).
+**Huấn luyện độ chính xác hỗn hợp** (Micikevicius et al.): lưu trọng số, kích hoạt, gradient ở nửa độ chính xác; hai kỹ thuật bù mất mát: (1) giữ bản sao trọng số fp32 để tích lũy cập nhật; (2) **[loss scaling](/glossary/loss-scaling)** để gradient nhỏ không biến mất. PyTorch cung cấp `torch.amp` (autocast chọn kiểu từng phép toán và `GradScaler` cho fp16).
 
 **FP8.** Paper đề xuất định dạng E4M3 (mũ 4 bit, định trị 3 bit) và E5M2, cho kết quả khớp huấn luyện 16 bit trên nhiều kiến trúc ảnh và ngôn ngữ; E4M3 mở rộng phạm vi bằng cách bỏ biểu diễn vô cực. FP8 cần phần cứng và thư viện hỗ trợ.
 
@@ -90,26 +90,43 @@ Chạy trên CPU với numpy (`pip install numpy`). Bf16 được mô phỏng b�
 import numpy as np
 
 # 1) Giới hạn của fp16
-print("fp16 lớn nhất:", np.finfo(np.float16).max, "| nhỏ nhất dương (chuẩn):", np.finfo(np.float16).tiny)
+print(
+    "fp16 lớn nhất:",
+    np.finfo(np.float16).max,
+    "| nhỏ nhất dương (chuẩn):",
+    np.finfo(np.float16).tiny,
+)
 with np.errstate(over="ignore"):
     print("70000 -> fp16:", np.float16(70000))
+
 
 # 2) bf16 giữ 8 bit mũ của fp32, chỉ còn 7 bit phần định trị
 def to_bf16(x):
     bits = np.asarray(x, dtype=np.float32).view(np.uint32)
-    return ((bits + 0x7FFF + ((bits >> 16) & 1)) & 0xFFFF0000).view(np.float32)   # làm tròn về gần nhất, chẵn
+    return ((bits + 0x7FFF + ((bits >> 16) & 1)) & 0xFFFF0000).view(
+        np.float32
+    )  # làm tròn về gần nhất, chẵn
+
+
 print("70000 -> bf16:", float(to_bf16(np.float32(70000))))
 
 rng = np.random.default_rng(0)
 x = rng.standard_normal(100_000).astype(np.float32)
 rel = lambda y: np.mean(np.abs(y - x) / np.abs(x))
-print(f"sai số tương đối trung bình: fp16 {rel(x.astype(np.float16).astype(np.float32)):.2e} | bf16 {rel(to_bf16(x)):.2e}")
+print(
+    f"sai số tương đối trung bình: fp16 {rel(x.astype(np.float16).astype(np.float32)):.2e} | bf16 {rel(to_bf16(x)):.2e}"
+)
 
 # 3) Gradient nhỏ biến mất ở fp16; loss scaling cứu được
 g = np.float32(2e-8)
 print("gradient 2e-8 -> fp16:", np.float16(g))
 scale = 1024.0
-print("nhân 1024 rồi fp16 :", np.float16(g * scale), "-> chia lại:", float(np.float16(g * scale)) / scale)
+print(
+    "nhân 1024 rồi fp16 :",
+    np.float16(g * scale),
+    "-> chia lại:",
+    float(np.float16(g * scale)) / scale,
+)
 ```
 
 Kết quả khi chạy (2026-12-01):
@@ -128,7 +145,7 @@ Ba điều rút ra: fp16 tràn ở 70.000 còn bf16 thì không; bf16 kém chín
 ## Trong production
 
 - **Mặc định hiện nay cho huấn luyện trên GPU đời mới**: bf16 (phạm vi rộng nên ổn định hơn, không cần `GradScaler`). Với GPU chỉ có fp16 (cũ hơn), dùng fp16 kèm loss scaling.
-- **Suy luận**: fp16/bf16 cho trọng số; thấp hơn (int8, int4, FP8) cần kiểm tra chất lượng (xem bài lượng tử hóa).
+- **Suy luận**: fp16/bf16 cho trọng số; thấp hơn (int8, int4, FP8) cần kiểm tra chất lượng (xem bài [lượng tử hóa](/glossary/quantization)).
 - **Debug `NaN`**: bật phát hiện bất thường, kiểm tra tràn ở softmax/exp, giảm learning rate, kiểm tra loss scale.
 - **Tái lập**: kết quả khác nhau giữa phần cứng/kernel ở cỡ sai số số học; đừng so bằng `==`.
 - **FP8**: chỉ khi phần cứng và framework hỗ trợ; đo ổn định trước khi tin.

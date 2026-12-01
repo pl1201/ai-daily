@@ -15,6 +15,27 @@ from crawler.lessons import Lesson, Term
 from crawler.models import Item
 
 MAX_LINKS = 3
+# Thẻ quá chung: gần như bài nào cũng có, khớp vào chỉ tạo liên kết vô nghĩa.
+GENERIC_TAGS = frozenset(
+    {
+        "llm",
+        "llms",
+        "ai",
+        "ml",
+        "machine-learning",
+        "python",
+        "model",
+        "models",
+        "open-source",
+        "hacker-news",
+        "has-code",
+        "hf-daily-papers",
+        "rust",
+        "devops",
+        "security",
+        "inference",
+    }
+)
 
 
 def _pattern(term: str) -> re.Pattern[str]:
@@ -22,13 +43,16 @@ def _pattern(term: str) -> re.Pattern[str]:
 
 
 def link(items: list[Item], lessons: list[Lesson], terms: list[Term]) -> None:
-    lesson_tags = {lesson.slug: {t.lower() for t in lesson.meta.tags} for lesson in lessons}
+    lesson_tags = {
+        lesson.slug: {t.lower() for t in lesson.meta.tags} - GENERIC_TAGS for lesson in lessons
+    }
     term_patterns = {
         t.slug: [_pattern(name) for name in [t.meta.term, *t.meta.aliases]] for t in terms
     }
     for item in items:
         title = item.title.lower()
         tags = {t.lower() for t in item.tags}
+        specific = tags - GENERIC_TAGS
         haystack = " ".join([title, *tags])
 
         hits_terms = [
@@ -36,7 +60,7 @@ def link(items: list[Item], lessons: list[Lesson], terms: list[Term]) -> None:
         ]
         scores: Counter[str] = Counter()
         for slug, ltags in lesson_tags.items():
-            scores[slug] += len(tags & ltags)
+            scores[slug] += len(specific & ltags)
             scores[slug] += sum(1 for lt in ltags if _pattern(lt).search(title))
         ranked = [slug for slug, n in scores.most_common() if n > 0]
 

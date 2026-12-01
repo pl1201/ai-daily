@@ -59,7 +59,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Trước khi thuê GPU hay bấm chạy một job huấn luyện, bạn cần biết nó có vừa bộ nhớ không và mất bao lâu. Hai phép tính nhẩm đủ để loại 90% kế hoạch bất khả thi: **bộ nhớ trạng thái ≈ 16 byte × số tham số** (huấn luyện đầy đủ) và **FLOP ≈ 6 × N × D**. Với máy 8 GB VRAM, hai con số này giải thích vì sao bạn fine-tune bằng LoRA/QLoRA chứ không huấn luyện đầy đủ, và vì sao tiền huấn luyện từ đầu không khả thi trên máy cá nhân.
+Trước khi thuê GPU hay bấm chạy một job huấn luyện, bạn cần biết nó có vừa bộ nhớ không và mất bao lâu. Hai phép tính nhẩm đủ để loại 90% kế hoạch bất khả thi: **bộ nhớ trạng thái ≈ 16 byte × số tham số** (huấn luyện đầy đủ) và **FLOP ≈ 6 × N × D**. Với máy 8 GB VRAM, hai con số này giải thích vì sao bạn fine-tune bằng [LoRA](/glossary/lora)/QLoRA chứ không huấn luyện đầy đủ, và vì sao tiền huấn luyện từ đầu không khả thi trên máy cá nhân.
 
 ## Trực giác
 
@@ -73,11 +73,11 @@ Huấn luyện không chỉ giữ trọng số: với mỗi tham số, bạn cò
 trọng số fp16 (2) + gradient fp16 (2) + bản master fp32 (4) + Adam m fp32 (4) + Adam v fp32 (4) = 16 byte
 ```
 
-Chưa tính **activation** (tỉ lệ với batch × độ dài × số lớp; giảm bằng gradient checkpointing, đổi bộ nhớ lấy thời gian tính lại) và bộ nhớ đệm tạm. Paper ZeRO phân tích chính các dư thừa bộ nhớ này trong huấn luyện song song dữ liệu và loại bỏ chúng bằng cách chia nhỏ trạng thái giữa các thiết bị.
+Chưa tính **activation** (tỉ lệ với batch × độ dài × số lớp; giảm bằng [gradient checkpointing](/glossary/gradient-checkpointing), đổi bộ nhớ lấy thời gian tính lại) và bộ nhớ đệm tạm. Paper ZeRO phân tích chính các dư thừa bộ nhớ này trong huấn luyện song song dữ liệu và loại bỏ chúng bằng cách chia nhỏ trạng thái giữa các thiết bị.
 
 **Tính toán.** Forward ≈ `2N` FLOP mỗi token, backward ≈ `2×` forward, tổng ≈ `6N` mỗi token; với `D` token: `C ≈ 6·N·D` (bỏ qua phần attention theo độ dài ngữ cảnh). Đây là xấp xỉ của bài này để ước lượng nhanh, không phải kết quả đo.
 
-**Scaling laws.** Kaplan et al.: loss tuân theo luật lũy thừa theo kích thước mô hình, dữ liệu và tính toán, trên hơn bảy bậc độ lớn; kiến trúc chi tiết như chiều rộng/sâu ít ảnh hưởng trong khoảng rộng. Hoffmann et al. (Chinchilla): huấn luyện hơn 400 mô hình, kết luận với ngân sách tính toán cố định, kích thước mô hình và số token nên **tăng đều nhau**; các LLM thời đó bị huấn luyện thiếu dữ liệu. Chinchilla (70B) dùng cùng ngân sách với Gopher nhưng 4 lần dữ liệu. Quy tắc ngón tay cái phổ biến suy ra từ đây là khoảng 20 token mỗi tham số (Chinchilla 70B trên khoảng 1,4 nghìn tỉ token); đối chiếu bảng trong paper trước khi dùng như hằng số. Lưu ý quy luật "tối ưu tính toán" không xét chi phí suy luận: mô hình nhỏ huấn luyện nhiều dữ liệu hơn mức tối ưu có thể rẻ hơn khi phục vụ.
+**[Scaling laws](/glossary/scaling-laws).** Kaplan et al.: loss tuân theo luật lũy thừa theo kích thước mô hình, dữ liệu và tính toán, trên hơn bảy bậc độ lớn; kiến trúc chi tiết như chiều rộng/sâu ít ảnh hưởng trong khoảng rộng. Hoffmann et al. (Chinchilla): huấn luyện hơn 400 mô hình, kết luận với ngân sách tính toán cố định, kích thước mô hình và số token nên **tăng đều nhau**; các LLM thời đó bị huấn luyện thiếu dữ liệu. Chinchilla (70B) dùng cùng ngân sách với Gopher nhưng 4 lần dữ liệu. Quy tắc ngón tay cái phổ biến suy ra từ đây là khoảng 20 token mỗi tham số (Chinchilla 70B trên khoảng 1,4 nghìn tỉ token); đối chiếu bảng trong paper trước khi dùng như hằng số. Lưu ý quy luật "tối ưu tính toán" không xét chi phí suy luận: mô hình nhỏ huấn luyện nhiều dữ liệu hơn mức tối ưu có thể rẻ hơn khi phục vụ.
 
 ```mermaid
 flowchart LR
@@ -91,31 +91,37 @@ flowchart LR
 
 ## Ví dụ chạy được
 
-Thuần Python (CPU): bộ nhớ trạng thái của huấn luyện đầy đủ so với QLoRA (ước lượng thô), và thời gian tiền huấn luyện mô hình 1,5B theo quy tắc 20 token/tham số trên một GPU nhỏ. Kích thước ẩn/số lớp chỉ mang tính minh họa:
+Thuần Python (CPU): bộ nhớ trạng thái của huấn luyện đầy đủ so với [QLoRA](/glossary/qlora) (ước lượng thô), và thời gian tiền huấn luyện mô hình 1,5B theo quy tắc 20 token/tham số trên một GPU nhỏ. Kích thước ẩn/số lớp chỉ mang tính minh họa:
 
 ```python
 def full_finetune_gb(params_b):
     n = params_b * 1e9
-    per_param = 2 + 2 + 4 + 4 + 4      # trọng số fp16 + gradient fp16 + bản fp32 + Adam m + Adam v
+    per_param = 2 + 2 + 4 + 4 + 4  # trọng số fp16 + gradient fp16 + bản fp32 + Adam m + Adam v
     return n * per_param / 1e9, per_param
+
 
 def lora_qlora_gb(params_b, r=16, hidden=4096, layers=32, targets_per_layer=4):
     """Ước lượng thô: trọng số gốc đóng băng (4-bit) + adapter LoRA có gradient và Adam."""
-    base = params_b * 1e9 * (4 + 16 / 64) / 8                  # NF4 + scale mỗi 64 phần tử (xấp xỉ)
+    base = params_b * 1e9 * (4 + 16 / 64) / 8  # NF4 + scale mỗi 64 phần tử (xấp xỉ)
     lora_params = layers * targets_per_layer * r * (hidden + hidden)
     adapters = lora_params * (2 + 2 + 4 + 4 + 4)
     return (base + adapters) / 1e9, lora_params
+
 
 # (tên, số tham số tỉ, số chiều ẩn, số lớp)
 for name, p, hidden, layers in (("1.5B", 1.5, 2048, 24), ("8B", 8, 4096, 32)):
     full, bytes_pp = full_finetune_gb(p)
     q, lora_p = lora_qlora_gb(p, hidden=hidden, layers=layers)
-    print(f"{name}: huấn luyện đầy đủ ~{full:6.1f} GB ({bytes_pp} byte/tham số) | QLoRA r=16 ~{q:5.1f} GB ({lora_p/1e6:.1f}M tham số huấn luyện)")
+    print(
+        f"{name}: huấn luyện đầy đủ ~{full:6.1f} GB ({bytes_pp} byte/tham số) | QLoRA r=16 ~{q:5.1f} GB ({lora_p / 1e6:.1f}M tham số huấn luyện)"
+    )
 
-N, D = 1.5e9, 20 * 1.5e9              # ngón tay cái: ~20 token mỗi tham số
-C = 6 * N * D                         # FLOP huấn luyện xấp xỉ 6 N D
-sustained = 8e12                      # 8 TFLOP/s duy trì được (giả định cho một GPU nhỏ)
-print(f"tiền huấn luyện 1.5B trên 30B token: {C:.2e} FLOP -> {C / sustained / 86400:.0f} ngày ở 8 TFLOP/s")
+N, D = 1.5e9, 20 * 1.5e9  # ngón tay cái: ~20 token mỗi tham số
+C = 6 * N * D  # FLOP huấn luyện xấp xỉ 6 N D
+sustained = 8e12  # 8 TFLOP/s duy trì được (giả định cho một GPU nhỏ)
+print(
+    f"tiền huấn luyện 1.5B trên 30B token: {C:.2e} FLOP -> {C / sustained / 86400:.0f} ngày ở 8 TFLOP/s"
+)
 ```
 
 Kết quả khi chạy (2026-12-01):

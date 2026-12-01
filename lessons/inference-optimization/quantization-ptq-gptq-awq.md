@@ -70,7 +70,7 @@ last_verified: null
 
 ## Vì sao cần biết
 
-Bạn có GPU 8 GB VRAM. Một mô hình 7B ở fp16 cần khoảng 14 GB chỉ cho trọng số, chưa kể KV cache, nên không chạy nổi. Cùng mô hình đó ở 4 bit chiếm chừng 3,6 GB và chạy được, đổi lại một chút chất lượng. Lượng tử hóa là lý do phần lớn mô hình mở chạy được trên máy cá nhân, và cũng là công cụ giảm chi phí phục vụ ở production. Biết nó hoạt động thế nào giúp bạn chọn đúng định dạng thay vì thử bừa, và hiểu vì sao có bản "nhỏ mà ngu đi" và bản "nhỏ mà gần như không đổi".
+Bạn có GPU 8 GB VRAM. Một mô hình 7B ở fp16 cần khoảng 14 GB chỉ cho trọng số, chưa kể [KV cache](/glossary/kv-cache), nên không chạy nổi. Cùng mô hình đó ở 4 bit chiếm chừng 3,6 GB và chạy được, đổi lại một chút chất lượng. [Lượng tử hóa](/glossary/quantization) là lý do phần lớn mô hình mở chạy được trên máy cá nhân, và cũng là công cụ giảm chi phí phục vụ ở production. Biết nó hoạt động thế nào giúp bạn chọn đúng định dạng thay vì thử bừa, và hiểu vì sao có bản "nhỏ mà ngu đi" và bản "nhỏ mà gần như không đổi".
 
 ## Trực giác
 
@@ -157,7 +157,7 @@ Chia nhóm giảm sai số bình phương khoảng 100 lần ở int8 và khoả
 
 ## Trong production
 
-- **Chọn theo mục tiêu**: giảm bộ nhớ để vừa GPU (weight-only 4 bit) khác với tăng thông lượng ở batch lớn (W8A8 dùng lõi int8, hoặc FP8 trên GPU hỗ trợ). Đo trên tải thật của bạn.
+- **Chọn theo mục tiêu**: giảm bộ nhớ để vừa GPU (weight-only 4 bit) khác với tăng thông lượng ở batch lớn (W8A8 dùng lõi int8, hoặc [FP8](/glossary/fp8) trên GPU hỗ trợ). Đo trên tải thật của bạn.
 - **Dữ liệu hiệu chỉnh** quyết định chất lượng của GPTQ/AWQ. Dùng mẫu giống phân phối truy vấn thật, không dùng văn bản chung chung.
 - **Chất lượng không đo bằng perplexity một mình.** Chạy bộ đánh giá nhiệm vụ của bạn trước và sau; suy giảm hay dồn vào nhiệm vụ khó như suy luận nhiều bước, mã, ngôn ngữ ít tài nguyên (bao gồm tiếng Việt).
 - **Đánh đổi**: 8 bit thường gần như không mất chất lượng; 4 bit cần kiểm tra; dưới 4 bit cần nghiên cứu kỹ. KV cache cũng có thể lượng tử, nhưng là bài toán riêng.

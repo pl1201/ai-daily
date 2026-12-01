@@ -67,7 +67,7 @@ Một giám khảo là một người chấm bài rất nhanh nhưng có "gu": t
 - **Không dùng chính mô hình được đánh giá làm giám khảo**; ưu tiên giám khảo khác họ.
 - **Chấm điểm đơn lẻ** có thể ít nhạy thứ tự hơn nhưng kém ổn định về thang điểm; so cặp thường ổn định hơn.
 
-**Hiệu chuẩn với người.** Gán nhãn một tập nhỏ bằng người, tính đồng thuận thô và **Cohen's kappa** `κ = (p_o − p_e)/(1 − p_e)` để trừ đồng thuận ngẫu nhiên.
+**Hiệu chuẩn với người.** Gán nhãn một tập nhỏ bằng người, tính đồng thuận thô và **[Cohen's kappa](/glossary/cohens-kappa)** `κ = (p_o − p_e)/(1 − p_e)` để trừ đồng thuận ngẫu nhiên.
 
 ```mermaid
 flowchart LR
@@ -88,21 +88,23 @@ Tính đồng thuận, Cohen's kappa và độ nhất quán sau đảo thứ t�
 ```python
 import numpy as np
 
-human = list("AABBABAABBABABAA")                 # nhãn của người
-judge = list("AABAABABBBAAABAA")                 # nhãn của LLM-judge cho cùng 16 cặp
+human = list("AABBABAABBABABAA")  # nhãn của người
+judge = list("AABAABABBBAAABAA")  # nhãn của LLM-judge cho cùng 16 cặp
+
 
 def cohen_kappa(x, y):
     x, y = np.array(x), np.array(y)
-    po = (x == y).mean()                                              # đồng thuận quan sát
-    pe = sum((x == c).mean() * (y == c).mean() for c in set(x) | set(y))   # đồng thuận ngẫu nhiên
+    po = (x == y).mean()  # đồng thuận quan sát
+    pe = sum((x == c).mean() * (y == c).mean() for c in set(x) | set(y))  # đồng thuận ngẫu nhiên
     return (po - pe) / (1 - pe)
+
 
 print(f"đồng thuận thô = {np.mean(np.array(human) == np.array(judge)):.3f}")
 print(f"Cohen kappa    = {cohen_kappa(human, judge):.3f}")
 
 # Kiểm tra thiên vị vị trí: cùng 10 cặp, hỏi hai lần với thứ tự đảo; quy nhãn về cùng tên mô hình
-lan_1 = list("XXXYXXXYXX")                       # đáp án nào thắng khi X đứng trước
-lan_2 = list("YXYYYXYYYX")                       # đáp án nào thắng khi Y đứng trước
+lan_1 = list("XXXYXXXYXX")  # đáp án nào thắng khi X đứng trước
+lan_2 = list("YXYYYXYYYX")  # đáp án nào thắng khi Y đứng trước
 consistent = np.mean([p == q for p, q in zip(lan_1, lan_2)])
 print(f"nhất quán sau khi đảo thứ tự = {consistent:.0%}")
 ```
