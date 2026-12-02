@@ -77,3 +77,19 @@ def test_link_check_separates_dead_links_from_bot_blocks():
     errors, warnings = check_links(urls, client, sleep=lambda _s: None)
     assert sorted(e.split(" ")[0].rsplit("/", 1)[-1] for e in errors) == ["dead", "gone"]
     assert sorted(w.split(" ")[0].rsplit("/", 1)[-1] for w in warnings) == ["blocked", "limited"]
+
+
+def test_arxiv_api_outage_is_a_warning_not_a_crash(monkeypatch, capsys):
+    from crawler import verify_sources as vs
+
+    src = Source(title="Doc", url="https://example.org/d", kind="official")
+    pap = Source(title="X", url="https://arxiv.org/abs/2210.17323", kind="paper")
+    monkeypatch.setattr(vs, "collect", lambda: ({"lesson/a": [src, pap]}, {src.url: ["lesson/a"]}))
+    monkeypatch.setattr(vs, "check_links", lambda urls, client, **kw: ([], []))
+
+    def blocked(*a, **k):
+        raise vs.http.FetchError("HTTP 403")
+
+    monkeypatch.setattr(vs, "check_arxiv", blocked)
+    assert vs.main() == 0  # không có lỗi thật: không làm đỏ workflow hằng tuần
+    assert "KHÔNG kiểm chứng được paper arXiv" in capsys.readouterr().out

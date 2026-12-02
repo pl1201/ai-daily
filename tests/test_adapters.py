@@ -216,6 +216,29 @@ def test_arxiv_single_request_with_all_categories(config):
     assert all(i.category == "paper" and i.summary for i in items)
 
 
+def test_arxiv_falls_back_to_official_feed_when_api_is_blocked(config, caplog):
+    cfg = {**config["sources"]["arxiv"], "max_age_days": 3650}
+    seen = []
+
+    def handler(request):
+        seen.append(request.url.host)
+        return make_handler(fail={"export.arxiv.org"})(request)
+
+    with caplog.at_level("WARNING"):
+        items = Arxiv(cfg, retries=0).fetch(make_mock_client(handler), NOW)
+    assert seen == ["export.arxiv.org", "rss.arxiv.org"]  # thử API trước, rồi mới dùng feed
+    assert len(items) == 3  # fixture có 3 mục new + 1 cross + 1 replace: chỉ giữ 'new'
+    assert all(i.url.startswith("https://arxiv.org/abs/") and "v1" not in i.url for i in items)
+    assert all(i.summary and not i.summary.startswith("arXiv:") for i in items)
+    assert "dùng feed chính thức" in caplog.text
+
+
+def test_arxiv_feed_fallback_failure_is_reported(config):
+    handler = make_handler(fail={"export.arxiv.org", "rss.arxiv.org"})
+    with pytest.raises(http.FetchError):
+        Arxiv(config["sources"]["arxiv"], retries=0).fetch(make_mock_client(handler), NOW)
+
+
 # ------------------------------------------------------------------- HF papers
 
 

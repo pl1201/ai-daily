@@ -152,8 +152,14 @@ def main() -> int:
         return 2
     report = Report(checked_links=len(urls))
     with http.make_client(config["user_agent"], 25) as client:
-        errs, report.checked_papers = check_arxiv(per_place, client)
-        report.errors += errs
+        try:
+            errs, report.checked_papers = check_arxiv(per_place, client)
+            report.errors += errs
+        except http.FetchError as exc:
+            # API arXiv đôi khi chặn tạm thời (403/429): không được coi là link chết hay lỗi bài học.
+            report.warnings.append(
+                f"KHÔNG kiểm chứng được paper arXiv lúc này ({exc}); thử lại sau"
+            )
         errs, warns = check_links(urls, client)
         report.errors += errs
         report.warnings += warns

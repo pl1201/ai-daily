@@ -6,6 +6,7 @@ Chỉ lưu metadata (tiêu đề, abstract rút gọn, link abs).
 
 from __future__ import annotations
 
+import logging
 import re
 from datetime import datetime, timedelta
 
@@ -15,9 +16,12 @@ from crawler import http
 from crawler.adapters import feed
 from crawler.adapters.base import Adapter
 from crawler.models import Item
-from crawler.util import make_id
+from crawler.util import make_id, short_summary
+
+log = logging.getLogger("crawler.arxiv")
 
 API = "https://export.arxiv.org/api/query"
+FEED = "https://rss.arxiv.org/atom/"  # feed chính thức theo category, cập nhật mỗi ngày (info.arxiv.org/help/rss.html)
 _VERSION = re.compile(r"v\d+$")
 
 
@@ -39,7 +43,12 @@ class Arxiv(Adapter):
             "start": 0,
             "max_results": cfg["max_results"],
         }
-        resp = http.get(client, API, params=params, retries=self.retries, sleep=self.sleep)
+        try:
+            resp = http.get(client, API, params=params, retries=self.retries, sleep=self.sleep)
+        except http.FetchError as exc:
+            # API thỉnh thoảng trả 403/429 (CDN chặn theo tần suất hoặc IP). Feed chính thức là đường dự phòng.
+            log.warning("arXiv API lỗi (%s); dùng feed chính thức %s", exc, FEED)
+            return self._fetch_feed(client, now)
         parsed = feed.parse(resp.content)
         if parsed.bozo and not parsed.entries:
             raise http.FetchError(f"{API}: không đọc được Atom ({parsed.bozo_exception})")
@@ -65,4 +74,46 @@ class Arxiv(Adapter):
                     summary=feed.entry_summary(entry),
                 )
             )
+        return items
+
+    def _fetch_feed(self, client: httpx.Client, now: datetime) -> list[Item]:
+        """Dự phòng: feed Atom theo category, chỉ lấy mục mới công bố (Announce Type: new)."""
+        cfg = self.config
+        cats = re.findall(r"cat:([\w.\-]+)", cfg["query"])
+        if not cats:
+            raise http.FetchError("không tách được category từ query để dùng feed dự phòng")
+        url = FEED + "+".join(cats)
+        resp = http.get(client, url, retries=self.retries, sleep=self.sleep)
+        parsed = feed.parse(resp.content)
+        if parsed.bozo and not parsed.entries:
+            raise http.FetchError(f"{url}: không đọc được Atom ({parsed.bozo_exception})")
+
+        oldest = now - timedelta(days=cfg["max_age_days"])
+        items: list[Item] = []
+        for entry in parsed.entries:
+            summary = entry.get("summary") or ""
+            m = re.match(
+                r"\s*arXiv:\S+\s+Announce Type:\s*([\w-]+)\s+Abstract:\s*(.*)", summary, re.S
+            )
+            if not m or m.group(1) != "new":
+                continue  # bỏ cross-list, replace
+            link, title = entry.get("link") or "", feed.clean_title(entry.get("title"))
+            published = feed.entry_datetime(entry, now)
+            if "/abs/" not in link or not title or published < oldest:
+                continue
+            url_abs = abs_url(link)
+            items.append(
+                Item(
+                    id=make_id(url_abs),
+                    title=title,
+                    url=url_abs,
+                    source=self.name,
+                    category=cfg["category"],
+                    published_at=published,
+                    tags=feed.entry_tags(entry, limit=4),
+                    summary=short_summary(m.group(2)),
+                )
+            )
+            if len(items) >= cfg.get("feed_limit", 500):
+                break
         return items

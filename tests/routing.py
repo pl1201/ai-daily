@@ -18,6 +18,7 @@ ROUTES: dict[str, tuple[str, str]] = {
     "lobste.rs": ("lobsters.rss.xml", "application/rss+xml"),
     "dev.to": ("devto.json", "application/json"),
     "export.arxiv.org": ("arxiv.atom.xml", "application/atom+xml"),
+    "rss.arxiv.org": ("arxiv_feed.atom.xml", "application/atom+xml"),
     "huggingface.co/api/daily_papers": ("hf_daily_papers.json", "application/json"),
     "huggingface.co/blog": ("rss_hf_blog.xml", "application/rss+xml"),
     "openai.com": ("rss_openai.xml", "application/rss+xml"),

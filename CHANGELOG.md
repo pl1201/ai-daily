@@ -4,6 +4,8 @@
 
 ### Giai đoạn 6 – Hoàn thiện (2026-12-02)
 
+- **Sự cố thật phát hiện khi chạy `daily` trên GitHub và đã sửa:** (1) `git add data archive` lỗi khi `archive/` chưa tồn tại; (2) API arXiv trả 403 từ runner GitHub (và cả từ máy phát triển) nên thêm đường dự phòng bằng feed chính thức `rss.arxiv.org` (có test); `verify-sources` coi API bị chặn là cảnh báo.
+
 - Tài liệu: `docs/agent.md`, `docs/runbook.md`, `docs/learn-from-this-project.md`, ADR-0004 (offline/tìm kiếm/PWA), ADR-0005 (chính sách chất lượng bài học); cập nhật README, CLAUDE.md, flows, sources, data-schema.
 - CI: job Playwright (`e2e`) trên bản build thật; `link-check.yml` hằng tuần kiểm link và paper arXiv của bài học.
 - Playwright: 22 kịch bản x 2 dự án (desktop và Pixel 5; 44 lượt chạy, 2 bỏ qua vì phím tắt chỉ cho máy tính), gồm quiz, ôn tập, lưu, xuất/nhập, phím tắt, tìm kiếm tiếng Việt, RSS, PWA offline thật, không tràn ngang.

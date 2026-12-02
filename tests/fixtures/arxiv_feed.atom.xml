@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://www.w3.org/2005/Atom" xml:lang="en-us">
+  <id>http://rss.arxiv.org/atom/cs.CL+cs.LG+cs.AI</id>
+  <title>cs.CL, cs.LG, cs.AI updates on arXiv.org</title>
+  <updated>2026-12-01T10:00:41.962107+00:00</updated>
+  <link href="http://rss.arxiv.org/atom/cs.CL+cs.LG+cs.AI" rel="self" type="application/atom+xml"/>
+  <subtitle>cs.CL, cs.LG, cs.AI updates on the arXiv.org e-print archive.</subtitle>
+  <entry>
+    <id>oai:arXiv.org:2611.37960v1</id>
+    <title>Uncertainty in Machine Learning: A Gente Introduction to Uncertainty Quantification for Neural Networks</title>
+    <updated>2026-12-01T10:00:41.962204+00:00</updated>
+    <link href="https://arxiv.org/abs/2611.37960"/>
+    <summary>arXiv:2611.37960v1 Announce Type: new 
+Abstract: The topic of uncertainty in machine learning intersects both statistics and machine learning. Statistics is the art of data and uncertainty, while machine learning is the science of building models that learn from data and attempt to make correct predictions. The combination of both is uncertainty in machine learning, where the aim is to jointly make correct predictions and estimate their error. Uncertainty in machine learning is very relevant to society, with the rise of Large Language Models, Vision Language Models, and other types of machine learning models being used in tasks that affect humans, it is imperative for any model to estimate a confidence in its prediction, so humans are communicated if the model is making a random guess or a truthful prediction.
+  These are the Lecture Notes for the course "Uncertainty in Machine Learning", designed for the Bachelor programme in Artificial Intelligence, at the Bernoulli Institute, Faculty of Science and Engineering, University of Groningen, in Groningen, The Netherlands. This course is aimed at advanced Bachelor (3rd year) and starting Master students in Artificial Intelligence and Machine Learning, or PhD students in non-AI majors. It covers the basics of Uncertainty Quantification in Machine Learning models, up to performing Out of Distribution Detection and some Applications. These Lecture Notes aim to expand the content in slides/lectures, including additional details, references, and mathematical derivations needed to understand the course material in-depth.</summary>
+    <category term="cs.LG"/>
+    <published>2026-12-01T00:00:00-05:00</published>
+    <arxiv:announce_type>new</arxiv:announce_type>
+    <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+    <dc:creator>Matias Valdenegro-Toro</dc:creator>
+  </entry>
+<entry>
+    <id>oai:arXiv.org:2611.37961v1</id>
+    <title>Structural Imagination Spaces: A Formal Theory of Layered Internal Structure</title>
+    <updated>2026-12-01T10:00:41.962324+00:00</updated>
+    <link href="https://arxiv.org/abs/2611.37961"/>
+    <summary>arXiv:2611.37961v1 Announce Type: new 
+Abstract: The Theory of Structural Imagination (TSI) proposes that an internal representation for reasoning and action should be specified by the structures it preserves and the transformations it supports, rather than by its storage format alone. This paper gives a consolidated formal core. A state is a typed relational functor on a finite presented schema, a simplicial complex and metric on a common tagged carrier, a monotone filtration, a full-support mass, and action-conditioned tracked transitions. We define structural isomorphism and five-layer survivor preservation, including the cross-layer compatibility axiom, under which we prove a quantitative capacity bound on the relational defect. We also prove equivalence and composition properties, a six-component zero criterion including turnover, a hard-label metric-measure triangle inequality, and a quotient-level rollout bound under explicit equivariance and Lipschitz assumptions. These are conditional mathematical results about the specified representation class; they do not establish that human cognition or an unconstrained neural network implements it.</summary>
+    <category term="cs.LG"/>
+    <published>2026-12-01T00:00:00-05:00</published>
+    <arxiv:announce_type>new</arxiv:announce_type>
+    <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+    <dc:creator>Chulsu Ha (Independent Researcher)</dc:creator>
+  </entry>
+<entry>
+    <id>oai:arXiv.org:2611.37962v1</id>
+    <title>Redefining the Pareto Frontier with AWX, a Swarm-Native Agent Orchestration with Cost-Aware Multi-Tier Intelligence</title>
+    <updated>2026-12-01T10:00:41.962370+00:00</updated>
+    <link href="https://arxiv.org/abs/2611.37962"/>
+    <summary>arXiv:2611.37962v1 Announce Type: new 
+Abstract: Production deployments of large language models face a cost-quality dilemma: frontier models are expensive at scale, while cheaper models fail unpredictably. We present Agent Weaver eXtreme (AWX), a domain-agnostic framework that coordinates heterogeneous LLMs through swarm-intelligence-inspired stigmergic signals. AWX attains accuracy comparable to state-of-the-art frontier LLMs at a fraction of their cost, redefining the Pareto frontier for multi-model systems.</summary>
+    <category term="cs.LG"/>
+    <category term="cs.AI"/>
+    <category term="cs.CL"/>
+    <category term="cs.MA"/>
+    <published>2026-12-01T00:00:00-05:00</published>
+    <arxiv:announce_type>new</arxiv:announce_type>
+    <dc:rights>http://arxiv.org/licenses/nonexclusive-distrib/1.0/</dc:rights>
+    <dc:creator>Akash Gupta, Srinivas Billa, Xavi Amatriain</dc:creator>
+  </entry>
+<entry>
+    <id>oai:arXiv.org:2407.17053v4</id>
+    <title>Automated Code-centric Software Vulnerability Assessment: How Far Are We? An Empirical Study in C/C++</title>
+    <updated>2026-12-01T10:00:42.033328+00:00</updated>
+    <link href="https://arxiv.org/abs/2407.17053"/>
+    <summary>arXiv:2407.17053v4 Announce Type: cross 
+Abstract: Background: The C and C++ languages hold significant importance in Software Engineering research because of their widespread use in practice. Numerous studies have utilized Machine Learning (ML) and Deep Learning (DL) techniques to detect software vulnerabilities (SVs) in the source code written in these languages. However, the application of these techniques in function-level SV assessment has been largely unexplored. SV assessment is increasingly crucial as it provides detailed information on the exploitability, impacts, and severity of security defects, thereby aiding in their prioritization and remediation. Aims: We conduct the first empirical study to investigate and compare the performance of ML and DL models, many of which have been used for SV detection, for function-level SV assessment in C/C++. Method: Using 9,993 vulnerable C/C++ functions, we evaluated the performance of six multi-class ML models and five multi-class DL models for the SV assessment at the function level based on the Common Vulnerability Scoring System (CVSS). We further explore multi-task learning, which can leverage common vulnerable code to predict all SV assessment outputs simultaneously in a single model, and compare the effectiveness and efficiency of this model type with those of the original multi-class models. Results: We show that ML has matching or even better performance compared to the multi-class DL models for function-level SV assessment with significantly less training time. Employing multi-task learning allows the DL models to perform significantly better, with an average of 8-22% increase in Matthews Correlation Coefficient (MCC). Conclusions: We distill the practices of using data-driven techniques for function-level SV assessment in C/C++, including the use of multi-task DL to balance efficiency and effectiveness. This can establish a strong foundation for future work in this area.</summary>
+    <category term="cs.SE"/>
+    <category term="cs.AI"/>
+    <category term="cs.CR"/>
+    <category term="cs.LG"/>
+    <published>2026-12-01T00:00:00-05:00</published>
+    <arxiv:announce_type>cross</arxiv:announce_type>
+    <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+    <arxiv:DOI>10.1145/3674805.3686670</arxiv:DOI>
+    <dc:creator>Anh The Nguyen, Triet Huynh Minh Le, M. Ali Babar</dc:creator>
+  </entry>
+<entry>
+    <id>oai:arXiv.org:2110.14157v2</id>
+    <title>Dream to Explore: Adaptive Simulations for Autonomous Systems</title>
+    <updated>2026-12-01T10:00:42.110002+00:00</updated>
+    <link href="https://arxiv.org/abs/2110.14157"/>
+    <summary>arXiv:2110.14157v2 Announce Type: replace 
+Abstract: One's ability to learn a generative model of the world without supervision depends on the extent to which one can construct abstract knowledge representations that generalize across experiences. To this end, capturing an accurate statistical structure from observational data provides useful inductive biases that can be transferred to novel environments. Here, we tackle the problem of learning to control dynamical systems by applying Bayesian nonparametric methods, which is applied to solve visual servoing tasks. This is accomplished by first learning a state space representation, then inferring environmental dynamics and improving the policies through imagined future trajectories. Bayesian nonparametric models provide automatic model adaptation, which not only combats underfitting and overfitting, but also allows the model's unbounded dimension to be both flexible and computationally tractable. By employing Gaussian processes to discover latent world dynamics, we mitigate common data efficiency issues observed in reinforcement learning and avoid introducing explicit model bias by describing the system's dynamics. Our algorithm jointly learns a world model and policy by optimizing a variational lower bound of a log-likelihood with respect to the expected free energy minimization objective function. Finally, we compare the performance of our model with the state-of-the-art alternatives for continuous control tasks in simulated environments.</summary>
+    <category term="cs.LG"/>
+    <category term="cs.AI"/>
+    <published>2026-12-01T00:00:00-05:00</published>
+    <arxiv:announce_type>replace</arxiv:announce_type>
+    <dc:rights>http://creativecommons.org/licenses/by/4.0/</dc:rights>
+    <dc:creator>Zahra Sheikhbahaee, Dongshu Luo, Blake VanBerlo, S. Alex Yun, Adam Safron, Jesse Hoey</dc:creator>
+  </entry>
+</feed>
