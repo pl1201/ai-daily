@@ -154,7 +154,9 @@ Form nhập tay sau mỗi buổi BRAIN: ý tưởng kinh tế (**bắt buộc đ
 | Q7 | tin quant | xong |
 | Q8 | subagent, `/add-problem`, Telegram, báo cáo tuần, Playwright, tài liệu | xong |
 
-**Chưa kiểm chứng (đừng coi là đã chạy):** gửi Telegram 19:27 thật (chưa có secret trên máy này); cron `quant-evening` chạy thật nhiều ngày; nguồn tin quant chạy trên runner GitHub (đã chạy thật trên máy phát triển: các feed trả 200, API arXiv trả 403 nên dùng feed dự phòng, nhưng chưa có lần chạy `daily` nào với các nguồn mới); dùng trên iPhone/Android thật (đã kiểm bằng giả lập Pixel 5); xóa dữ liệu trình duyệt trên Safari. Bài xác suất và bài học chưa được chủ dự án duyệt. Hai nguồn trong bài thống kê (SSRN, cppreference) chặn bot nên link chưa được kiểm tự động.
+**Đã kiểm chứng thật (2026-12-02, GitHub Actions):** CI xanh (python, site, e2e); `daily` chạy thành công với 6 nguồn quant (arXiv q-fin qua feed dự phòng, GitHub 3 topic, 3 blog) cho 15 tin quant từ 5 nguồn; `quant-evening` chạy thành công (bỏ qua gửi vì chưa có secret); site phục vụ `/quant` và các bài xác suất.
+
+**Chưa kiểm chứng (đừng coi là đã chạy):** gửi Telegram 19:27 thật (chưa có secret trên máy này); cron `quant-evening` chạy thật nhiều ngày; dùng trên iPhone/Android thật (đã kiểm bằng giả lập Pixel 5); xóa dữ liệu trình duyệt trên Safari. Bài xác suất và bài học chưa được chủ dự án duyệt. Hai nguồn trong bài thống kê (SSRN, cppreference) chặn bot nên link chưa được kiểm tự động.
 
 ## 11. Để sau
 

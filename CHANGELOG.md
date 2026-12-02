@@ -11,7 +11,8 @@
 - **Q6:** 5 bài học quant (xác suất, thống kê, tài chính, BRAIN là khung trống, phỏng vấn), đều `draft`, ví dụ mã đã chạy; track `quant-*` không vào lịch bài học hằng ngày.
 - **Q7:** tin quant: `arxiv_quant` (feed dự phòng vì API 403), `github_quant`, 3 blog RSS; `sections.quant` tùy chọn; giới hạn 5 mục mỗi nguồn; ghi nguồn đã kiểm và nguồn bị bỏ vào `docs/sources.md`. Kiểm link bỏ qua WorldQuant.
 - **Q8:** subagent `quant-problem-writer`, `lesson-reviewer` biết kiểm bài xác suất, lệnh `/add-problem`, workflow `quant-evening` (Telegram 19:27), `make quant-report` cho `/weekly-report`, bước mô phỏng trong CI, PWA lưu bài của ngày, test Playwright (làm bài, thi thử, nhật ký, export/import).
-- **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening`, chạy `daily` với nguồn tin quant trên GitHub, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
+- **Đã chạy thật trên GitHub (2026-12-02):** CI xanh, `daily` với nguồn tin quant (15 tin từ 5 nguồn), `quant-evening` (bỏ qua gửi vì thiếu secret).
+- **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening` nhiều ngày liên tiếp, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
 ### Giai đoạn 6 – Hoàn thiện (2026-12-02)
 
