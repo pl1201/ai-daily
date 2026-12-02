@@ -93,3 +93,21 @@ def test_arxiv_api_outage_is_a_warning_not_a_crash(monkeypatch, capsys):
     monkeypatch.setattr(vs, "check_arxiv", blocked)
     assert vs.main() == 0  # không có lỗi thật: không làm đỏ workflow hằng tuần
     assert "KHÔNG kiểm chứng được paper arXiv" in capsys.readouterr().out
+
+
+def test_khong_ket_noi_toi_worldquant_ke_ca_de_kiem_link():
+    """ADR-0006: link tới WorldQuant không được GET; chỉ cảnh báo để người dùng tự mở."""
+    import httpx
+
+    from crawler.verify_sources import check_links
+
+    def boom(request):
+        raise AssertionError(f"không được gọi {request.url}")
+
+    urls = {
+        "https://www.worldquant.com/brain/": ["lesson"],
+        "https://platform.worldquantbrain.com/x": ["lesson"],
+    }
+    with httpx.Client(transport=httpx.MockTransport(boom)) as client:
+        errors, warnings = check_links(urls, client, sleep=lambda s: None)
+    assert errors == [] and len(warnings) == 2 and all("ADR-0006" in w for w in warnings)

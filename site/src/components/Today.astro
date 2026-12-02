@@ -24,6 +24,8 @@ const sections = day
       { id: "ai", title: "Tin AI", items: day.sections.ai_news },
       { id: "repos", title: "Repo mới", items: day.sections.repos },
       { id: "papers", title: "Paper mới", items: day.sections.papers },
+      // Mục Quant (ADR-0006): chỉ hiện với file ngày có trường này, để bản lưu trữ cũ không có mục rỗng.
+      ...(day.sections.quant ? [{ id: "quant", title: "Quant", items: day.sections.quant }] : []),
     ]
   : [];
 const failed = day ? Object.entries(day.sources).filter(([, s]) => s.status === "failed") : [];

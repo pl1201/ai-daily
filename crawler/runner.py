@@ -12,10 +12,10 @@ from pathlib import Path
 
 import httpx
 
-from crawler.adapters.arxiv import Arxiv
+from crawler.adapters.arxiv import Arxiv, ArxivQuant
 from crawler.adapters.base import Adapter
 from crawler.adapters.devto import DevTo
-from crawler.adapters.github import GitHubRepos
+from crawler.adapters.github import GitHubQuant, GitHubRepos
 from crawler.adapters.hackernews import HackerNews
 from crawler.adapters.hf_papers import HfPapers
 from crawler.adapters.lobsters import Lobsters
@@ -39,10 +39,12 @@ REGISTRY: dict[str, type[Adapter]] = {
     "github": GitHubRepos,
     "arxiv": Arxiv,
     "hf_papers": HfPapers,
+    "arxiv_quant": ArxivQuant,
+    "github_quant": GitHubQuant,
 }
 
 # Tin/paper đã hiện hôm trước thì không lặp lại. Repo thì có (cần theo dõi sao tăng).
-NO_REPEAT_CATEGORIES = {"dev_news", "ai_news", "paper"}
+NO_REPEAT_CATEGORIES = {"dev_news", "ai_news", "paper", "quant"}
 
 
 @dataclass(frozen=True)

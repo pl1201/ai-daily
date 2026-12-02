@@ -4,22 +4,26 @@
   "days": [
     {
       "date": "2026-12-03",
-      "items": 21,
+      "items": 36,
       "sources_failed": [],
       "lesson": "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla"
     },
     {
       "date": "2026-12-02",
-      "items": 1,
+      "items": 6,
       "sources_failed": [
         "arxiv",
+        "arxiv_quant",
         "devto",
         "hackernews",
         "hf_papers",
         "lobsters",
         "rss:huggingface",
         "rss:nvidia",
-        "rss:openai"
+        "rss:openai",
+        "rss:quantinsti",
+        "rss:quantocracy",
+        "rss:quantpedia"
       ],
       "lesson": "devops-sre/docker-image-best-practices"
     }

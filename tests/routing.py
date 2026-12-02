@@ -18,12 +18,18 @@ ROUTES: dict[str, tuple[str, str]] = {
     "lobste.rs": ("lobsters.rss.xml", "application/rss+xml"),
     "dev.to": ("devto.json", "application/json"),
     "export.arxiv.org": ("arxiv.atom.xml", "application/atom+xml"),
+    "rss.arxiv.org/atom/q-fin": ("arxiv_qfin_feed.atom.xml", "application/atom+xml"),
     "rss.arxiv.org": ("arxiv_feed.atom.xml", "application/atom+xml"),
     "huggingface.co/api/daily_papers": ("hf_daily_papers.json", "application/json"),
     "huggingface.co/blog": ("rss_hf_blog.xml", "application/rss+xml"),
     "openai.com": ("rss_openai.xml", "application/rss+xml"),
     "developer.nvidia.com": ("atom_nvidia.xml", "application/atom+xml"),
+    "quantocracy.com": ("rss_quantocracy.xml", "application/rss+xml"),
+    "quantpedia.com": ("rss_quantpedia.xml", "application/rss+xml"),
+    "blog.quantinsti.com": ("rss_quantinsti.xml", "application/rss+xml"),
 }
+
+QUANT_TOPICS = ("quantitative-finance", "algorithmic-trading", "backtesting")
 
 
 def fixture_json(name: str):
@@ -38,6 +44,17 @@ def make_handler(
 
     def handler(request: httpx.Request) -> httpx.Response:
         host, path = request.url.host, request.url.path
+        query = request.url.params.get("search_query") or request.url.params.get("q") or ""
+        if host == "export.arxiv.org" and "q-fin" in query and host not in fail:
+            # Giống thực tế: API arXiv chặn (403) nên adapter phải dùng feed chính thức dự phòng.
+            return httpx.Response(403)
+        if host == "api.github.com" and any(f"topic:{t}" in query for t in QUANT_TOPICS):
+            if host in fail:
+                return httpx.Response(500)
+            data = json.loads((FIXTURES / "github_quant.json").read_bytes())
+            for repo in data["items"]:
+                repo["stargazers_count"] += extra_stars
+            return httpx.Response(200, json=data)
         for key, (filename, content_type) in ROUTES.items():
             key_host, _, key_path = key.partition("/")
             if host != key_host or (key_path and not path.lstrip("/").startswith(key_path)):

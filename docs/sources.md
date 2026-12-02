@@ -36,6 +36,19 @@
 | Meta Engineering (ML) | `https://engineering.fb.com/category/ml-applications/feed/` | Không | như trên | — | [live] 200 | `adapters/rss.py` |
 | AWS ML Blog | `https://aws.amazon.com/blogs/machine-learning/feed/` | Không | như trên | — | [live] 200 | `adapters/rss.py` |
 
+### Nguồn Quant (mục "Quant" trên Hôm nay và /quant; ADR-0006)
+
+Ngày kiểm tra **2026-12-02**. Cùng quy ước chung như trên. Dự án **không gọi WorldQuant BRAIN** ở bất kỳ nguồn nào.
+
+| Nguồn | Endpoint | Xác thực | Giới hạn | Điều khoản liên quan | Kiểm tra | Adapter |
+| --- | --- | --- | --- | --- | --- | --- |
+| arXiv q-fin (API) | `https://export.arxiv.org/api/query?search_query=cat:q-fin.ST+OR+cat:q-fin.PM+OR+cat:q-fin.TR+OR+cat:q-fin.CP&sortBy=submittedDate&sortOrder=descending&max_results=100` | Không | Cùng luật arXiv (≤ 1 request / 3 giây, tính chung với truy vấn cs.\*; adapter tự chờ giữa hai lần gọi). Category: ST = Statistical Finance, PM = Portfolio Management, TR = Trading and Market Microstructure, CP = Computational Finance | Cùng điều khoản arXiv (chỉ metadata, không PDF) | [doc] cùng nguồn với arXiv ở trên. **API trả 403 từ máy phát triển** → dùng feed dự phòng | `adapters/arxiv.py` (`ArxivQuant`) |
+| arXiv q-fin (feed dự phòng) | `https://rss.arxiv.org/atom/q-fin.ST+q-fin.PM+q-fin.TR+q-fin.CP` | Không | Cùng luật arXiv; cập nhật mỗi ngày; ~65 KB, ~31 mục | Cùng điều khoản arXiv | [live] 200 `application/atom+xml` 2026-12-02 | `adapters/arxiv.py` (`_fetch_feed`) |
+| GitHub Search (quant) | như GitHub Search ở trên, topic `quantitative-finance`, `algorithmic-trading`, `backtesting`; tạo trong 30 ngày, ≥ 20 sao | `GITHUB_TOKEN` | cùng ngân sách 30 req/phút; thêm 3 request/ngày, cách nhau ≥ 2 giây | Điều khoản GitHub API | [live] 200, mỗi topic 5 repo (2026-12-02) | `adapters/github.py` (`GitHubQuant`) |
+| Quantocracy (tổng hợp blog quant) | `https://quantocracy.com/feed/` | Không | ≤ 1 req/ngày. Mỗi mục trỏ về blog gốc | `robots.txt` cho phép (`User-agent: *`, không Disallow). Ta chỉ lấy tiêu đề, link, ngày, mô tả ngắn | [live] 200, 10 mục, mới nhất 2026-12-01 | `adapters/rss.py` (cấu hình) |
+| Quantpedia | `https://quantpedia.com/feed/` | Không | ≤ 1 req/ngày | `robots.txt` chỉ chặn `/wp-admin/` và trang tìm kiếm | [live] 200, 10 mục, mới nhất 2026-11-17 | `adapters/rss.py` (cấu hình) |
+| QuantInsti Blog | `https://blog.quantinsti.com/rss/` | Không | ≤ 1 req/ngày | `robots.txt` không chặn feed | [live] 200, 15 mục, mới nhất 2026-11-27 | `adapters/rss.py` (cấu hình) |
+
 Quy ước chung: User-Agent `ai-daily/0.1 (+https://github.com/pl1201/ai-daily)`; tôn trọng `robots.txt` với các
 endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngày, mô tả ngắn; không tải toàn văn.
 
@@ -59,6 +72,12 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 | Microsoft AI blog | `blogs.microsoft.com/ai/feed/` trả 410 (đã gỡ) | Không |
 | Hugging Face Papers RSS (`/papers/rss`) | 401 (cần đăng nhập) | API `daily_papers` |
 | GitHub Models | Ngừng dịch vụ | Ollama local; xem ADR-0002 |
+| Robot Wealth (`robotwealth.com/feed/`) | Feed còn hoạt động nhưng thưa: mục mới nhất 2026-10-13, trước đó 2026-06 (dưới 1 bài/tháng) | Không cần; Quantocracy tổng hợp |
+| Hudson & Thames (`hudsonthames.org/feed/`) | Mục mới nhất 2023-10-10: không còn hoạt động | Không |
+| QuantStart | Tên miền `www.quantstart.com` không phân giải được (2026-12-02) | Không |
+| Alpha Architect (`alphaarchitect.com`) | `robots.txt` trả trang thử thách Cloudflare ("Just a moment...") cho client tự động: nhiều khả năng chặn bot từ IP của Actions | Quantocracy thường dẫn tới bài của họ |
+| QuantConnect blog | Feed trả 0 mục (2026-12-02) | Không |
+| Bất kỳ trang của WorldQuant BRAIN | Quy tắc dự án (ADR-0006): không kết nối, không scrape, không đọc | Người dùng tự nhập tay |
 
 ## 4. Ngân sách request mỗi ngày
 
@@ -70,8 +89,10 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 | GitHub Search | 5–6 | một request mỗi topic (llm, machine-learning, mlops, devops, inference); cách nhau ≥ 2 giây, thấp hơn nhiều so với 30/phút |
 | arXiv | 1 | Gộp 3 category bằng OR; nếu cần thêm trang thì chờ ≥ 3 giây |
 | HF Daily Papers | 1 | |
-| RSS | 10 | Mỗi feed một request, có `If-None-Match`/`If-Modified-Since` nếu server hỗ trợ |
-| **Tổng** | **~25–30** | Mọi thứ nằm xa dưới các trần ở trên |
+| arXiv q-fin | 1 | Chờ ≥ 3 giây sau truy vấn cs.\*; nếu API lỗi thì feed dự phòng 1 request |
+| GitHub (quant) | 3 | Một request mỗi topic quant |
+| RSS | 13 | Mỗi feed một request, có `If-None-Match`/`If-Modified-Since` nếu server hỗ trợ |
+| **Tổng** | **~35–40** | Mọi thứ nằm xa dưới các trần ở trên |
 
 ## 5. Việc cần xác minh lại khi code
 

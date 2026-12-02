@@ -130,3 +130,9 @@ class GitHubRepos(Adapter):
             tags=list(dict.fromkeys(tags))[:8],
             summary=short_summary(repo.get("description")),
         )
+
+
+class GitHubQuant(GitHubRepos):
+    """Repo mới theo topic quant (config `github_quant`); cùng luật và bộ lọc rác với `GitHubRepos`."""
+
+    name = "github_quant"

@@ -94,7 +94,13 @@ def load_day(data_dir: Path, day: date) -> DailyData | None:
 
 def all_items(day: DailyData) -> list[Item]:
     sections = day.sections
-    return [*sections.dev_news, *sections.ai_news, *sections.repos, *sections.papers]
+    return [
+        *sections.dev_news,
+        *sections.ai_news,
+        *sections.repos,
+        *sections.papers,
+        *sections.quant,
+    ]
 
 
 def previous_stars(prev: DailyData | None) -> dict[str, int]:

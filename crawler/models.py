@@ -10,12 +10,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 SCHEMA_VERSION = 1
 
-Category = Literal["dev_news", "ai_news", "repo", "paper"]
+Category = Literal["dev_news", "ai_news", "repo", "paper", "quant"]
 SECTION_OF_CATEGORY = {
     "dev_news": "dev_news",
     "ai_news": "ai_news",
     "repo": "repos",
     "paper": "papers",
+    "quant": "quant",
 }
 
 
@@ -72,6 +73,8 @@ class Sections(BaseModel):
     ai_news: list[Item] = Field(default_factory=list)
     repos: list[Item] = Field(default_factory=list)
     papers: list[Item] = Field(default_factory=list)
+    # Tin Quant (arXiv q-fin, repo, blog); mục tùy chọn, file ngày cũ không có vẫn hợp lệ (ADR-0006).
+    quant: list[Item] = Field(default_factory=list)
 
 
 class DailyData(BaseModel):

@@ -168,3 +168,33 @@ def test_rank_limits_items_per_section_and_routes_by_category(interests):
     assert len(sections.dev_news) == 15 and len(sections.repos) == 1
     scores = [i.score for i in sections.dev_news]
     assert scores == sorted(scores, reverse=True)
+
+
+def test_max_per_source_keeps_the_quant_section_diverse(interests):
+    from datetime import timedelta
+
+    from crawler.models import Item
+    from crawler.pipeline.rank import rank
+    from tests.conftest import NOW
+
+    def item(i: int, source: str, score_boost: int) -> Item:
+        return Item(
+            id=f"{i:012x}",
+            title=f"quant backtest alpha study {i}",
+            url=f"https://example.org/{source}/{i}",
+            source=source,
+            category="quant",
+            published_at=NOW - timedelta(hours=i) - timedelta(hours=score_boost),
+        )
+
+    items = [item(i, "arxiv_quant", 0) for i in range(12)] + [
+        item(100 + i, "github_quant", 48) for i in range(3)
+    ]
+    sections = rank(items, 15, interests, NOW)
+    by_source: dict[str, int] = {}
+    for it in sections.quant:
+        by_source[it.source] = by_source.get(it.source, 0) + 1
+    assert by_source == {"arxiv_quant": 5, "github_quant": 3}, (
+        "mỗi nguồn tối đa 5, nguồn ít mục vẫn hiện hết"
+    )
+    assert not sections.papers and not sections.repos

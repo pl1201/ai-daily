@@ -52,6 +52,24 @@ sources:
     category: paper
     limit: 50
 
+  # ---- Quant (ADR-0006, docs/sources.md "Nguồn Quant") ----
+  arxiv_quant:
+    enabled: true
+    category: quant
+    query: "cat:q-fin.ST OR cat:q-fin.PM OR cat:q-fin.TR OR cat:q-fin.CP"
+    max_results: 100
+    max_age_days: 3
+
+  github_quant:
+    enabled: true
+    category: quant
+    created_within_days: 30
+    per_page: 20
+    min_stars: 20
+    delay_between_requests_s: 2
+    topics: [quantitative-finance, algorithmic-trading, backtesting]
+    spam_threshold: 2
+
   # Mỗi feed là một nguồn riêng trong /status. Chỉ giữ blog có RSS chính thức (docs/sources.md mục 3).
   rss:
     enabled: true
@@ -69,3 +87,7 @@ sources:
       - {name: nvidia, url: "https://developer.nvidia.com/blog/feed/"}
       - {name: meta-engineering, url: "https://engineering.fb.com/category/ml-applications/feed/"}
       - {name: aws-ml, url: "https://aws.amazon.com/blogs/machine-learning/feed/"}
+      # Blog quant: đăng thưa hơn nên giữ tin 21 ngày; category quant ghi đè category chung của nhóm rss.
+      - {name: quantocracy, url: "https://quantocracy.com/feed/", category: quant, max_age_days: 21}
+      - {name: quantpedia, url: "https://quantpedia.com/feed/", category: quant, max_age_days: 21}
+      - {name: quantinsti, url: "https://blog.quantinsti.com/rss/", category: quant, max_age_days: 21}

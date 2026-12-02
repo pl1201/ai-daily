@@ -3,11 +3,13 @@ import Base from "../../layouts/Base.astro";
 import { baseUrl } from "../../lib/content";
 import { loadPlan } from "../../lib/quant-plan-load";
 import { getProblems } from "../../lib/quant-content";
+import { loadLatest, sourceLabel } from "../../lib/data";
 import { fmtDay } from "../../lib/quant-topics";
 
 const plan = loadPlan();
 const problems = (await getProblems()).map((p) => ({ slug: p.id, title: p.data.title }));
 const data = { plan, problems, base: baseUrl("") };
+const news = (loadLatest()?.sections.quant ?? []).slice(0, 6);
 ---
 
 <Base title="Quant" search={false}>
@@ -56,6 +58,22 @@ const data = { plan, problems, base: baseUrl("") };
     <h2 id="h-due">Bài đến hạn ôn</h2>
     <ul class="q-list" id="due-list"></ul>
   </section>
+
+  {
+    news.length > 0 && (
+      <section class="card" aria-labelledby="h-news">
+        <h2 id="h-news">Tin Quant mới</h2>
+        <ul class="q-list" id="quant-news">
+          {news.map((n) => (
+            <li>
+              <a href={n.url} target="_blank" rel="noopener noreferrer">{n.title}</a> <span class="muted">· {sourceLabel(n.source)}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="muted"><a href={baseUrl("/#quant")}>Xem tất cả ở trang Hôm nay</a></p>
+      </section>
+    )
+  }
 
   <section class="card" aria-labelledby="h-check">
     <h2 id="h-check">Checklist tháng <span id="check-month" class="muted"></span></h2>

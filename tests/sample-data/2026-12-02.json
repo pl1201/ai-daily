@@ -3,7 +3,7 @@
   "date": "2026-12-02",
   "generated_at": "2026-12-01T23:07:00Z",
   "run": {
-    "run_id": "ed09833e5cfe",
+    "run_id": "00f7dc88308b",
     "trigger": "local",
     "duration_s": 0.03,
     "agent": null
@@ -36,13 +36,25 @@
     "arxiv": {
       "status": "failed",
       "count": 0,
-      "error": "https://export.arxiv.org/api/query: HTTP 500 sau 4 lần thử",
+      "error": "https://rss.arxiv.org/atom/cs.CL+cs.LG+cs.AI: HTTP 500 sau 4 lần thử",
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "hf_papers": {
       "status": "failed",
       "count": 0,
       "error": "https://huggingface.co/api/daily_papers: HTTP 500 sau 4 lần thử",
+      "fetched_at": "2026-12-01T23:07:00Z"
+    },
+    "arxiv_quant": {
+      "status": "failed",
+      "count": 0,
+      "error": "https://rss.arxiv.org/atom/q-fin.ST+q-fin.PM+q-fin.TR+q-fin.CP: HTTP 500 sau 4 lần thử",
+      "fetched_at": "2026-12-01T23:07:00Z"
+    },
+    "github_quant": {
+      "status": "ok",
+      "count": 5,
+      "error": null,
       "fetched_at": "2026-12-01T23:07:00Z"
     },
     "rss:openai": {
@@ -104,6 +116,24 @@
       "count": 0,
       "error": null,
       "fetched_at": "2026-12-01T23:07:00Z"
+    },
+    "rss:quantocracy": {
+      "status": "failed",
+      "count": 0,
+      "error": "https://quantocracy.com/feed/: HTTP 500 sau 4 lần thử",
+      "fetched_at": "2026-12-01T23:07:00Z"
+    },
+    "rss:quantpedia": {
+      "status": "failed",
+      "count": 0,
+      "error": "https://quantpedia.com/feed/: HTTP 500 sau 4 lần thử",
+      "fetched_at": "2026-12-01T23:07:00Z"
+    },
+    "rss:quantinsti": {
+      "status": "failed",
+      "count": 0,
+      "error": "https://blog.quantinsti.com/rss/: HTTP 500 sau 4 lần thử",
+      "fetched_at": "2026-12-01T23:07:00Z"
     }
   },
   "headline": null,
@@ -141,7 +171,153 @@
         "also_on": []
       }
     ],
-    "papers": []
+    "papers": [],
+    "quant": [
+      {
+        "id": "dd7760801471",
+        "title": "jackson-cmd/risk-aware-trading-agents",
+        "url": "https://github.com/jackson-cmd/risk-aware-trading-agents",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-11-12T02:29:31Z",
+        "score": 75.3,
+        "metrics": {
+          "stars": 517,
+          "forks": 94
+        },
+        "tags": [
+          "ai-trading",
+          "algorithmic-trading",
+          "alpaca",
+          "backtesting",
+          "financial-news",
+          "interactive-brokers",
+          "llm",
+          "llm-agents"
+        ],
+        "summary": "AI trading agents for US stocks with news backtesting that can't see the future: a public LLM trading agent leaderboard (rta-bench-1), frozen point-in-time 2020/2022/2026 markets (prices, VIX, news), a look-ahead check on every run, LLM agents over MCP, and paper/live trading on 10 brokers. 风险感知美股交…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c2b08e04faea",
+        "title": "byttrade/bytx",
+        "url": "https://github.com/byttrade/bytx",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-11-03T07:53:43Z",
+        "score": 68.1,
+        "metrics": {
+          "stars": 198,
+          "forks": 29
+        },
+        "tags": [
+          "ai-agents",
+          "algorithmic-trading",
+          "asyncio",
+          "binance",
+          "bingx",
+          "bitget",
+          "bybit",
+          "ccxt-alternative"
+        ],
+        "summary": "bytx — typed async Python SDK for crypto exchanges by BYTtrade",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1033539d52d3",
+        "title": "TalyxTerminal/TalyxTerminal",
+        "url": "https://github.com/TalyxTerminal/TalyxTerminal",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-11-20T15:25:30Z",
+        "score": 67.1,
+        "metrics": {
+          "stars": 133,
+          "forks": 26
+        },
+        "tags": [
+          "ai-agent",
+          "backtesting",
+          "charting",
+          "crypto",
+          "desktop-app",
+          "finance",
+          "mcp",
+          "python"
+        ],
+        "summary": "A local, open financial terminal: charts, quant research and an AI agent, built from modules. Build limitless.",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "601cf688552c",
+        "title": "keptaduona/wickline",
+        "url": "https://github.com/keptaduona/wickline",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-11-13T09:14:09Z",
+        "score": 57.2,
+        "metrics": {
+          "stars": 336,
+          "forks": 75
+        },
+        "tags": [
+          "backtesting",
+          "candlestick-chart",
+          "charting",
+          "crypto",
+          "electron",
+          "finance",
+          "open-source",
+          "stocks"
+        ],
+        "summary": "Free, open-source charting app: live crypto, stocks, forex and futures on any timeframe, 100 indicators, option chains, JavaScript strategies with backtesting, community scripts. Windows, macOS and Linux.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "bba6d7b7a795",
+        "title": "Viomh42/a-w-strategies-indicator",
+        "url": "https://github.com/Viomh42/a-w-strategies-indicator",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-11-26T19:49:33Z",
+        "score": 54.3,
+        "metrics": {
+          "stars": 163,
+          "forks": 0
+        },
+        "tags": [
+          "0dte",
+          "backtesting",
+          "dex",
+          "finance",
+          "flashalpha",
+          "greeks",
+          "javascript",
+          "npm"
+        ],
+        "summary": "A.W. Strategies Indicator: Rules-Based Intraday Futures Strategy with Options-Data Pipeline",
+        "why_read": null,
+        "related_lessons": [
+          "quant-probability/ky-thuat-giai-nhanh"
+        ],
+        "related_terms": [],
+        "also_on": []
+      }
+    ]
   },
   "rising_repos": []
 }

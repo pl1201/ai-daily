@@ -13,11 +13,14 @@ ranking:
   offtopic_penalty: 0.6   # nhân vào điểm cuối nếu không khớp từ khóa nào
   neutral_source_score: 50  # nguồn không có chỉ số (RSS blog, arXiv)
   cross_source_bonus: 10  # cộng cho mỗi nguồn khác cũng đăng item này (sau khử trùng lặp)
+  max_per_source:       # tối đa số mục mỗi nguồn trong một mục; mục Quant trộn paper, repo và blog
+    quant: 5
   half_life_hours:
     dev_news: 12
     ai_news: 36
     paper: 48
     repo: 72
+    quant: 72
 
 keywords:
   3:
@@ -44,6 +47,14 @@ keywords:
     - lora
     - mcp
   2:
+    - factor
+    - alpha
+    - backtest overfitting
+    - market microstructure
+    - portfolio construction
+    - sharpe
+    - volatility
+    - trading
     - transformer
     - attention
     - gpu

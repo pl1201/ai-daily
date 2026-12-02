@@ -14,7 +14,7 @@ from __future__ import annotations
 import math
 import re
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
@@ -37,6 +37,8 @@ class Interests:
     neutral_source_score: float
     cross_source_bonus: float
     half_life_hours: dict[str, float]
+    # Giới hạn số mục mỗi nguồn trong một mục (theo category), để một nguồn không chiếm hết chỗ.
+    max_per_source: dict[str, int] = field(default_factory=dict)
 
 
 def _compile(term: str) -> re.Pattern[str]:
@@ -62,6 +64,7 @@ def load_interests(path: Path) -> Interests:
         neutral_source_score=r["neutral_source_score"],
         cross_source_bonus=r["cross_source_bonus"],
         half_life_hours=r["half_life_hours"],
+        max_per_source={k: int(v) for k, v in r.get("max_per_source", {}).items()},
     )
 
 
@@ -121,9 +124,20 @@ def score_items(items: list[Item], interests: Interests, now: datetime) -> None:
 
 def rank(items: list[Item], max_per_section: int, interests: Interests, now: datetime) -> Sections:
     score_items(items, interests, now)
-    sections: dict[str, list[Item]] = {"dev_news": [], "ai_news": [], "repos": [], "papers": []}
+    sections: dict[str, list[Item]] = {
+        "dev_news": [],
+        "ai_news": [],
+        "repos": [],
+        "papers": [],
+        "quant": [],
+    }
+    per_source: dict[tuple[str, str], int] = defaultdict(int)
     for item in sorted(items, key=lambda i: (-i.score, -i.published_at.timestamp(), i.title)):
         bucket = sections[SECTION_OF_CATEGORY[item.category]]
+        cap = interests.max_per_source.get(item.category)
+        if cap is not None and per_source[(item.category, item.source)] >= cap:
+            continue
         if len(bucket) < max_per_section:
             bucket.append(item)
+            per_source[(item.category, item.source)] += 1
     return Sections(**sections)

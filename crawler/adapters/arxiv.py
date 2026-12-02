@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import re
+import time
 from datetime import datetime, timedelta
 
 import httpx
@@ -23,6 +24,7 @@ log = logging.getLogger("crawler.arxiv")
 API = "https://export.arxiv.org/api/query"
 FEED = "https://rss.arxiv.org/atom/"  # feed chính thức theo category, cập nhật mỗi ngày (info.arxiv.org/help/rss.html)
 _VERSION = re.compile(r"v\d+$")
+MIN_GAP_S = 3.1  # luật arXiv: <= 1 request / 3 giây, tính chung cho mọi truy vấn của ta
 
 
 def abs_url(entry_id: str) -> str:
@@ -33,6 +35,13 @@ def abs_url(entry_id: str) -> str:
 
 class Arxiv(Adapter):
     name = "arxiv"
+    _last_request = 0.0  # dùng chung giữa các adapter arXiv (cs.* và q-fin)
+
+    def _throttle(self) -> None:
+        wait = MIN_GAP_S - (time.monotonic() - Arxiv._last_request)
+        if wait > 0:
+            self.sleep(wait)
+        Arxiv._last_request = time.monotonic()
 
     def fetch(self, client: httpx.Client, now: datetime) -> list[Item]:
         cfg = self.config
@@ -43,6 +52,7 @@ class Arxiv(Adapter):
             "start": 0,
             "max_results": cfg["max_results"],
         }
+        self._throttle()
         try:
             resp = http.get(client, API, params=params, retries=self.retries, sleep=self.sleep)
         except http.FetchError as exc:
@@ -83,6 +93,7 @@ class Arxiv(Adapter):
         if not cats:
             raise http.FetchError("không tách được category từ query để dùng feed dự phòng")
         url = FEED + "+".join(cats)
+        self._throttle()
         resp = http.get(client, url, retries=self.retries, sleep=self.sleep)
         parsed = feed.parse(resp.content)
         if parsed.bozo and not parsed.entries:
@@ -117,3 +128,9 @@ class Arxiv(Adapter):
             if len(items) >= cfg.get("feed_limit", 500):
                 break
         return items
+
+
+class ArxivQuant(Arxiv):
+    """Cùng cơ chế với `Arxiv` nhưng cho các category q-fin (config `arxiv_quant`)."""
+
+    name = "arxiv_quant"

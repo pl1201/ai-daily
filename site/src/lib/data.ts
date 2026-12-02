@@ -7,7 +7,7 @@ export interface Item {
   title: string;
   url: string;
   source: string;
-  category: "dev_news" | "ai_news" | "repo" | "paper";
+  category: "dev_news" | "ai_news" | "repo" | "paper" | "quant";
   published_at: string;
   score: number;
   metrics: Record<string, number>;
@@ -34,7 +34,7 @@ export interface DailyData {
   sources: Record<string, SourceStatus>;
   headline?: string[] | null;
   lesson_of_the_day?: string | null;
-  sections: { dev_news: Item[]; ai_news: Item[]; repos: Item[]; papers: Item[] };
+  sections: { dev_news: Item[]; ai_news: Item[]; repos: Item[]; papers: Item[]; quant?: Item[] }; // quant: file ngày cũ không có
   rising_repos: Item[];
 }
 
@@ -78,7 +78,7 @@ export function listAllDays(): { date: string; items: number; archived: boolean 
     const bundle = readJson<{ days: Record<string, DailyData> }>(resolve(archiveDir, `${month}.json`));
     for (const [date, day] of Object.entries(bundle?.days ?? {})) {
       const s = day.sections;
-      out.push({ date, items: s.dev_news.length + s.ai_news.length + s.repos.length + s.papers.length, archived: true });
+      out.push({ date, items: s.dev_news.length + s.ai_news.length + s.repos.length + s.papers.length + (s.quant?.length ?? 0), archived: true });
     }
   }
   return out.sort((a, b) => b.date.localeCompare(a.date));
@@ -101,6 +101,11 @@ export const SOURCE_LABEL: Record<string, string> = {
   "rss:nvidia": "NVIDIA",
   "rss:meta-engineering": "Meta Engineering",
   "rss:aws-ml": "AWS ML",
+  arxiv_quant: "arXiv q-fin",
+  github_quant: "GitHub (quant)",
+  "rss:quantocracy": "Quantocracy",
+  "rss:quantpedia": "Quantpedia",
+  "rss:quantinsti": "QuantInsti",
 };
 
 export function sourceLabel(source: string): string {

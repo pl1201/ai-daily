@@ -304,3 +304,70 @@ def test_rss_garbage_is_reported_as_failure(config):
     client = make_mock_client(lambda r: httpx.Response(200, text="<html>not a feed"))
     with pytest.raises(http.FetchError):
         _feed(config, "openai").fetch(client, NOW)
+
+
+# ------------------------------------------------------------------ nguồn Quant (ADR-0006)
+
+
+def test_arxiv_quant_uses_official_feed_when_api_is_blocked_and_marks_category(config, no_sleep):
+    from crawler.adapters.arxiv import ArxivQuant
+
+    adapter = ArxivQuant(config["sources"]["arxiv_quant"], retries=0, sleep=no_sleep)
+    items = adapter.fetch(make_mock_client(make_handler()), NOW)
+    assert adapter.name == "arxiv_quant"
+    assert len(items) == 6 and all(i.category == "quant" for i in items)
+    assert all(i.url.startswith("https://arxiv.org/abs/") for i in items)
+
+
+def test_arxiv_requests_are_spaced_at_least_three_seconds(config, monkeypatch):
+    """Luật arXiv: <= 1 request / 3 giây, tính chung giữa truy vấn cs.* và q-fin."""
+    from crawler.adapters import arxiv as arxiv_module
+    from crawler.adapters.arxiv import Arxiv, ArxivQuant
+
+    clock = [1000.0]
+    monkeypatch.setattr(arxiv_module.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(Arxiv, "_last_request", 0.0)
+    slept: list[float] = []
+
+    def sleep(seconds: float) -> None:
+        slept.append(seconds)
+        clock[0] += seconds
+
+    client = make_mock_client(make_handler())
+    Arxiv(config["sources"]["arxiv"], retries=0, sleep=sleep).fetch(client, NOW)
+    clock[0] += 1.0  # chỉ 1 giây trôi qua trước truy vấn q-fin
+    ArxivQuant(config["sources"]["arxiv_quant"], retries=0, sleep=sleep).fetch(client, NOW)
+    assert slept and slept[0] == pytest.approx(2.1)  # chờ bù cho đủ 3,1 giây
+    assert all(s >= 0 for s in slept)
+
+
+def test_github_quant_returns_quant_category_and_uses_quant_topics(config, no_sleep):
+    from crawler.adapters.github import GitHubQuant
+
+    seen: list[str] = []
+
+    def handler(request):
+        seen.append(request.url.params["q"])
+        return make_handler()(request)
+
+    adapter = GitHubQuant(config["sources"]["github_quant"], retries=0, sleep=no_sleep)
+    items = adapter.fetch(make_mock_client(handler), NOW)
+    assert adapter.name == "github_quant"
+    assert items and all(i.category == "quant" and "stars" in i.metrics for i in items)
+    assert [q.split()[0] for q in seen] == [
+        "topic:quantitative-finance",
+        "topic:algorithmic-trading",
+        "topic:backtesting",
+    ]
+
+
+@pytest.mark.parametrize("name", ["quantocracy", "quantpedia", "quantinsti"])
+def test_quant_blog_feeds_parse_with_quant_category_and_longer_window(config, no_sleep, name):
+    cfg = config["sources"]["rss"]
+    feed = next(f for f in cfg["feeds"] if f["name"] == name)
+    shared = {k: v for k, v in cfg.items() if k not in ("enabled", "feeds")}
+    adapter = RssFeed(feed, shared, retries=0, sleep=no_sleep)
+    items = adapter.fetch(make_mock_client(make_handler()), NOW)
+    assert adapter.name == f"rss:{name}"
+    assert items and all(i.category == "quant" for i in items)
+    assert all(i.url.startswith("http") for i in items)

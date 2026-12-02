@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>QuantPedia</title>
+	<atom:link href="https://quantpedia.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://quantpedia.com</link>
+	<description>The Encyclopedia of Algorithmic and Quantitative Trading Strategies</description>
+	<lastBuildDate>Fri, 27 Nov 2026 23:18:47 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.1.5</generator>
+
+<image>
+	<url>https://quantpedia.com/app/uploads/2020/05/cropped-favicon-32x32.png</url>
+	<title>QuantPedia</title>
+	<link>https://quantpedia.com</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Quantpedia&#8217;s Black Friday Deal</title>
+		<link>https://quantpedia.com/quantpedias-black-friday-deal/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Tue, 17 Nov 2026 07:15:39 +0000</pubDate>
+				<category><![CDATA[Blog Post]]></category>
+		<category><![CDATA[own-research]]></category>
+		<guid isPermaLink="false">https://quantpedia.com/?p=9204</guid>
+
+					<description><![CDATA[<p class="has-text-align-center">Still deciding between<a href="/pricing/">Quantpedia Prime, Premium or Pro</a>? <strong>Do not wait any longer, as Black Friday promotion period</strong> is the best time to choose. Just once a year, you can get <strong>33% more subscription time at the same price on any plan.</strong></p>
+
+<p class="has-text-align-center">And remember that if you’re leaning toward <strong>Pro</strong>, your subscription includes access to the <strong><a href="/ondemand-api/">Quantpedia API</a></strong>, our biggest launch this year. Request access to pull strategy data, backtest results, and historical equity curves directly into your own research tools.</p>
+
+
+<p class="has-text-align-center"><strong>Choose your plan and claim your extra months!</strong></p>
+
+<p class="has-text-align-center"><strong>Buy <a href="/prime-pricing/">Quantpedia Prime</a> now and get:</strong><br />3<span style="color: #ff0000;"><strong> + 1</strong></span> months subscription for <strong>$299</strong><br />12 <span style="color: #ff0000;"><strong>+ 4</strong></span> months subscription for <strong>$399</strong><br />36 <span style="color: #ff0000;"><strong>+ 12</strong></span> months subscription for <strong>$699</strong></p>
+
+<p class="has-text-align-center"><strong>Buy <a href="/premium-pricing/">Quantpedia Premium</a> now and get:</strong><br />3<span style="color: #ff0000;"><strong> + 1</strong></span> months subscription for <strong>$449</strong><br />12 <span style="color: #ff0000;"><strong>+ 4</strong></span> months subscription for <strong>$599</strong><br />36 <span style="color: #ff0000;"><strong>+ 12</strong></span> months subscription for <strong>$1199</strong></p>
+
+<p class="has-text-align-center"><strong>Or buy <a href="/pro-pricing/">Quantpedia Pro</a> and get:</strong><br />3<span style="color: #ff0000;"><strong> + 1</strong></span> months subscription for <strong>$599</strong><br />12 <span style="color: #ff0000;"><strong>+ 4</strong></span> months subscription for <strong>$799</strong><br />36 <span style="color: #ff0000;"><strong>+ 12</strong></span> months subscription for <strong>$1599</strong></p>
+<p><a href="https://quantpedia.com/quantpedias-black-friday-deal/">Source</a></p>]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>Peak of Everything</title>
+		<link>https://quantpedia.com/peak-of-everything/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Mon, 16 Nov 2026 13:31:48 +0000</pubDate>
+				<category><![CDATA[Blog Post]]></category>
+		<category><![CDATA[bear market]]></category>
+		<category><![CDATA[CAPE]]></category>
+		<category><![CDATA[index valuation]]></category>
+		<category><![CDATA[market bubble]]></category>
+		<category><![CDATA[market timing]]></category>
+		<category><![CDATA[stock index]]></category>
+		<category><![CDATA[stock market]]></category>
+		<guid isPermaLink="false">https://quantpedia.com/?p=47275</guid>
+
+					<description><![CDATA[<p><strong>An expensive market can keep rising, but that does not make the price paid irrelevant. John McClure’s Priced to Perfection examines valuations, profitability, and leverage in U.S. equities, with its six-component Market Extremes Index reaching 98 out of 100 using data through August 2026. For a portfolio manager, this raises a practical question: how much must go right to earn a satisfactory return—and what happens if it does not?</strong></p>
+<p><a href="https://quantpedia.com/peak-of-everything/">Source</a></p>]]></description>
+		
+		
+		
+			</item>
+<item>
+		<title>The Capacity of Equity Anomalies</title>
+		<link>https://quantpedia.com/the-capacity-of-equity-anomalies/</link>
+		
+		<dc:creator><![CDATA[]]></dc:creator>
+		<pubDate>Thu, 12 Nov 2026 09:33:45 +0000</pubDate>
+				<category><![CDATA[Blog Post]]></category>
+		<category><![CDATA[equity long short]]></category>
+		<category><![CDATA[factor investing]]></category>
+		<category><![CDATA[liquidity effect]]></category>
+		<category><![CDATA[low risk anomaly]]></category>
+		<category><![CDATA[portfolio management]]></category>
+		<category><![CDATA[smart beta]]></category>
+		<category><![CDATA[theory of portfolio management]]></category>
+		<guid isPermaLink="false">https://quantpedia.com/?p=47271</guid>
+
+					<description><![CDATA[<p><strong>Every practitioner knows the pitch: a strategy with a Sharpe ratio of 1 and a t-stat above 2.0 must be a great business. But as Avramov, Bongaerts, Crego, and Kvaerner argue in their new paper, alpha tells you the return per dollar, not the size of the opportunity. The capacity of equity anomalies—the amount of capital a strategy can deploy before transaction costs eliminate its market-hedged return above cash—is a separate dimension that most of the literature ignores. Using stock-day estimates of spreads, price impact, and liquidity replenishment from NYSE TAQ data (2010–2023), the authors compute capacity for 35 characteristic-based anomalies and long–short factors and ask a simple question: are the anomalies that look biggest in return space also the biggest in deployable capital? For anyone allocating real money, the answer is no.</strong></p>
+<p><a href="https://quantpedia.com/the-capacity-of-equity-anomalies/">Source</a></p>]]></description>
+		
+		
+		
+			</item>
+	</channel>
+</rss>

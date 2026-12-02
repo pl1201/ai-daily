@@ -303,3 +303,54 @@ test.describe("Quant: điện thoại và truy cập", () => {
     }
   });
 });
+
+test.describe("Quant: tin quant và bài học quant", () => {
+  test("Hôm nay có mục Quant với tin từ arXiv q-fin và blog (mỗi nguồn tối đa 5 mục)", async ({ page }) => {
+    await page.goto("");
+    await expect(page.getByRole("heading", { level: 2, name: "Quant" })).toBeVisible();
+    const cards = page.locator("#quant [data-item]");
+    expect(await cards.count()).toBeGreaterThan(3);
+    const badges = (await cards.locator(".badge").allTextContents()).join("|");
+    expect(badges).toMatch(/arXiv q-fin/);
+    expect(badges).toMatch(/Quantocracy|Quantpedia|QuantInsti/);
+    const arxiv = (await cards.locator(".badge", { hasText: "arXiv q-fin" }).count());
+    expect(arxiv).toBeLessThanOrEqual(5);
+    await expect(page.locator('.jump a[href="#quant"]')).toBeVisible();
+  });
+
+  test("/quant hiện tin quant mới và link mở ở tab mới", async ({ page }) => {
+    await page.goto("quant");
+    const links = page.locator("#quant-news a[target=_blank]");
+    expect(await links.count()).toBeGreaterThan(2);
+    await expect(links.first()).toHaveAttribute("rel", /noopener/);
+  });
+
+  test("5 track bài học quant nằm ở /tracks, tách khỏi 7 track AI/vận hành", async ({ page }) => {
+    await page.goto("tracks");
+    for (const name of ["Xác suất cho phỏng vấn", "Thống kê cho quant", "Tài chính định lượng", "Alpha trên BRAIN", "Chuẩn bị phỏng vấn"]) {
+      await expect(page.getByRole("link", { name })).toBeVisible();
+    }
+    await expect(page.getByRole("heading", { level: 2, name: /Quant/ })).toBeVisible();
+  });
+
+  test("bài học quant render công thức KaTeX và đủ 7 mục", async ({ page }) => {
+    await page.goto("lesson/quant-probability/ky-thuat-giai-nhanh");
+    expect(await page.locator(".prose .katex").count()).toBeGreaterThan(3);
+    expect((await page.locator(".prose h2").allTextContents()).length).toBe(7);
+    await expect(page.locator(".draft").first()).toHaveText("Bản nháp");
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  });
+
+  test("bài học Alpha trên BRAIN ghi rõ dự án không đọc tài liệu BRAIN", async ({ page }) => {
+    await page.goto("lesson/quant-brain/khung-alpha-tren-brain");
+    await expect(page.locator(".prose")).toContainText("không đọc");
+    await expect(page.locator(".prose")).toContainText("chưa điền");
+  });
+
+  test("bài học hằng ngày không bao giờ là bài quant", async ({ page }) => {
+    await page.goto("lesson");
+    const href = await page.locator("[data-lesson-link]").first().getAttribute("href");
+    expect(href).not.toMatch(/quant-/);
+  });
+});

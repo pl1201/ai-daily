@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom" version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title><![CDATA[Quantitative Finance & Algo Trading Blog by QuantInsti]]></title><description><![CDATA[Articles on skill development and individual success stories. Tutorials on trading indicators & strategies, portfolio & risk management, automated trading, Python programming and more.]]></description><link>https://blog.quantinsti.com/</link><image><url>https://blog.quantinsti.com/favicon.png</url><title>Quantitative Finance &amp; Algo Trading Blog by QuantInsti</title><link>https://blog.quantinsti.com/</link></image><generator>Ghost 3.15</generator><lastBuildDate>Wed, 02 Dec 2026 02:22:41 GMT</lastBuildDate><atom:link href="https://blog.quantinsti.com/rss/" rel="self" type="application/rss+xml"/><ttl>60</ttl><item><title><![CDATA[Algo Trading Career Opportunities You Can Pursue With EPAT]]></title><description><![CDATA[The rapidly growing domain of Algorithmic trading and Quantitative trading are demanding skilled individuals. Learn how EPAT bridges the void.]]></description><link>https://blog.quantinsti.com/algorithmic-trading-epat/</link><guid isPermaLink="false">6b09432c8bb3e65f13357f71</guid><category><![CDATA[Jobs & Skills]]></category><dc:creator><![CDATA[QuantInsti]]></dc:creator><pubDate>Fri, 27 Nov 2026 09:35:26 GMT</pubDate><content:encoded><![CDATA[<!--kg-card-begin: html--><p>The rapidly growing domains of algorithmic trading and quantitative trading need skilled people. This blog looks at the careers EPAT alumni go on to, how EPAT supports job seekers, how employers see the programme, and why firms keep asking for quant and technology skills. If you are completely new to the field, the <a href="https://quantra.quantinsti.com/learning-track/algorithmic-trading-beginners">Automated Trading for Beginners</a> learning track is a good place to get your bearings.</p>
+<p>This blog covers:</p>
+<ul>
+<li><a href="#what-do-epat-alumni-go-on-to-do">What do EPAT alumni go on to do?</a></li>
+<li><a href="#does-epat-help-with-getting-a-quant-job-or-placement">Does EPAT help with getting a quant job or placement?</a></li>
+<li><a href="#is-epat-recognised-by-employers-in-the-quant-industry">Is EPAT recognised by employers in the quant industry?</a></li>
+<li><a href="#why-firms-need-quant-and-technology-skills">Why firms need quant and technology skills</a></li>
+<li><a href="#how-epat-builds-these-skills">How EPAT builds these skills</a></li>
+<li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ul>
+<h2 id="what-do-epat-alumni-go-on-to-do">What do EPAT alumni go on to do?</h2>
+<p>EPAT alumni go on to roles such as quantitative analyst, quantitative research analyst, quant developer and algorithmic trader. Many others use what they learn to trade their own capital systematically, set up a trading desk, or bring quantitative methods into the finance or technology job they already have.</p>
+<p>The roles our career cell brings to participants are developer, quant analyst, quant researcher, trader and strategist, at algorithmic trading and HFT firms, investment banks, trading and brokerage houses and consulting companies.</p>
+<h3 id="alumni-stories-in-their-own-words">Alumni stories in their own words</h3>
+<ul>
+<li><strong>From financial analyst to quantitative analyst:</strong> Nikhil, a commerce graduate with an MBA, joined Tradetron as a Quantitative Analyst and credits the EPAT placement cell for the introduction. <a href="https://blog.quantinsti.com/bcom-quant-analyst-job-placement-epat-success-story-nikhil-cp/">Read Nikhil's story</a>.</li>
+<li><strong>From engineer and trader to quant research:</strong> Pratik Dokania, an electrical and electronics engineer, works as a full-time Quantitative Research Analyst at NeuralTechSoft in Mumbai, and describes how the placement team helped him with his offer. <a href="https://blog.quantinsti.com/electronics-engineer-quant-analyst-epat-success-story-pratik-dokania/">Read Pratik's story</a>.</li>
+<li><strong>From 17 years in IT to algorithmic trading:</strong> Kristof Leourox moved into a new role in algorithmic trading and says the EPAT placement cell gave valuable help during his job search. <a href="https://blog.quantinsti.com/it-computer-science-algorithmic-trading-epat-success-story-kristof-leourox/">Read Kristof's story</a>.</li>
+<li><strong>From risk systems to quant development:</strong> Vaibhav Goel is a Quant Developer at Morgan Stanley (via EY) in Mumbai and credits the programme with helping him land the role. <a href="https://www.quantinsti.com/articles/vaibhav-goel-bank-risk-systems-quant-models-algorithmic-trading-case-study/">Read Vaibhav's story</a>.</li>
+<li><strong>Quant methods inside a treasury team:</strong> Fatema Alkhabbaz, a Senior Treasury Analyst at a bank in Bahrain, learned Python from scratch in EPAT and now designs systematic strategies and applies quantitative methods to treasury work. <a href="https://www.quantinsti.com/articles/treasury-algorithmic-trading-epat-success-story-fatema-alkhabbaz/">Read Fatema's story</a>.</li>
+</ul>
+<p>You can read more journeys in our <a href="https://blog.quantinsti.com/tag/success-stories/">EPAT success stories</a>. These are individual experiences; results differ from person to person.</p>
+<h3 id="roles-in-algorithmic-and-quantitative-trading">Roles in algorithmic and quantitative trading</h3>
+<p>Quant teams hire for research, development, trading and risk roles, and each one asks for a different mix of maths, coding and market knowledge. Our guide to <a href="https://www.quantinsti.com/articles/quant-roles/">quant roles</a> explains what each job involves, and <a href="https://www.quantinsti.com/articles/quantitative-trader/">how much a quant earns</a> covers pay. For current openings, see the <a href="https://www.quantinsti.com/quant-jobs">quant jobs</a> page.</p>
+<hr>
+<h2 id="does-epat-help-with-getting-a-quant-job-or-placement">Does EPAT help with getting a quant job or placement?</h2>
+<p>Yes, EPAT includes placement support, but it does not promise a job, because hiring depends on your background, your effort and the market. Placement assistance starts in the first month of the programme and continues after you complete it.</p>
+<p>Here is what the support includes, as listed on the <a href="https://www.quantinsti.com/epat">EPAT page</a>:</p>
+<ul>
+<li>Resume building, career counselling and mock interviews</li>
+<li>Job postings from the first month of the programme</li>
+<li>Openings from 300+ hiring partner firms in different countries, with most opportunities coming from the US, India, Singapore and Hong Kong</li>
+<li>Lifetime placement services for alumni, with regular job postings and upskilling opportunities</li>
+</ul>
+<p>You can see the full list of support and alumni benefits on the <a href="https://www.quantinsti.com/epat/support">EPAT support</a> page.</p>
+<hr>
+<h2 id="is-epat-recognised-by-employers-in-the-quant-industry">Is EPAT recognised by employers in the quant industry?</h2>
+<p>EPAT is a professional certification, accredited by the <a href="https://www.cpduk.co.uk/" target="_blank" rel="noopener">CPD Certification Service</a> in the UK, and 300+ firms, including algorithmic trading and HFT firms, investment banks and brokerages, share job openings with its career cell. In interviews, though, employers judge you mainly on what you can show: Python, statistics, backtesting and an understanding of markets.</p>
+<p>The programme is also eligible for 30 GARP CPD credit hours. The EPAT certificate is awarded on completing the coursework and passing the EPAT exam, which is held at Prometric centres around the world.</p>
+<p>What helps most in an interview is work you can walk through. The optional capstone project, done with a mentor who works in the field, takes you from an idea to a tested strategy that you can explain line by line. Our article on the <a href="https://blog.quantinsti.com/top-skills-nailing-quant-trader-interview/">top skills for a quant trader interview</a> shows what interviewers look for.</p>
+<hr>
+<h2 id="why-firms-need-quant-and-technology-skills">Why firms need quant and technology skills</h2>
+<p>The world of trading keeps changing quickly, in infrastructure and in innovation. <a href="https://www.quantinsti.com/articles/algorithmic-trading/">Algorithmic trading</a> is now a large part of market activity, and <a href="https://www.quantinsti.com/articles/high-frequency-trading/">high-frequency trading</a> sits at its fastest end. New technology and new <a href="https://blog.quantinsti.com/algo-trading-regulations-eu/">regulations</a> are both pushing more of the work towards people who can combine markets and code.</p>
+<p>Large firms said this out loud years ago. In 2019, <a href="https://www.bloomberg.com/news/articles/2019-05-03/citigroup-forms-new-lab-for-traders-to-code-and-coders-to-trade" target="_blank" rel="noopener">Bloomberg reported</a> that <strong>Citigroup Inc.</strong> was teaching its traders to code and its coders to trade through its Markets Acceleration Lab, as more activity moved to electronic channels.</p>
+<blockquote>"The intersection of quantitative, technical and markets knowledge is critical," said Deirdre Dunn, the bank's regional head of markets for North America.</blockquote>
+<p>The year before, <a href="https://www.bloomberg.com/news/articles/2018-06-14/citi-wants-analysts-to-add-python-to-list-of-languages-on-resume" target="_blank" rel="noopener">Bloomberg also reported</a> that Citi wanted its analysts to add Python to their skills. Python has only grown since: it is ranked first in the <a href="https://www.tiobe.com/tiobe-index/" target="_blank" rel="noopener">TIOBE Index</a> for November 2026. In a 2019 Moneycontrol column, our CEO Nitesh Khandelwal set out the <a href="https://www.moneycontrol.com/news/business/these-skills-will-help-you-master-algorithmic-trading-3448521.html" target="_blank" rel="noopener">skills firms look for in algorithmic trading</a>: quantitative skills, programming, financial markets knowledge, problem solving, data management, system architecture, risk management, and compliance.</p>
+<p>At <strong>Man Group Plc.</strong>, Chief Investment Officer Sandy Rattray described the shift to quant methods this way in <a href="https://www.bloomberg.com/news/articles/2019-03-19/man-cio-says-managers-kicking-and-screaming-in-shift-to-quant" target="_blank" rel="noopener">2019</a>:</p>
+<blockquote>"You can either protest and block all the streets like they do a lot in Europe, or you can say, 'What the heck am I going to do about this change' and get on with it and incorporate these new technologies"</blockquote>
+<p>Academics who train quants make the same point. Prof Chyng Wen Tee of Singapore Management University's Lee Kong Chian School of Business said that "algorithms struggle to separate the signal from the noise. You still need a human to step in" (<a href="https://www.ft.com/content/6918ff26-70e3-11e9-bf5c-6eeb837566c5" target="_blank" rel="noopener">Financial Times</a>). Opimas co-founder Axel Pierron's 2019 research, <a href="https://www.opimas.com/research/472/detail/" target="_blank" rel="noopener">Workforce of the Future: Transplanting Technology Skill Sets to the Capital Markets</a>, looked at the same move towards technology skills:</p>
+<img src="https://d1rwhvwstyk9gu.cloudfront.net/2019/07/opimas-quote.png" alt="Quote from the Opimas report Workforce of the Future">
+<p>Retail traders are part of this change too. <a href="https://www.quantinsti.com/articles/algorithmic-trading-india/">Algo trading in India</a> is expanding across equities, derivatives and commodities, and some traders go further by <a href="https://www.quantinsti.com/articles/setting-up-an-algo-trading-desk/">setting up their own algorithmic trading desks</a>. You can read more on the <a href="https://blog.quantinsti.com/growth-future-algorithmic-trading/">future of algorithmic trading</a>.</p>
+<p>So the opportunities are there. What decides who gets them is skill: programming, statistics and data processing, machine learning, market microstructure and a strong understanding of finance. You can build these from a trading background, a technology background or a finance background, as long as you learn them in a structured way.</p>
+<hr>
+<h2 id="how-epat-builds-these-skills">How EPAT builds these skills</h2>
+<p>People learn from YouTube, ebooks, forums and <a href="https://quantra.quantinsti.com/">self-learning portals</a>, and many find our <a href="https://www.quantinsti.com/algo-trading-ebook">algorithmic trading ebook</a> a useful first read. Piecemeal learning, though, often leaves gaps in the curriculum and nobody to answer questions when you get stuck. EPAT is built to close those gaps, step by step, with practitioners.</p>
+<ul>
+<li><strong>Learning by doing:</strong> EPAT runs for six months, with two live lectures a week, usually on weekends, each about three hours long. Every lecture is recorded, so you can catch up on any session you miss.</li>
+<li><strong>Practitioner faculty:</strong> live lectures are taught by practitioners and researchers, including Rajib Ranjan Borah, Dr. Yves J. Hilpisch, Dr. Thomas Starke, Dr. Robert Kissell and Dr. Hui Liu. See the full <a href="https://www.quantinsti.com/faculty">faculty</a> list.</li>
+<li><strong>Project work with a mentor:</strong> the optional capstone lets you build and test a strategy under the guidance of a subject matter expert.</li>
+<li><strong>Lifetime access:</strong> alumni keep access to updated course content, lecture notes and videos.</li>
+<li><strong>Support to join:</strong> scholarships for candidates who score well on the test, and instalment options.</li>
+</ul>
+<p>EPAT is designed for every kind of learner: active traders who want to automate their trading, career switchers, engineers and data scientists entering finance, business leaders who plan to set up a desk or a fund, and quants who already run algorithms. Participants have joined from 90+ countries.</p>
+<img src="https://d1rwhvwstyk9gu.cloudfront.net/2019/07/EPAT-Benefits.png" alt="What you can do with EPAT">
+<ul>
+<li><strong>Individual traders</strong> can create new trading strategies under mentorship and learn to take them into live markets.</li>
+<li><strong>Job seekers</strong> get placement support and a platform to show their quant skills to hiring partners.</li>
+<li><strong>Business leaders and entrepreneurs</strong> can learn how to set up their own algorithmic trading desk and network with other alumni.</li>
+</ul>
+<p>Here are some of the benefits you can use as an EPATian:</p>
+<img src="https://d1rwhvwstyk9gu.cloudfront.net/2019/08/benefits-epat.png" alt="Benefits of EPAT">
+<hr>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<section class="faq-accordion" aria-label="Frequently Asked Questions">
+<details><summary>What do EPAT alumni go on to do?</summary><div class="faq-content"><p>EPAT alumni work in roles such as quantitative analyst, quantitative research analyst, quant developer and algorithmic trader, and many apply what they learn to trade their own capital systematically or to bring quantitative methods into their current finance or technology job. Outcomes differ from person to person and depend on background, effort and the job market.</p></div></details>
+<details><summary>Does EPAT help with getting a quant job or placement?</summary><div class="faq-content"><p>Yes, EPAT includes placement support, but it does not promise a job. Placement assistance starts in the first month and continues after the programme, with resume building, career counselling, mock interviews and job openings from 300+ hiring partner firms, and alumni keep lifetime access to placement services.</p></div></details>
+<details><summary>Is EPAT recognised by employers in the quant industry?</summary><div class="faq-content"><p>EPAT is a professional certification, accredited by the CPD Certification Service in the UK and eligible for 30 GARP CPD credit hours, and 300+ firms, including algorithmic trading and HFT firms, investment banks and brokerages, share job openings with its career cell. In interviews, employers still judge you mainly on what you can show: Python, statistics, backtesting and an understanding of markets.</p></div></details>
+<details><summary>Is EPAT only for people who want a quant job?</summary><div class="faq-content"><p>No. EPAT is designed for active traders who want to automate, career switchers, technology professionals, business leaders planning a desk or a fund, and practising quants. Career support is one part of it; building and testing your own strategies is the core for every learner.</p></div></details>
+<style>
+  .faq-accordion {
+    margin: 16px 0;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .faq-accordion h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .faq-accordion details {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    margin: 10px 0;
+    overflow: hidden;
+  }
+
+  .faq-accordion summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 700;
+    list-style: none;
+    outline: none;
+  }
+
+  /* Remove default marker (Chrome/Safari) */
+  .faq-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Custom chevron */
+  .faq-accordion summary::after {
+    content: "▾";
+    float: right;
+    transition: transform 160ms ease;
+    font-weight: 700;
+  }
+
+  .faq-accordion details[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .faq-content {
+    padding: 0 16px 14px;
+    color: #111827;
+  }
+
+  .faq-content p {
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+
+  .faq-content ul {
+    margin: 10px 0 0 18px;
+  }
+
+  .faq-content li {
+    margin: 6px 0;
+    line-height: 1.55;
+  }
+
+  /* Optional hover/focus polish */
+  .faq-accordion summary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+    border-radius: 12px;
+  }
+</style>
+</section>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>Quant and algorithmic trading firms keep looking for people who combine markets, statistics and code. EPAT alumni have moved into quant analyst, research and developer roles, and many others now trade systematically or use quant methods in their current jobs. Placement support helps with the job search, and the skills you build and can demonstrate are what carry you through it.</p>
+<p>We, at QuantInsti, continue to share knowledge of this domain through our <a href="https://www.quantinsti.com/epat">algo trading course</a>, educational <a href="https://blog.quantinsti.com/tag/announcements/">initiatives</a>, <a href="https://blog.quantinsti.com/tag/webinars/">webinars</a> and free resources such as our <a href="https://blog.quantinsti.com/">blogs</a>. If you want to discuss which path suits your background, <a href="https://www.quantinsti.com/epat">speak to an EPAT counsellor</a>.</p>
+<blockquote>"Chance favours only the prepared mind." Louis Pasteur</blockquote>
+<p>So, let me ask. <strong>Are you prepared?</strong></p>
+<p><em><small>Note: This post was updated in November 2026 with sections on alumni careers, placement support and recognition, an FAQ and current programme details.</small></em></p>
+<p><em><small>Disclaimer: All data and information provided in this article are for informational purposes only. QuantInsti<sup>®</sup> makes no representations as to accuracy, completeness, currentness, suitability, or validity of any information in this article and will not be liable for any errors, omissions, or delays in this information or any losses, injuries, or damages arising from its display or use. All information is provided on an as-is basis.</small></em></p><!--kg-card-end: html-->]]></content:encoded></item>
+<item><title><![CDATA[Algo Trading with Zerodha Kite Connect API in Python]]></title><description><![CDATA[Algo trading with Zerodha Kite Connect in Python: SEBI rules, Personal vs Connect plans, login, market data, orders, live ticks and a worked example.]]></description><link>https://blog.quantinsti.com/trading-with-python-indian-markets/</link><guid isPermaLink="false">6b0943278bb3e65f13357f6b</guid><category><![CDATA[Automated Trading]]></category><dc:creator><![CDATA[QuantInsti]]></dc:creator><pubDate>Fri, 27 Nov 2026 09:35:14 GMT</pubDate><content:encoded><![CDATA[<!--kg-card-begin: html--><p>Zerodha's Kite Connect API lets you trade Indian markets from your own Python code: fetch quotes and historical data, place and manage orders, and stream live prices. This guide walks you through it step by step with code that works on the current kiteconnect library, a short worked example, and the SEBI rules that apply to every API order from 1 April 2026.</p>
+<p><em>Originally published in October 2016. Rewritten in November 2026 for the current kiteconnect library and SEBI's retail algo trading framework.</em></p>
+<h2 id="does-zerodha-allow-algo-trading">Does Zerodha allow algo trading?</h2>
+<p>Yes. Zerodha allows algo trading through Kite Connect, its trading API, and since 1 April 2026 every API order in India follows SEBI's framework for retail algorithmic trading. You can code your own strategy in Python and place orders through Kite Connect, as long as the orders come from a static IP registered with Zerodha and stay within the exchange's order-per-second limit.</p>
+<p>Here is what the framework means for you:</p>
+<ul>
+<li><strong>The rules:</strong> SEBI's <a href="https://www.sebi.gov.in/sebi_data/attachdocs/feb-2025/1738665456458.pdf" target="_blank" rel="noopener">circular of 4 February 2025</a> on safer participation of retail investors in algorithmic trading makes the broker responsible for every algo order sent through its API, and each order carries an identifier from the exchange. After two extensions, it applies to all stock brokers from 1 April 2026 (<a href="https://www.sebi.gov.in/sebi_data/attachdocs/sep-2025/1759232056254.pdf" target="_blank" rel="noopener">SEBI, 30 September 2025</a>).</li>
+<li><strong>Static IP:</strong> Zerodha requires a <a href="https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/static-ip" target="_blank" rel="noopener">static IP for API order placement</a> from 1 April 2026. Market data and reads such as the orderbook and positions can come from any IP.</li>
+<li><strong>Order speed:</strong> under NSE's <a href="https://nsearchives.nseindia.com/content/circulars/INVG67858.pdf" target="_blank" rel="noopener">implementation standards</a>, an algo you build yourself that sends up to 10 orders per second per exchange does not need to be registered by you. Faster algos must be registered with the exchange through your broker.</li>
+<li><strong>Daily login:</strong> API sessions are logged out every day before the next trading day, so your program logs in again each morning.</li>
+</ul>
+<p>Our guide to <a href="https://www.quantinsti.com/articles/algorithmic-trading-india/">algorithmic trading in India</a> explains the framework and the steps to get started in more detail.</p>
+<hr>
+<h2 id="kite-connect-plans">Kite Connect plans: Personal and Connect</h2>
+<p>Kite Connect has two plans. Personal is free and enough for placing orders; Connect is needed for any market data, live or historical (<a href="https://zerodha.com/products/api/" target="_blank" rel="noopener">Zerodha</a>, <a href="https://support.zerodha.com/category/trading-and-markets/general-kite/kite-api/articles/kite-connect-api-faqs" target="_blank" rel="noopener">Kite Connect FAQs</a>).</p>
+<table>
+<thead><tr><th></th><th>Personal</th><th>Connect</th></tr></thead>
+<tbody>
+<tr><td>Price</td><td>Free</td><td>₹500 a month per API key</td></tr>
+<tr><td>Orders, GTT and alerts</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Margins, holdings and positions</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Live market data (WebSocket streaming)</td><td>No</td><td>Yes</td></tr>
+<tr><td>Historical candle data</td><td>No</td><td>Yes</td></tr>
+</tbody>
+</table>
+<p>If your strategy reads prices or candles, as the examples below do, choose Connect.</p>
+<hr>
+<h2 id="kite-connect-python-step-by-step">Set up Kite Connect with Python, step by step</h2>
+<p>You need a Zerodha trading account and Python 3. The current kiteconnect library (version 5) no longer supports Python 2.</p>
+<h3>Step 1: Create an app on the developer console</h3>
+<p>Sign up on the <a href="https://developers.kite.trade/login">Kite Connect developer console</a> and create a new app. Set the redirect URL, the page Kite sends you to after login, and note down the <code>api_key</code> and <code>api_secret</code>. Keep the secret private: never put it in a mobile or browser app. Add your static IP under your developer profile before you place orders.</p>
+<h3>Step 2: Install the kiteconnect library</h3>
+<pre><code class="language-bash">pip install -U kiteconnect</code></pre>
+<p>The official library is open source on <a href="https://github.com/zerodha/pykiteconnect">GitHub</a>, and the full list of methods is in the <a href="https://kite.trade/docs/pykiteconnect/v4/">Python client documentation</a>.</p>
+<h3>Step 3: Log in and get an access token</h3>
+<p>Kite Connect uses a browser login. You open the login URL, sign in with your Kite credentials and two-factor authentication, and Kite redirects you with a short-lived <code>request_token</code>. Your program exchanges it for an <code>access_token</code>, which stays valid until 6 AM the next day (<a href="https://kite.trade/docs/connect/v3/user/" target="_blank" rel="noopener">Kite Connect docs</a>).</p>
+<pre><code class="language-python">from kiteconnect import KiteConnect
+
+API_KEY = "your_api_key"
+API_SECRET = "your_api_secret"  # keep the secret out of any code you share
+
+kite = KiteConnect(api_key=API_KEY)
+print(kite.login_url())  # open this URL in a browser and log in to Kite
+
+# After login, Kite sends you to your redirect URL with ?request_token=... in the address.
+# The request token is valid for a few minutes only.
+request_token = "paste_request_token_here"
+
+session = kite.generate_session(request_token, api_secret=API_SECRET)
+kite.set_access_token(session["access_token"])
+print("Logged in as", kite.profile()["user_id"])</code></pre>
+<h3>Step 4: Fetch quotes and historical data</h3>
+<p>Instruments are written as <code>EXCHANGE:SYMBOL</code>. One <code>ltp()</code> call takes up to 1,000 instruments and one <code>quote()</code> call up to 500. Historical candles come in minute, 3minute, 5minute, 10minute, 15minute, 30minute, 60minute and day intervals.</p>
+<pre><code class="language-python">import datetime as dt
+import pandas as pd
+
+# Last traded price for one or more instruments, as "EXCHANGE:SYMBOL"
+ltp = kite.ltp("NSE:INFY")
+print(ltp["NSE:INFY"]["last_price"])
+token = ltp["NSE:INFY"]["instrument_token"]
+
+# Full quote: OHLC, volume and market depth
+quote = kite.quote("NSE:INFY")
+
+# One year of daily candles
+to_date = dt.datetime.now()
+from_date = to_date - dt.timedelta(days=365)
+candles = kite.historical_data(token, from_date, to_date, "day")
+df = pd.DataFrame(candles)  # columns: date, open, high, low, close, volume
+print(df.tail())</code></pre>
+<p>With the data in a DataFrame, you can run any <a href="https://www.quantinsti.com/articles/stock-market-data-analysis-python/">Python stock data analysis</a> on it.</p>
+<h3>Step 5: Place, modify and cancel an order</h3>
+<p>This example places a limit order to buy one share of INFY for delivery (product CNC), lowers its price, checks its status and cancels it. Limit orders are safer for automated strategies because you set the worst price you will accept.</p>
+<pre><code class="language-python">limit_price = 1400.0  # example only: use a valid price for the instrument
+
+order_id = kite.place_order(
+    variety=kite.VARIETY_REGULAR,
+    exchange=kite.EXCHANGE_NSE,
+    tradingsymbol="INFY",
+    transaction_type=kite.TRANSACTION_TYPE_BUY,
+    quantity=1,
+    product=kite.PRODUCT_CNC,       # CNC: equity delivery
+    order_type=kite.ORDER_TYPE_LIMIT,
+    price=limit_price,
+    validity=kite.VALIDITY_DAY,
+)
+print("Order placed. ID is", order_id)
+
+# Change the price of the open order
+kite.modify_order(variety=kite.VARIETY_REGULAR, order_id=order_id, price=limit_price - 5)
+
+# Check its status, then cancel it if it is still open
+print(kite.order_history(order_id)[-1]["status"])
+kite.cancel_order(variety=kite.VARIETY_REGULAR, order_id=order_id)</code></pre>
+<p>Each order call returns quickly, but the order can still be rejected by the exchange or by Zerodha's risk checks, so always read its status with <code>order_history()</code> or <code>orders()</code>. Zerodha caps API orders at 10 per second per account.</p>
+<h3>Step 6: Stream live ticks with KiteTicker</h3>
+<p><code>KiteTicker</code> opens a WebSocket connection for live prices. One connection can carry up to 3,000 instruments, in ltp, quote or full mode (full adds five levels of market depth), and an API key can open up to three connections (<a href="https://kite.trade/docs/connect/v3/websocket/" target="_blank" rel="noopener">Kite Connect docs</a>). Streaming needs the Connect plan.</p>
+<pre><code class="language-python">from kiteconnect import KiteTicker
+
+kws = KiteTicker(API_KEY, session["access_token"])
+
+def on_ticks(ws, ticks):
+    for tick in ticks:
+        print(tick["instrument_token"], tick["last_price"])
+
+def on_connect(ws, response):
+    ws.subscribe([token])
+    ws.set_mode(ws.MODE_LTP, [token])  # MODE_QUOTE or MODE_FULL for more fields
+
+def on_close(ws, code, reason):
+    ws.stop()
+
+kws.on_ticks = on_ticks
+kws.on_connect = on_connect
+kws.on_close = on_close
+kws.connect()  # blocks; nothing after this line runs</code></pre>
+<hr>
+<h2 id="worked-example-moving-average-crossover">Worked example: a moving average crossover signal</h2>
+<p>Here is a small end-to-end example. It pulls daily candles for INFY, computes a 20-day and a 50-day simple moving average, and when the fast average crosses the slow one, it builds a limit order at the last traded price. With <code>LIVE = False</code> it only prints the order, which is how you should run it first.</p>
+<pre><code class="language-python">import datetime as dt
+import pandas as pd
+
+LIVE = False  # keep False until you have paper traded the rules
+SYMBOL = "INFY"
+
+def latest_signal(kite, token):
+    to_date = dt.datetime.now()
+    from_date = to_date - dt.timedelta(days=200)
+    df = pd.DataFrame(kite.historical_data(token, from_date, to_date, "day"))
+    df["fast"] = df["close"].rolling(20).mean()
+    df["slow"] = df["close"].rolling(50).mean()
+    prev, last = df.iloc[-2], df.iloc[-1]
+    if prev["fast"] &lt;= prev["slow"] and last["fast"] &gt; last["slow"]:
+        return "BUY"
+    if prev["fast"] &gt;= prev["slow"] and last["fast"] &lt; last["slow"]:
+        return "SELL"
+    return None
+
+quote = kite.ltp(f"NSE:{SYMBOL}")[f"NSE:{SYMBOL}"]
+signal = latest_signal(kite, quote["instrument_token"])
+
+if signal:
+    order = dict(
+        variety=kite.VARIETY_REGULAR,
+        exchange=kite.EXCHANGE_NSE,
+        tradingsymbol=SYMBOL,
+        transaction_type=kite.TRANSACTION_TYPE_BUY if signal == "BUY" else kite.TRANSACTION_TYPE_SELL,
+        quantity=1,
+        product=kite.PRODUCT_CNC,
+        order_type=kite.ORDER_TYPE_LIMIT,
+        price=quote["last_price"],
+        validity=kite.VALIDITY_DAY,
+    )
+    if LIVE:
+        print("Order placed:", kite.place_order(**order))
+    else:
+        print("Paper signal, no order sent:", order)
+else:
+    print("No crossover today")</code></pre>
+<p>A few notes before you rely on it:</p>
+<ul>
+<li>Run it once a day after the market closes. During market hours, today's daily candle is still forming and the signal can change.</li>
+<li>A sell order with product CNC only works for shares you already hold.</li>
+<li>Test the rules on years of history first; our guide on <a href="https://www.quantinsti.com/articles/backtesting-trading/">how to backtest a trading strategy</a> shows how, and <a href="https://blog.quantinsti.com/moving-average-trading-strategies/">moving average crossover strategies</a> covers the variations.</li>
+<li><a href="https://blog.quantinsti.com/paper-trading/">Paper trade</a> the signals for a few weeks before you set <code>LIVE = True</code>, and then start with a small size.</li>
+</ul>
+<hr>
+<h2 id="checklist-before-you-go-live">Checklist before you go live</h2>
+<ul>
+<li>You are on the Connect plan if your strategy uses live or historical data.</li>
+<li>Your static IP is added to your developer profile, and orders go out only from that machine or server.</li>
+<li>Your algo stays under 10 orders per second per exchange, or you have registered it with the exchange through Zerodha.</li>
+<li>You have a daily login routine, because the access token expires at 6 AM each day.</li>
+<li>Your <code>api_secret</code> and access token are stored outside your code, not in a shared notebook or repository.</li>
+<li>The strategy has been backtested with costs and paper traded on live prices.</li>
+<li>Position size and a maximum daily loss are set in the code, and you know how to cancel every open order quickly.</li>
+<li>You check order status and logs every day, and you retire a strategy that stops behaving as tested.</li>
+</ul>
+<p>An algorithm follows your rules without fear or greed, which is its biggest strength, but it cannot remove market risk. Size every position so that a losing streak stays affordable.</p>
+<hr>
+<h2 id="where-to-learn-more">Where to learn more</h2>
+<p>To go further with Zerodha and Python, Quantra's free course <a href="https://quantra.quantinsti.com/course/algo-trading-zerodha-kite">Algo Trading with Zerodha Kite Connect and Python</a>, created with Zerodha, takes you from your first API order to stop-loss, GTT and other order types. Our YouTube series <a href="https://www.youtube.com/playlist?list=PLD7IrLyN7uvIS5Zo0C042L_vOUwx009gB">Algorithmic Trading in India with Zerodha</a> covers the topic in five videos:</p>
+<figure class="kg-card kg-embed-card" style="margin:24px 0;width:100%;"><div style="position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;"><iframe src="https://www.youtube.com/embed/TK2OUe-CoWU?list=PLD7IrLyN7uvIS5Zo0C042L_vOUwx009gB" title="Algorithmic Trading in India with Zerodha" frameborder="0" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></figure>
+<p>If you are new to Python for trading, start with <a href="https://blog.quantinsti.com/python-trading/">why Python is a preferred language for trading</a> and our list of <a href="https://www.quantinsti.com/articles/python-trading-library/">Python trading libraries</a>. If you also trade outside India, the same approach works with other broker APIs, for example to build a <a href="https://www.quantinsti.com/articles/build-trading-bot-interactive-brokers-python-chatgpt/">Python trading bot with Interactive Brokers</a>.</p>
+<hr>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<section class="faq-accordion" aria-label="Frequently Asked Questions">
+<details><summary>Do I need to register my algo with the exchange?</summary><div class="faq-content"><p>Only if it sends more than 10 orders per second per exchange. Below that threshold you do not register it yourself; above it, the algo must be registered with each exchange through Zerodha under NSE's implementation standards for SEBI's retail algo framework.</p></div></details>
+<details><summary>Why does my Kite Connect access token stop working every morning?</summary><div class="faq-content"><p>Access tokens expire at 6 AM the next day, a regulatory requirement, and API sessions are logged out before each trading day. Your program needs a fresh login and a new access token every trading day.</p></div></details>
+<details><summary>Which algo trading course covers live deployment and broker APIs?</summary><div class="faq-content"><p>Quantra's free course <a href="https://quantra.quantinsti.com/course/algo-trading-zerodha-kite">Algo Trading with Zerodha Kite Connect and Python</a>, created with Zerodha, covers the Kite Connect API from your first order to stop-loss and GTT orders. For a full programme, the Executive Programme in Algorithmic Trading (EPAT) covers broker APIs, REST and WebSocket data and live trading project work.</p></div></details>
+<style>
+  .faq-accordion {
+    margin: 16px 0;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .faq-accordion h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .faq-accordion details {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    margin: 10px 0;
+    overflow: hidden;
+  }
+
+  .faq-accordion summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 700;
+    list-style: none;
+    outline: none;
+  }
+
+  /* Remove default marker (Chrome/Safari) */
+  .faq-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Custom chevron */
+  .faq-accordion summary::after {
+    content: "▾";
+    float: right;
+    transition: transform 160ms ease;
+    font-weight: 700;
+  }
+
+  .faq-accordion details[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .faq-content {
+    padding: 0 16px 14px;
+    color: #111827;
+  }
+
+  .faq-content p {
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+
+  .faq-content ul {
+    margin: 10px 0 0 18px;
+  }
+
+  .faq-content li {
+    margin: 6px 0;
+    line-height: 1.55;
+  }
+
+  /* Optional hover/focus polish */
+  .faq-accordion summary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+    border-radius: 12px;
+  }
+</style>
+</section>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>Kite Connect gives you everything you need to run a Python strategy on Indian markets: login, market data, orders and live streaming. Set up the app, follow the SEBI rules on static IP, order rate and daily login, test your rules and paper trade them, then go live with a small size and keep monitoring.</p>
+<p>If you want a structured path from strategy research to live deployment, the <a href="https://www.quantinsti.com/epat">Executive Programme in Algorithmic Trading (EPAT)</a> covers Python, backtesting, risk management and broker APIs, with live trading project work and practitioner faculty.</p>
+<p><em>Disclaimer: <span style="font-weight: 400;">All investments and trading in the stock market involve risk. Any decisions to place trades in the financial markets, including trading in stock or options or other financial instruments is a personal decision that should only be made after thorough research, including a personal risk and financial assessment and the engagement of professional assistance to the extent you believe necessary. The trading strategies or related information mentioned in this article is for informational purposes only.</span></em></p>
+<!--kg-card-end: html-->]]></content:encoded></item>
+<item><title><![CDATA[Free Resources to Learn Algorithmic Trading | A Compiled List]]></title><description><![CDATA[A very comprehensive and robust compiled list of resources that one would require or need to learn Algorithmic Trading and Quantitative Trading.]]></description><link>https://blog.quantinsti.com/free-resources-list-compilation-learn-algorithmic-trading/</link><guid isPermaLink="false">6b0943218bb3e65f13357f64</guid><category><![CDATA[Jobs & Skills]]></category><category><![CDATA[Popular Articles]]></category><dc:creator><![CDATA[QuantInsti]]></dc:creator><pubDate>Fri, 27 Nov 2026 09:35:00 GMT</pubDate><content:encoded><![CDATA[<p>Your single stop for all things quant: a compiled list of free resources to learn algorithmic and quantitative trading, with a step-by-step path to show you where to start.</p><p><strong>We cover the following topics here:</strong></p><!--kg-card-begin: html--><ul>
+<li><a href="#free-learning-path">Where to start: a free learning path</a></li>
+<li><a href="#algorithmic-trading">Algorithmic Trading</a></li>
+<li><a href="#python-trading">Python for Trading</a></li>
+<li><a href="#ml-trading">Machine Learning</a></li>
+<li><a href="#options-trading">Options Trading</a></li>
+<li><a href="#data-science-trading">Data Science</a></li>
+<li><a href="#quants-trading">Quants</a></li>
+<li><a href="#forex-trading">Forex</a></li>
+<li><a href="#automated-trading">Automated Trading</a></li>
+<li><a href="#additional-resources">Additional Resources</a></li>
+<li><a href="#self-study-or-structured-programme">Free resources or a structured programme?</a></li>
+<li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+</ul><!--kg-card-end: html--><p>The trading industry, like virtually every other industry insight, has gone through a drastic technological shift in the last few decades. More people now have access to the markets than ever before. However, succeeding consistently in the financial wild is a different story.</p><p>With the advent of <a href="https://quantra.quantinsti.com/learning-track/guide-quantitative-trading-beginners">quantitative trading</a>, it is imperative that traders, whether greenhorns or seasoned players, whether institutional or retail, get a wide understanding of the modern financial market place. In order to do that, using contemporary tools and adding a quantitative dimension to our trading style is essential.</p><p>Every resource listed below is free!</p><ul><li>Free Books</li><li>Free Tutorials</li><li>Webinar Recordings</li><li>Free Python Tutorials</li></ul><p>And much more...</p><p>We bring the knowledge and tools to anyone who wants to learn about and be a part of the algorithmic and quantitative trading industry. This time it is in the form of this article.</p><!--kg-card-begin: html--><h2 id="free-learning-path">How do I learn algo trading and where should I start?</h2>
+<p>Start with Python, then learn enough statistics to understand your data, build one simple rule-based strategy, backtest it with realistic costs, paper trade it and only then go live with a small amount of capital. You can do every step with free resources from this list, in this order. If you are new to the markets, take the free <a href="https://quantra.quantinsti.com/course/stock-market-basics">Stock Market Basics</a> course on Quantra first.</p>
+<ol>
+<li><strong>Python:</strong> learn to load price data, work with tables and write simple rules. Start with Quantra's free <a href="https://quantra.quantinsti.com/course/python-trading-basic">Python for Trading: Basic</a> course (9 hours) and keep the free <a href="https://www.quantinsti.com/python-basics-handbook">Python Basics Handbook</a> next to you as a reference.</li>
+<li><strong>Statistics and data:</strong> mean, standard deviation, distributions and correlation are enough to begin. Read the <a href="https://blog.quantinsti.com/statistics-probability-distribution/">beginner's guide to statistics and probability distribution</a>, then practise fetching real prices with the free <a href="https://quantra.quantinsti.com/course/getting-market-data">Getting Market Data</a> course (2 hours).</li>
+<li><strong>A first strategy:</strong> write one idea as exact rules, for example a <a href="https://blog.quantinsti.com/moving-average-trading-strategies/">moving average crossover</a>. The free ebook <a href="https://www.quantinsti.com/algo-trading-ebook">Algorithmic Trading: A Rough and Ready Guide</a> explains how strategies, data and execution fit together.</li>
+<li><strong>Backtesting:</strong> test the rules on historical data, including brokerage and slippage, with our guide on <a href="https://www.quantinsti.com/articles/backtesting-trading/">how to backtest a trading strategy</a>. Judge the result on risk as well as return; the free Quantra courses on the <a href="https://quantra.quantinsti.com/course/sharpe-ratio">Sharpe ratio</a> and <a href="https://quantra.quantinsti.com/course/maximum_drawdown">maximum drawdown</a> take about an hour each.</li>
+<li><strong>Paper trading:</strong> run the strategy on live prices with virtual money to check that signals, orders and fills behave as you expect. Here is how <a href="https://blog.quantinsti.com/paper-trading/">paper trading</a> works.</li>
+<li><strong>Live, with small size:</strong> connect to a broker's API and start with capital you can afford to lose, with loss limits set in advance. The free Quantra course <a href="https://quantra.quantinsti.com/course/Automated-Trading-IBridgePY-Interactive-Brokers-Platform">Automated Trading with IBridgePy</a> uses Interactive Brokers; if you trade in India, <a href="https://quantra.quantinsti.com/course/algo-trading-zerodha-kite">Algo Trading with Zerodha Kite Connect and Python</a> is also free.</li>
+</ol>
+<p>Our step-by-step guide on <a href="https://www.quantinsti.com/articles/learn-algorithmic-trading/">how to learn algorithmic trading</a> explains each stage, the skills behind it and the career paths it opens. If you are weighing self-study against a structured programme, see <a href="#self-study-or-structured-programme">free resources or a structured programme</a> further down.</p>
+<p><em>Trading involves risk of loss. Backtested and paper trading results are not a reliable indicator of live results.</em></p><!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2><strong><a name="algorithmic-trading"></a>Algorithmic Trading</strong></h2><!--kg-card-end: html--><h3 id="algorithmic-trading-a-rough-and-ready-guide-free-book"><strong>Algorithmic Trading: A Rough and Ready Guide | Free Book</strong></h3><figure class="kg-card kg-image-card"><img src="https://lh3.googleusercontent.com/RXIk2m5SoUTT_LqRf0Lh119Vh2qlfxQAZWtgooWPQTUyisEAAbLE3hIJBINM4F3e4mB_OyRrMxxenOhyVM3515Lt8xihMu4Cz9xcbfAxZ5-LG1gW8pXHrHw6M9Gk_HEUmuaJ0QSU" class="kg-image" alt="Algorithmic Trading Book - A Rough and Ready Guide"></figure><p>The book provides an initiation into the principles, practices and components of algorithmic trading. It also discusses the career pathways to be a part of this industry. We hope that this book will serve as an introductory guide for such curious readers and inspire them to take their first steps towards it.</p><p><a href="https://www.quantinsti.com/algo-trading-ebook">GET IT HERE!</a></p><h3 id="introduction-to-financial-markets-free-blog"><strong>Introduction To Financial Markets | Free Blog</strong></h3><ul><li>What is a market?</li><li>How can I access the markets?</li><li>What gets traded on an exchange?</li><li>How can one track the markets?</li><li>What are the different types of markets?</li><li>Who are the participants?</li><li>Who regulates the markets?</li><li>What are the types of analysis market participants perform?</li><li>What is strategy backtesting?</li><li>What are different corporate actions and their impact on prices?</li><li>Commonly used terminologies</li></ul><p><a href="https://blog.quantinsti.com/financial-markets-introduction/">READ HERE</a></p><h3 id="an-introduction-to-trading-free-blog"><strong>An Introduction To Trading | Free Blog</strong></h3><ul><li>Introduction</li><li>Basic Competencies for a New Quantitative Trader</li><li>Macroeconomics</li><li>A Trading theory</li><li>Observation</li><li>Optimality in coding</li><li>Machine Learning</li><li>Python/R/C++</li></ul><p><a href="https://blog.quantinsti.com/introduction-trading/">READ HERE</a></p><h3 id="algorithmic-trading-free-blog"><strong>Algorithmic Trading | Free Blog</strong></h3><ul><li>What and Why of Algorithmic Trading?</li><li>The Transformation from Manual to Algo Trading</li><li>When did Algorithmic Trading start?</li><li>Frequencies of Trading: HFT, MFT, LFT</li><li>Algo Trading Strategies</li><li>Algorithmic Trading Salaries</li><li>What are the Rules and Regulations in India?</li><li>How to Learn Algorithmic Trading</li><li>The workflow of Algorithmic Trading</li><li>How to build your own Algorithmic Trading Business?</li></ul><p><a href="https://www.quantinsti.com/articles/algorithmic-trading/">READ HERE</a></p><h3 id="algorithmic-trading-in-india-free-blog"><strong>Algorithmic Trading In India | Free Blog</strong></h3><ul><li>Algorithmic Trading in India: Past, Present and Future</li><li>Regulations in Indian Stock Markets</li><li>Algorithmic Trading Platforms</li><li>How to Start your Algorithmic Trading Journey</li><li>Frequently Asked Questions about the Future of Algorithmic Trading</li></ul><p><a href="https://www.quantinsti.com/articles/algorithmic-trading-india/">READ HERE</a></p><p>Start with our free <a href="https://quantra.quantinsti.com/course/stock-market-basics">stock market beginner course</a> to build a strong foundation before you begin your algorithmic trading journey.</p><h3 id="ask-me-anything-on-algorithmic-trading-by-nitesh-khandelwal-free-recording"><strong>Ask Me Anything on Algorithmic Trading by <a href="https://www.quantinsti.com/faculty/nitesh-khandelwal">Nitesh Khandelwal</a> | Free Recording</strong></h3><p>75% of global trades are executed via algorithms. Ever wondered, how you can benefit from the algorithms? We bring you this exclusive AMA session with our top boss:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/ZjZ_qWTGFB4?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><h3 id="the-growth-and-future-of-algorithmic-trading-free-blog"><strong>The Growth And Future Of Algorithmic Trading | Free Blog</strong></h3><ul><li>Why should one choose Algorithmic trading?</li><li>Who is aboard the bandwagon?</li><li>Regulations in Algorithmic Trading</li><li>Machine Learning and Algorithmic Trading</li><li>Artificial Intelligence and Algorithmic Trading</li><li>Trading Systems of the Future</li><li>Bonus Content</li><li>What’s next?</li></ul><p><a href="https://blog.quantinsti.com/growth-future-algorithmic-trading/">READ HERE</a></p><h3 id="learn-algorithmic-trading-a-step-by-step-guide-free-tutorial"><strong>Learn Algorithmic Trading: A Step By Step Guide | Free Tutorial</strong></h3><ul><li>Here's What You Should Know</li><li>Difference Between Algorithmic Trading, Quantitative Trading, Automated Trading And High-Frequency Trading</li><li>Steps To Becoming An Algorithmic Trading Professional</li><li>Frequently Asked Questions about how to learn Algorithmic Trading</li></ul><p>A guide to <a href="https://www.quantinsti.com/articles/learn-algorithmic-trading/">algo for trading</a> can serve as an essential resource for anyone looking to navigate the initial stages of algorithmic trading. It can break down complex concepts, provide a clear understanding of the various trading strategies, and help you move from theoretical knowledge to practical application with confidence.</p><h3 id="making-a-career-in-algorithmic-trading-free-blog"><strong>Making A Career In Algorithmic Trading | Free Blog</strong></h3><ul><li>Jobs In Algorithmic Trading</li><li>Types Of Quants</li><li>Who Employs Quants?</li><li>What Do Recruiters Look For In A Resume?</li><li>Salaries Of Quants</li><li>Skills Required For Algo Trading And Qualifications To Be A Quant</li><li>Machine Learning, Artificial Intelligence and Your Career</li><li>Keep Learning. Keep Upgrading.</li><li>Important Links</li><li>Bonus Content</li></ul><p><a href="https://www.quantinsti.com/articles/making-a-career-in-algorithmic-trading-roadmap-jobs-skills-and-more/">READ HERE</a></p><h3 id="an-algorithmic-trading-guide-for-retail-traders-free-blog"><strong>An Algorithmic Trading Guide For Retail Traders | Free Blog</strong></h3><ul><li>What is algorithmic trading?</li><li>Why should retail traders do algorithmic trading?</li><li>How can retail traders start algorithmic trading?</li><li>Algo Trading Regulations</li><li>Requirements for setting up an algorithmic trading desk</li><li>Brokers for algorithmic trading</li><li>Courses to learn algorithmic trading</li></ul><p><a href="https://blog.quantinsti.com/algorithmic-trading-retail-traders/">READ HERE</a></p><h3 id="algorithmic-trading-why-make-the-move-free-recording"><strong>Algorithmic Trading: Why make the move? | Free Recording</strong></h3><p>If you are a trader or investor in the financial markets, you're probably aware that the investing landscape has undergone a sea change in the last 10-15 years. In this webinar recording, we discuss the evolution, its implications and how to get ready for the future of trading:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/73gr7qkQedo?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><h3 id="5-things-to-know-before-starting-algorithmic-trading-free-blog"><strong>5 Things to Know Before Starting Algorithmic Trading | Free Blog</strong></h3><p>This article is especially aimed at those who want to learn algorithmic trading and wish to set up their own trading system. Your success as an algorithmic trader is determined not only by your quantitative skills but also depends to a large extent on the process and the tools you select for analyzing, devising, and executing your strategies.</p><p><a href="https://blog.quantinsti.com/5-things-know-starting-algorithmic-trading/">READ HERE</a></p><h3 id="essential-algorithmic-trading-books-free-resource"><strong>Essential Algorithmic Trading Books | Free Resource</strong></h3><ul><li>Market Microstructure</li><li>Statistics &amp; Econometrics</li><li>Technical Analysis</li><li>Options Trading</li><li>Advanced Statistics</li><li>Machine Learning</li><li>Python</li></ul><p><a href="https://blog.quantinsti.com/books-algorithmic-trading/">READ HERE</a></p><h3 id="an-accessible-reading-list-for-trading-enthusiasts-free-resource"><strong>An Accessible Reading List For Trading Enthusiasts | Free Resource</strong></h3><ul><li>Best books on Python</li><li>Best books on Day Trading</li><li>Machine Learning in Quantitative Trading</li><li>Best Day Trading Books for Beginners</li><li><a href="https://www.quantinsti.com/algo-trading-ebook">Algorithmic Trading Books</a></li><li>Best Non-Python Books for Algorithmic Trading</li></ul><p><a href="https://blog.quantinsti.com/reading-list-trading-enthusiasts/">READ HERE</a></p><h3 id="digging-deeper-what-is-algorithmic-trading-and-how-can-you-get-into-it-podcast"><strong>Digging Deeper: What is algorithmic trading and how can you get into it? | Podcast</strong></h3><p>This podcast is based on the interaction between Shishir Asthana (Moneycontrol) with <a href="https://www.quantinsti.com/faculty/nitesh-khandelwal">Nitesh Khandelwal</a> (CEO, QuantInsti) about Algorithmic Trading. It digs deeper into how you can get into algorithmic trading, what qualifications you need to have, and what bear traps you need to be aware of.</p><figure class="kg-card kg-embed-card"><iframe width="100%" height="300" src="https://embeds.audioboom.com/posts/7139212/embed/v4" style="background-color:transparent; display:block; padding: 0; max-width:700px;" frameborder="0" allowtransparency="allowtransparency" scrolling="no" title="Audioboom player" allow="autoplay"></iframe></figure><h3 id="algo-trading-career-opportunities-you-can-pursue-with-epat-free-blog"><strong>Algo Trading Career Opportunities You Can Pursue With EPAT | Free Blog</strong></h3><ul><li>Embracing and Incorporating Technology in Trading</li><li>Jobs and Opportunities are coming, I kid you not!</li><li>If there are jobs, where are the right candidates?</li><li>Job, Careers, <a href="https://www.quantinsti.com/quant-jobs">Quant Jobs</a>, and the missing factor ‘X’</li><li>Make learning an experience</li><li>Empowering the Minds</li><li>Excellence is the key</li><li>Cherish the Benefits</li></ul><p><a href="https://blog.quantinsti.com/algorithmic-trading-epat/">READ HERE</a></p><h3 id="7-things-you-didn-t-know-about-algorithmic-trading-free-blog"><strong>7 Things You Didn’t Know About Algorithmic Trading | Free Blog</strong></h3><p>There are a few beliefs, disbeliefs and rumours that stop people from making the best out of Algo Trading and it is about time everyone realized its true potential. Thus, we bring you 7 things that we believe everyone should know about Algorithmic Trading.</p><p><a href="https://blog.quantinsti.com/7-things-you-didnt-know-about-algorithmic-trading/">READ HERE</a></p><hr><!--kg-card-begin: html--><h2><strong><a name="python-trading"></a>Python for Trading</strong></h2><!--kg-card-end: html--><h3 id="python-for-trading-basic-free-course"><strong>Python for Trading: Basic | Free Course</strong></h3><ul><li>Duration: 9 hours</li><li>What you’ll learn: Importing Stock Data, Manipulation and Visualization</li><li>Summary: A beginner's course to learn Python and use it to analyze financial data sets. It includes core topics in data structures, expressions, functions and explains various libraries used in financial markets. This is a detailed and comprehensive course to build a strong foundation in Python.</li></ul><p><a href="https://quantra.quantinsti.com/course/python-trading-basic">ACCESS IT HERE!</a></p><h3 id="python-basics-handbook-free-book"><strong>Python Basics Handbook | Free Book</strong></h3><figure class="kg-card kg-image-card"><img src="https://lh3.googleusercontent.com/rmFwxzZ0d8rtfvpbXZwMEfQEivKvyK2daOPgwN5QN9Sv4qj6qFHuyvZj6hijy2b6LAYTYMA4XW2Q2SD5fpy2oY5lcc4X3QuMWP1OPmC7lZmU9Np_QBCZJwcHnqeUni5WJZq_QgNT" class="kg-image" alt="Python Basics Handbook Free Book"></figure><p>This book is useful to anyone who wants a brief introduction to Python and the key components of its data science stack, and Python programmers who want a quick refresher on using Python for data analysis. Some familiarity with programming would be nice to have. The concepts and ideas here are covered with several examples to help connect theory to practice.</p><p><a href="https://www.quantinsti.com/python-basics-handbook">GET IT HERE!</a></p><h3 id="python-for-trading-free-blog"><strong>Python For Trading | Free Blog</strong></h3><ul><li>Why Python?</li><li>Benefits and Drawbacks of Python in Algorithmic Trading</li><li>Python vs. C++ vs. R</li><li>Applications of Python in Finance</li><li>Getting started with Python and Setup</li><li>Popular libraries/packages in Python</li><li>Working with data in Python</li><li>Creating a sample trading strategy and backtesting</li><li>Evaluating the sample trading strategy</li></ul><p><a href="https://blog.quantinsti.com/python-trading/">READ HERE</a></p><h3 id="python-data-structure-free-tutorial"><strong>Python Data Structure | Free Tutorial</strong></h3><ul><li>Indexing and Slicing</li><li>Array</li><li>Tuples</li><li>Lists</li><li>Stacks and Queues</li><li>Dictionaries</li><li>Sets</li></ul><p><a href="https://blog.quantinsti.com/python-data-structures/">READ HERE</a></p><h3 id="python-data-types-and-variables-free-tutorial"><strong>Python Data Types and Variables | Free Tutorial</strong></h3><ul><li>Python Variables</li><li>Python Data Types</li><li>Python Data Type Conversion</li></ul><p><a href="https://blog.quantinsti.com/python-data-types-variables-tutorial/">READ HERE</a></p><h3 id="python-function-free-tutorial"><strong>Python Function | Free Tutorial</strong></h3><ul><li>Built-in python functions</li><li>User defined python functions</li><li>Variable Namespace and Scope</li><li>Lambda python functions</li></ul><p><a href="https://blog.quantinsti.com/python-function-tutorial/">READ HERE</a></p><h3 id="scikit-free-tutorial"><strong>Scikit | Free Tutorial</strong></h3><ul><li>Installation</li><li>Requirements for working with data</li><li>The Iris dataset</li><li>Splitting the data</li><li>Building a classification model</li></ul><p><a href="https://blog.quantinsti.com/scikit-learn-tutorial/">READ HERE</a></p><h3 id="jupyter-notebook-free-tutorial"><strong>Jupyter Notebook | Free Tutorial</strong></h3><ul><li>Introduction</li><li>Installation</li><li>Run</li><li>Components</li><li>Cells</li><li>How to write in markdown language</li><li>Magic Commands</li><li>How to download and share</li></ul><p><a href="https://blog.quantinsti.com/jupyter-notebook-tutorial-installation-components-magic-commands/">READ HERE</a></p><h3 id="matplotlib-free-tutorial"><strong>Matplotlib | Free Tutorial</strong></h3><ul><li>How to import</li><li>Basic Terms and Concepts</li><li>Plotting Data</li><li>Plot customization</li><li>Multiple Plots</li></ul><p><a href="https://blog.quantinsti.com/python-matplotlib-tutorial/">READ HERE</a></p><h3 id="numpy-free-tutorial"><strong>Numpy | Free Tutorial</strong></h3><ul><li>Installation</li><li>NumPy Arrays</li><li>Array creation using built-in functions</li><li>Random Sampling</li><li>Array Attributes &amp; Methods</li><li>Array Manipulation</li><li>Array Indexing &amp; Iterating</li></ul><p><a href="https://blog.quantinsti.com/python-numpy-tutorial-installation-arrays-random-sampling/">READ HERE</a></p><h3 id="pandas-free-tutorial"><strong>Pandas | Free Tutorial</strong></h3><ul><li>Installation</li><li>What problem does it solve?</li><li>Series</li><li>DataFrame: Filter, Iterate, Merge, Append,Concat</li><li>Importing data</li><li>Indexing &amp; Subsetting</li><li>Manipulating a DataFrame</li><li>Statistical Exploratory data analysis</li></ul><p><a href="https://blog.quantinsti.com/python-pandas-tutorial/">READ HERE</a></p><h3 id="plotly-python-free-tutorial"><strong>Plotly Python | Free Tutorial</strong></h3><ul><li>Introduction</li><li>How to install Plotly in Python</li><li>Online Vs Offline Usage</li><li>Rendering as an HTML file or in the Notebook</li><li>OHLC Chart</li><li>Scatter Plot</li><li>Line Chart using Plotly Express</li><li>Histogram</li><li>Contour Charts</li><li>Scatter Plot in 3D</li></ul><p><a href="https://blog.quantinsti.com/plotly-python/">READ HERE</a></p><hr><!--kg-card-begin: html--><h2><strong><a name="ml-trading"></a>Machine Learning</strong></h2><!--kg-card-end: html--><h3 id="introduction-to-machine-learning-for-trading-free-course"><strong>Introduction to Machine Learning for Trading | Free Course</strong></h3><ul><li>Duration: 2 hours</li><li>What you’ll learn: Basic terminology, Research Papers, Working Models</li><li>Summary: A free course to get you started in using Machine Learning for trading. Understand how different machine learning algorithms are implemented on financial markets data. Go through and understand different research studies in this domain. Get a thorough overview of this niche field.</li></ul><p><a href="https://quantra.quantinsti.com/course/introduction-to-machine-learning-for-trading">ACCESS IT HERE!</a></p><h3 id="how-to-trade-using-machine-learning-free-book"><strong>How to Trade Using Machine Learning | Free Book</strong></h3><figure class="kg-card kg-image-card"><img src="https://lh6.googleusercontent.com/5tUtVaMgTz4ME_xC9T0bYqDPwknq9Oz_ukXPTkrQQ_ViOF4oy-xEH-ku7EVAPq8OSHIHahp-KYFx4fPrOjXokXrpy0ytbjW8rsELrt6WKEpDC_2id8P7lxRZFwQI59DYHQTQ556F" class="kg-image" alt="How to Trade Using Machine Learning Free Book"></figure><p>Machine learning techniques have upgraded the way things works in major domains like finance, medicine etc. And one such widely Machine Learning technique involves Artificial Neural Networks. Learn more about how <a href="https://quantra.quantinsti.com/course/neural-networks-deep-learning-trading-ernest-chan">neural network in trading</a> can help enhance your skills.</p><p>What are they and how can they be implemented in the financial market? This eBook contains all the information about it right from explaining the basics and working of artificial neural networks to demonstrating the code to implement it in Python for stock price prediction.</p><p><a href="https://quantra.quantinsti.com/machine-learning-for-trading-ebook">GET IT HERE!</a></p><h3 id="machine-learning-basics-free-tutorial"><strong>Machine Learning Basics | Free Tutorial</strong></h3><ul><li>What is Machine Learning</li><li>Difference between Machine Learning, Deep Learning, AI</li><li>Components of machine learning</li><li>Python Libraries for Machine Learning basics</li><li>Popular machine learning algorithms categorised</li><li>Common terms to know in machine learning basics</li><li>Difference between Machine Learning and Deep Learning</li><li>Working of Deep Neural Network</li><li>Application of Machine Learning</li><li>Growth and Future of Machine Learning</li></ul><p><a href="https://www.quantinsti.com/articles/machine-learning-basics/">READ HERE</a></p><h3 id="machine-learning-in-trading-qa-by-dr-ernest-p-chan-free-recording"><strong>Machine Learning In Trading Q&amp;A By Dr. Ernest P. Chan | Free Recording</strong></h3><p>Q&amp;A session with Dr Ernest P. Chan (Managing Member of QTS Capital Management, LLC) which received a tremendous response from the viewers.</p><p>Dr. Chan is an industry expert on ‘Algorithmic Options Trading’ and has conducted seminars and lectures on many international forums. Besides being a faculty in QuantInsti, his academic distributions are available on Quantra and on major web portals.</p><p>He has applied his expertise in statistical pattern recognition to projects ranging from textual retrieval at IBM Research, mining customer relationship data at Morgan Stanley, and statistical <a href="https://quantra.quantinsti.com/course/statistical-arbitrage-trading">arbitrage trading strategy</a> research at Credit Suisse, Mapleridge Capital Management, and other hedge funds. He is well-known for writing these books: Quantitative Trading; Algorithmic Trading: Winning Strategies and Their Rationale; Machine Trading: Deploying Computer Algorithms To Conquer the Markets.</p><p>A rare opportunity, this is a session wherein Dr. Chan himself answers our users queries on Machine Learning in Trading from across various categories like getting started, risk management, optimization, and much more. A must-watch:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/m4BFOSaos7M?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><p>Read all the Q&amp;As <a href="https://blog.quantinsti.com/algo-trading-webinars-2019/">HERE</a>.</p><h3 id="trading-using-machine-learning-in-python-free-blog"><strong>Trading Using Machine Learning In Python | Free Blog</strong></h3><ul><li>How machine learning in Python gained popularity</li><li>Prerequisites for <a href="https://quantra.quantinsti.com/course/python-machine-learning">Python machine learning algorithm</a></li><li>Getting the data and making it usable</li><li>Creating Hyper-parameters</li><li>Splitting the data into test and train sets</li><li>Getting the best-fit parameters to create a new function</li><li>Making the predictions and checking the performance</li><li>Bonus: FAQ related to the Python Machine Learning Algorithm</li></ul><p><a href="https://blog.quantinsti.com/trading-using-machine-learning-python/">READ HERE</a></p><h3 id="free-resources-to-learn-machine-learning-for-trading-free-resources"><strong>Free Resources to Learn Machine Learning for Trading | Free Resources</strong></h3><ul><li>Courses</li><li>Resources</li><li>Recommended books</li><li>Application of Machine Learning</li></ul><p><a href="https://blog.quantinsti.com/free-resources-learn-machine-learning-trading/">READ HERE</a></p><h3 id="machine-learning-in-live-trading-free-video-playlist"><strong>Machine Learning in Live Trading | Free Video Playlist</strong></h3><p>A playlist of Short bite-sized videos that provide you a summary on various topics in Machine Learning in Trading. Watch them all below:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/playlist?list=PLvoal9WEcFgLtHyyEHP4B0yLLHvTKYd6T" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><h3 id="step-by-step-guide-to-natural-language-processing-nlp-in-trading-free-tutorial"><strong>Step By Step Guide To Natural Language Processing (NLP) In Trading | Free Tutorial</strong></h3><ul><li>Trading using NLP</li><li>News and NLP</li><li>Steps for using NLP in trading</li></ul><p><a href="https://blog.quantinsti.com/natural-language-processing-trading/">READ HERE</a></p><h3 id="natural-language-processing-in-trading-terry-benzschawel-free-recording"><strong>Natural Language Processing in Trading </strong>| Terry Benzschawel<strong> | Free Recording</strong></h3><p>Terry Benzschawel (Founder and Principal at Benzschawel Scientific, LLC) and Ishan Shah (AVP, Content &amp; Research at QuantInsti) helm this session on <a href="https://quantra.quantinsti.com/course/natural-language-processing-trading">Natural Language Processing in Trading</a>.</p><p>In this session, Terry and Ishan discuss:</p><ul><li>How is Natural Language Processing applied in financial markets?</li><li>Calculating Daily Sentiment Score on Quantra learning portal</li><li>Compare different word embedding methods with their pros and cons</li><li>How does Quantra learning portal provide a unique learning experience?</li></ul><p>Watch the complete recording below:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/LBGr1lm3Jqs?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><h3 id="deep-learning-in-finance-free-tutorial"><strong>Deep Learning in Finance | Free Tutorial</strong></h3><ul><li>A General Overview of Deep Learning</li><li>Uses of Deep Learning in Finance</li><li>Models of Deep Learning</li><li>Application of Deep Learning in Finance</li><li>What is the Future of Deep Learning in Finance?</li></ul><p><a href="https://blog.quantinsti.com/deep-learning-finance/">READ HERE</a></p><h3 id="introduction-to-deep-learning-and-neural-network-free-tutorial"><strong>Introduction To Deep Learning And Neural Network | Free Tutorial</strong></h3><ul><li>What is Deep Learning?</li><li>History of Deep Learning</li><li>Difference between Deep Learning and Machine Learning</li><li>Working of Deep Neural Network</li><li>Applications of Deep Learning</li></ul><p><a href="https://blog.quantinsti.com/introduction-deep-learning-neural-network/">READ HERE</a></p><h3 id="artificial-intelligence-and-stock-markets-here-s-what-you-didn-t-expect-free-blog"><strong>Artificial Intelligence And Stock Markets, Here's What You Didn't Expect! | Free Blog</strong></h3><p>Artificial Intelligence (or AI) is already playing a role and it is changing the markets in many ways. In this blog post, the author shares his views on the repercussions of this transformation.</p><p><a href="https://blog.quantinsti.com/artificial-intelligence-trading-future/">READ HERE</a></p><hr><!--kg-card-begin: html--><h2><strong><a name="options-trading"></a>Options Trading</strong></h2><!--kg-card-end: html--><h3 id="options-trading-strategies-in-python-basic-free-course"><strong>Options Trading Strategies In Python: Basic | Free Course</strong></h3><ul><li>Duration: 3 hours</li><li>What you’ll learn: Covered Call, Protective Put, Iron Condor, Bull Call, Bear Put</li><li>Summary: An essential course for <a href="https://quantra.quantinsti.com/course/options-trading-strategies-python-basic">beginners in Options trading</a>. It starts with basic terminology and concepts you must know to be able to trade Options. It covers the concept of moneyness, put-call parity, volatility and its types, hedging with options, and various <a href="https://quantra.quantinsti.com/course/options-trading-strategies-python-intermediate">options trading strategies</a>.</li></ul><p><a href="https://quantra.quantinsti.com/course/options-trading-strategies-python-basic">ACCESS IT HERE!</a></p><h3 id="basics-of-options-trading-explained-free-tutorial"><strong>Basics Of Options Trading Explained | Free Tutorial</strong></h3><ul><li>What is options trading?</li><li>Options trading vs. Stock trading</li><li>Options terminologies</li><li>Types of options</li><li>Options trading example</li><li>What is put-call parity in Python?</li><li>Options Greeks</li><li>Black-Scholes options pricing model</li><li>Opening an options trading account</li><li>Options trading strategies</li></ul><p><a href="https://www.quantinsti.com/articles/basics-options-trading/">READ HERE</a></p><h3 id="options-trading-free-blogs"><strong>Options Trading | Free Blogs</strong></h3><p>A series of tutorials on <a href="https://quantra.quantinsti.com/course/options-trading-strategies-python-advanced">Options Trading </a>including definitions, Options Pricing Models, Option Greeks, different <a href="https://quantra.quantinsti.com/course/quantitative-trading-strategies-models">trading strategies</a> with free downloadable codes and data such as Dispersion trading, Index Arbitrage and more.</p><p><a href="https://blog.quantinsti.com/tag/options-trading/">READ HERE</a></p><h3 id="options-trading-strategies-free-blogs"><strong>Options Trading Strategies | Free Blogs</strong></h3><ol><li><a href="https://www.quantinsti.com/articles/diagonal-spreads-options-trading-strategy-python/">Diagonal Spreads</a></li><li><a href="https://www.quantinsti.com/articles/calendar-spread-options-trading-strategy/">Calendar Spread</a></li><li><a href="https://www.quantinsti.com/articles/synthetic-long-put-strategy-python/">Synthetic Long Put</a></li><li><a href="https://www.quantinsti.com/articles/trading-options-long-combo-trading-strategy/">Long Combo</a></li><li><a href="https://www.quantinsti.com/articles/bear-call-ladder-options-trading-strategy-python/">Bear Call Ladder</a></li><li><a href="https://www.quantinsti.com/articles/collar-options-trading-strategy-python/">Collar Options</a></li><li><a href="https://www.quantinsti.com/articles/straddle-options-trading-strategy-python/">Straddle Options</a></li><li><a href="https://www.quantinsti.com/articles/jade-lizard-options-trading-strategy-python/">Jade Lizard</a></li><li><a href="https://www.quantinsti.com/articles/iron-butterfly-options-trading-strategy/">Iron Butterfly</a></li><li><a href="https://www.quantinsti.com/articles/long-strangle-option-strategy-in-python/">Long Strangle</a></li><li><a href="https://www.quantinsti.com/articles/iron-condor-options-trading-strategy/">Iron Condor</a></li><li><a href="https://www.quantinsti.com/articles/broken-wing-butterfly-options-trading-strategy-python/">Broken Wing Butterfly</a></li></ol><hr><!--kg-card-begin: html--><h2><strong><a name="data-science-trading"></a>Data Science</strong></h2><!--kg-card-end: html--><h3 id="introduction-to-data-science-free-course"><strong>Introduction To Data Science | Free Course</strong></h3><ul><li>Duration: 3 hours</li><li>What you’ll do: Work on a project for sports winning team prediction</li><li>Summary: Learn data analytics by working on an interesting project. Predict a winning team for English Premier League. Highly recommended for those who want to gain practical knowledge of <a href="https://quantra.quantinsti.com/course/introduction-to-data-science">data science</a>. Learn all important steps such as Data Remediation, Exploratory Data Analysis, Data Modelling and Communicating Results.</li></ul><p><a href="https://quantra.quantinsti.com/course/introduction-to-data-science">ACCESS IT HERE!</a></p><h3 id="data-science-in-3-minute-videos-free-playlist"><strong>Data Science in 3-Minute Videos | Free Playlist</strong></h3><p>Begin learning about the most in-demand field and skill today, data science, with our 3-minute videos that will provide you with an overview of it. You can check it out here:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/playlist?list=PLvoal9WEcFgK_V7d0zyC4SazJ5hV2msK3" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><h3 id="getting-started-with-data-science-free-blog"><strong>Getting Started With Data Science | Free Blog</strong></h3><p><strong>A Case Study On Food Delivery App</strong><br>This blog on ‘Steps in Data Science’ will walk you through a helpful framework to understand the <a href="https://quantra.quantinsti.com/course/data-and-feature-engineering-for-trading">process of data science</a>. Using a case study on a food delivery app, we will try to break down the steps to help you learn the life cycle of any data science project.</p><p><a href="https://blog.quantinsti.com/steps-data-science/">READ HERE</a></p><hr><!--kg-card-begin: html--><h2><strong><a name="quants-trading"></a>Quants</strong></h2><!--kg-card-end: html--><h3 id="quant-interview-questions-preparation-free-course"><strong>Quant Interview Questions Preparation | Free Course</strong></h3><ul><li>Duration: 5 hours</li><li>What you’ll learn: Interview Preparation and Resume Building</li><li>Summary: The primary aim of this course is to help you crack a quant interview by providing you with the right mix of <a href="https://quantra.quantinsti.com/course/quant-interview-questions-preparation">interview questions</a> to practice and enhance your knowledge and skills. Topics covered include logical reasoning, puzzles, statistics, probability, time series analysis, portfolio management, options, machine learning and Python, as well as discussion on the non-technical rounds and writing a resume.</li></ul><p><a href="https://quantra.quantinsti.com/course/quant-interview-questions-preparation">ACCESS IT HERE!</a></p><h3 id="for-beginners-in-quantitative-trading-free-playlist"><strong>For beginners in Quantitative Trading | Free Playlist</strong></h3><p>Start your career in quantitative and algorithmic trading for free! Learn to create and implement your strategies in live markets today! Catch all the videos below:</p><!--kg-card-begin: html--><iframe width="900" height="415" src="https://www.youtube.com/embed/playlist?list=PLvoal9WEcFgIJXRLQrszAnSXDdiC5Sh9W" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><h3 id="beginner-s-guide-to-statistics-and-probability-distribution-free-tutorial"><strong>Beginner's Guide to Statistics and Probability Distribution | Free Tutorial</strong></h3><ul><li>Historical Data Analysis: Dataset, Mean, Mode, Median</li><li>Probability distribution: Standard Deviation, Histogram, Normal Distribution</li><li>Correlation</li></ul><p><a href="https://blog.quantinsti.com/statistics-probability-distribution/">READ HERE</a></p><h3 id="introduction-to-quantitative-finance-free-tutorial"><strong>Introduction to Quantitative Finance | Free Tutorial</strong></h3><ul><li>What is <a href="https://www.quantinsti.com/articles/quantitative-finance/">Quantitative Finance</a>?</li><li>How is Quantitative Finance Important?</li><li>What Qualifications do you Need to Become a Quantitative Analyst?</li><li>Jobs in Quantitative Finance</li></ul><p><a href="https://www.quantinsti.com/articles/quantitative-finance/">READ HERE</a></p><h3 id="how-much-salary-does-a-quant-earn-free-blog"><strong>How Much Salary Does a Quant Earn? | Free Blog</strong></h3><ul><li>What is a Quant?</li><li>Quant Salary</li><li>The job responsibility of a Quant</li><li>Quant Funds</li><li>A candid conversation with an algorithmic trader</li></ul><p><a href="https://www.quantinsti.com/articles/quantitative-trader/">READ HERE</a></p><h3 id="upskilling-in-the-quant-era-free-blog"><strong>Upskilling In The Quant Era | Free Blog</strong></h3><p>Skills like Python programming, Financial Computing, Statistical Analysis, Quantitative aptitude among others have been in demand to be a part of it. Individuals are quickly moving to pick up these skills. And businesses are not staying behind.</p><p><a href="https://blog.quantinsti.com/must-have-trading-skills/">READ HERE</a></p><h3 id="5-ways-to-being-a-better-quant-free-blog"><strong>5 Ways To Being A Better Quant | Free Blog</strong></h3><p>There are always some qualities, tips, important facts and surprising stories that will come in handy and not everyone can access all of it at once. We bring you this list of the most practised skills and qualities you would be able to relate to with successful traders.</p><p><a href="https://blog.quantinsti.com/become-better-quant/">READ HERE</a></p><h3 id="the-unconventional-guide-to-the-best-websites-for-quants-free-resource"><strong>The Unconventional Guide To The Best Websites For Quants | Free Resource</strong></h3><ul><li>Blogs &amp; Quantitative Trading Strategies</li><li>Research Papers</li><li>Self-Paced Learning Portals</li><li><a href="https://quantra.quantinsti.com/course/getting-market-data">Market Data</a> Sources</li><li>Programming Resources</li></ul><p><a href="https://blog.quantinsti.com/unconventional-guide-best-websites-quants/">READ HERE</a></p><hr><!--kg-card-begin: html--><h2><strong><a name="forex-trading"></a>Forex</strong></h2><!--kg-card-end: html--><h3 id="forex-trading-using-python-basics-free-course"><strong>Forex Trading using Python: Basics | Free Course</strong></h3><ul><li>Duration: 1.5 hours</li><li>What you’ll learn: Momentum Trading, Performance on historical prices</li><li>Summary: This course is recommended for both beginner and expert Forex traders. Create a <a href="https://quantra.quantinsti.com/course/momentum-trading-strategies">momentum trading strategy</a> using real Forex markets data in Python. Do a backtest on the in-built platform and analyze the results. Learn about risk management in intraday trading.</li></ul><p><a href="https://quantra.quantinsti.com/course/forex-trading-python-basics">ACCESS IT HERE!</a></p><h3 id="basics-of-forex-trading-for-beginners-free-tutorial"><strong>Basics Of Forex Trading For Beginners | Free Tutorial</strong></h3><ul><li>History of Forex</li><li>Why is there a need for different currencies?</li><li>What is the Foreign Exchange Market?</li><li>What is Forex Trading or FOREX Trading?</li><li>Terminologies used in <a href="https://quantra.quantinsti.com/course/forex-trading-python-basics">Forex Trading</a></li><li>How does Forex Trading work?</li><li>How to calculate profit/loss in Forex Trading?</li><li>Example of Forex Trading</li></ul><p><a href="https://blog.quantinsti.com/basics-forex-trading-beginners/">READ HERE</a></p><h3 id="algorithmic-trading-in-fx-markets-by-dr-alexis-stenfors-free-recording"><strong>Algorithmic Trading In FX Markets By Dr. Alexis Stenfors | Free Recording</strong></h3><p>The turnover in the global FX market is almost ten times larger than in all <a href="https://quantra.quantinsti.com/course/stock-market-basics">stock markets</a> combined. However, surprisingly little is known about HFT and algorithmic trading in this space. This webinar will provide insights into some of the unique aspects of this fast-growing market. Be sure to check it out here:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/WExt8o0s0hY?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2><strong><a name="automated-trading"></a>Automated Trading</strong></h2><!--kg-card-end: html--><h3 id="automated-trading-with-ibridgepy-using-interactive-brokers-platform-free-course"><strong>Automated Trading with IBridgePy using Interactive Brokers Platform | Free Course</strong></h3><ul><li>Duration: 3.5 hours</li><li>What you’ll learn: <a href="https://quantra.quantinsti.com/course/Automated-Trading-IBridgePY-Interactive-Brokers-Platform">IBridgePy</a> API, Installations, Order &amp; Portfolio Management</li><li>Summary: Offered by Interactive Brokers, take your first step to automate and execute trading strategies in Python. It covers all essential steps from fetching data to sending orders using a free demo account on Interactive Brokers trading platform. Start automated trading today!</li></ul><p><a href="https://quantra.quantinsti.com/course/Automated-Trading-IBridgePY-Interactive-Brokers-Platform">ACCESS IT HERE!</a></p><h3 id="automated-trading-systems-free-tutorial"><strong>Automated Trading Systems | Free Tutorial</strong></h3><ul><li>Traditional Architecture</li><li>Limitations of traditional architecture</li><li>The New System architecture of the Automated Trading System</li><li>The emergence of protocols for <a href="https://www.quantinsti.com/articles/automated-trading-system/">automated trading systems</a></li><li>The emergence of low latency architectures</li><li>Levels of sophistication</li><li>Build Your Own Automated Trading Systems</li></ul><p><a href="https://www.quantinsti.com/articles/automated-trading-system/">READ HERE</a></p><h3 id="what-is-backtesting-a-trading-strategy-free-tutorial"><strong>What Is Backtesting A Trading Strategy? | Free Tutorial</strong></h3><ul><li>Automated backtesting and Manual Backtesting</li><li>Key Decisions for Backtesting Trading Strategy</li><li>Typical Backtesting Parameters to Evaluate a Trading System</li><li>Process of Backtesting</li><li>Platforms Used for Backtesting</li><li>Be Aware of Bias</li></ul><p><a href="https://www.quantinsti.com/articles/backtesting-trading/">READ HERE</a></p><h3 id="blueshift-free-backtesting-platform"><strong>Blueshift | Free Backtesting Platform</strong></h3><p>Blueshift helps you turn your ideas into trading strategies. You can research your ideas. backtest them, and take your strategies live with a broker of your choice. It is a fast, flexible and reliable platform to research and trade systematic investment strategies in Python. It is asset-class. instruments and style agnostic - we support multiple asset classes and instruments like FX, Equities, Futures. You can learn all about it in this video:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/DegANUaZwOE?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><p><a href="https://blueshift.quantinsti.com/">ACCESS IT HERE!</a></p><h3 id="short-selling-by-laurent-bernut-free-recording"><strong>Short Selling by Laurent Bernut | Free Recording</strong></h3><p>If the markets are failing, can you profit from them? Learn when to sell your stocks and also when to exit the position during a market fall or correction. Learn from traders with decades of market experience to create various <a href="https://quantra.quantinsti.com/course/short-selling-in-trading">trading strategies using short selling</a> approach. Watch the complete recording here:</p><!--kg-card-begin: html--><iframe width="900" height="500" src="https://www.youtube.com/embed/NKp8YsTn9UA?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2><strong><a name="additional-resources"></a>Additional Resources</strong></h2><!--kg-card-end: html--><p>The following are some additional resources that you will find helpful:</p><ul><li><strong><a href="https://quantra.quantinsti.com/courses?is_paid=0">All Free courses on Algorithmic and Quantitative Trading</a></strong></li><li><strong><a href="https://www.youtube.com/playlist?list=PLD7IrLyN7uvKmhJQFJ4I6Rg6PDyKI4_9q">100+ hours of Webinar Recordings and self-learning videos</a></strong></li><li><a href="https://www.slideshare.net/QuantInsti/presentations">FREE access| Slide decks and presentations of 50+ webinars</a></li></ul><p>Moreover, <a href="https://quantra.quantinsti.com/courses">algo trading courses</a> offer valuable insights into trading strategies, helping learners enhance their skills in implementing effective algorithms.</p><h3 id="success-stories"><strong>Success Stories</strong></h3><p>Get Inspired. Read about entrepreneurs, traders, developers, analysts from around the globe, who come from different walks of life with varied experiences. Learn how they changed their lives by gaining the must-have skills sets and are today <a href="https://quantra.quantinsti.com/course/getting-started-with-algorithmic-trading">established in the domain of Algorithmic Trading</a> and Quantitative trading. This a series of their stories.</p><p>These stories offer valuable insights for those starting with <a href="https://quantra.quantinsti.com/learning-track/algorithmic-trading-beginners">algo trading for beginners</a>, showcasing the transformative power of acquiring the right knowledge and applying it effectively. They demonstrate how diverse backgrounds can lead to success in algorithmic trading with the right mindset and tools.</p><p><a href="https://blog.quantinsti.com/tag/success-stories/"><strong>Access them all here!</strong></a></p><h3 id="all-blogs-related-to-algorithmic-trading"><strong>All blogs related to Algorithmic Trading</strong></h3><p>Check out all our general and <a href="https://blog.quantinsti.com/unconventional-guide-best-websites-quants/">quant blogs</a> at absolutely zero cost and get on your learning objectives and goals. Our blogs are highly sought after and shared by our readers from across the globe. Categories covered are as follows:</p><h4 id="career-growth"><strong><strong><strong>Career Growth</strong></strong></strong></h4><ul><li><a href="https://blog.quantinsti.com/tag/industry/">Industry</a></li><li><a href="https://blog.quantinsti.com/tag/jobs-skills/">Jobs &amp; Skills</a></li><li><a href="https://blog.quantinsti.com/tag/trading-desk-setup/">Trading Desk Setup</a></li><li><a href="https://blog.quantinsti.com/tag/success-stories/">Success Stories</a></li><li><a href="https://blog.quantinsti.com/tag/epat-trading-projects/">EPAT Trading Projects</a></li></ul><h4 id="tutorials"><strong><strong><strong>Tutorials</strong></strong></strong></h4><ul><li><a href="https://blog.quantinsti.com/tag/automated-trading/">Automated Trading</a></li><li>Excel &amp; R For Trading</li><li><a href="https://blog.quantinsti.com/tag/forex-crypto-trading/">Forex &amp; Crypto Trading</a></li><li><a href="https://blog.quantinsti.com/tag/machine-learning/">Machine Learning</a></li><li><a href="https://blog.quantinsti.com/tag/mathematics-econometrics/">Maths and Econometrics</a></li><li><a href="https://blog.quantinsti.com/tag/mean-reversion-statistical-arbitrage/">Mean Reversion &amp; Statistical Arbitrage</a></li><li><a href="https://blog.quantinsti.com/tag/momentum-trading/">Momentum Trading</a></li><li><a href="https://blog.quantinsti.com/tag/more-trading-strategies/">More Trading Strategies</a></li><li><a href="https://blog.quantinsti.com/tag/options-trading/">Options Trading</a></li><li><a href="https://blog.quantinsti.com/tag/portfolio-risk-management/">Portfolio &amp; Risk Management</a></li><li><a href="https://blog.quantinsti.com/tag/python-for-trading/">Python For Trading</a></li><li><a href="https://blog.quantinsti.com/tag/sentiment-trading/">Sentiment Trading</a></li><li><a href="https://blog.quantinsti.com/tag/technical-analysis/">Technical Indicators</a></li><li><a href="https://blog.quantinsti.com/tag/webinars/">Webinars</a></li></ul><p>You can also access them all <a href="https://blog.quantinsti.com/"><strong>here!</strong></a></p><hr><!--kg-card-begin: html--><h2 id="self-study-or-structured-programme">Should you learn algo trading on your own or join a structured programme like EPAT?</h2>
+<p>Both routes work, and many people use both: free resources are the best way to test your interest and build the basics at your own pace, while a structured, practitioner-taught programme such as the Executive Programme in Algorithmic Trading (EPAT) gives you a complete path, feedback on your work and support in taking strategies live. The right choice depends on how far you want to go, how much time you have and how much guidance you want along the way.</p>
+<h3>What free resources do well</h3>
+<ul>
+<li>They let you start today, at no cost, and find out whether systematic trading suits you.</li>
+<li>They cover the building blocks well: Python, statistics, single strategies and backtesting.</li>
+<li>You choose the pace and the topics, which works well if you already know what you need.</li>
+</ul>
+<h3>Where self-learners often get stuck</h3>
+<ul>
+<li><strong>No feedback:</strong> nobody checks your code, your assumptions or your backtest, so mistakes such as look-ahead bias or ignored costs can go unnoticed.</li>
+<li><strong>Gaps in the order:</strong> it is easy to jump to machine learning before the statistics and testing basics are in place.</li>
+<li><strong>Going live:</strong> broker APIs, order handling, monitoring and what to do when a live strategy drifts from its backtest are rarely covered in one place.</li>
+<li><strong>Risk management:</strong> position sizing and loss limits are often learned the expensive way.</li>
+</ul>
+<h3>What a structured programme adds</h3>
+<p>EPAT is a six-month online programme with more than 120 hours of live weekend lectures by market practitioners. It takes you from statistics and Python backtesting to strategies across equities, futures and options, portfolio construction and risk, machine learning and AI, and connecting to broker APIs, with faculty support, an optional capstone project and placement support through its career services. It is built for every starting point, from manual traders and engineers to fund professionals and traders already running algos.</p>
+<p>A practical way to decide: work through the first three steps of the free learning path above. If you enjoy it and want to go further with a clear structure and expert feedback, <a href="https://www.quantinsti.com/epat">explore EPAT</a> and speak to a counsellor about where you are starting from.</p><!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<section class="faq-accordion" aria-label="Frequently Asked Questions">
+<details><summary>How do I learn algo trading and where should I start?</summary><div class="faq-content"><p>Start with Python, then basic statistics, then one simple rule-based strategy that you backtest with costs and paper trade before going live with small capital. Every step can be done with free resources, such as Quantra's free Python for Trading: Basic course and the free guides in this list.</p></div></details>
+<details><summary>Should I do EPAT or learn algo trading on my own with free resources?</summary><div class="faq-content"><p>Both routes work: free resources are a good way to test your interest and learn the basics at your own pace, while EPAT adds a complete practitioner-taught path, feedback on your work, live deployment and placement support. Many learners start with free resources and move to a structured programme when they want to go further.</p></div></details>
+<details><summary>Can I learn algorithmic trading for free?</summary><div class="faq-content"><p>Yes. You can learn Python, statistics, backtesting and paper trading with free books, blogs, videos and courses, including the resources compiled on this page. What free resources cannot give you is personal feedback, so test everything carefully before risking capital.</p></div></details>
+<details><summary>Which free course should I take first for algo trading?</summary><div class="faq-content"><p>If you are new to coding, take Quantra's free Python for Trading: Basic course first. If you are also new to the markets, the free Stock Market Basics course is a good starting point.</p></div></details>
+<style>
+  .faq-accordion {
+    margin: 16px 0;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  .faq-accordion h2 {
+    margin: 0 0 12px;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .faq-accordion details {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    margin: 10px 0;
+    overflow: hidden;
+  }
+
+  .faq-accordion summary {
+    cursor: pointer;
+    padding: 14px 16px;
+    font-weight: 700;
+    list-style: none;
+    outline: none;
+  }
+
+  /* Remove default marker (Chrome/Safari) */
+  .faq-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Custom chevron */
+  .faq-accordion summary::after {
+    content: "▾";
+    float: right;
+    transition: transform 160ms ease;
+    font-weight: 700;
+  }
+
+  .faq-accordion details[open] summary::after {
+    transform: rotate(180deg);
+  }
+
+  .faq-content {
+    padding: 0 16px 14px;
+    color: #111827;
+  }
+
+  .faq-content p {
+    margin: 10px 0 0;
+    line-height: 1.6;
+  }
+
+  .faq-content ul {
+    margin: 10px 0 0 18px;
+  }
+
+  .faq-content li {
+    margin: 6px 0;
+    line-height: 1.55;
+  }
+
+  /* Optional hover/focus polish */
+  .faq-accordion summary:focus-visible {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+    border-radius: 12px;
+  }
+</style>
+</section>
+<!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2 id="conclusion">Conclusion</h2>
+<p>Free resources can take you a long way in algorithmic trading, as long as you use them in the right order and practise as you go. Start with the learning path at the top of this page, keep each step small and test every idea before you put money behind it.</p><!--kg-card-end: html--><p>We hope you enjoyed reading this article as much as we had making it. We would really appreciate your inputs and comments. If you liked it, don’t forget to share this blog on your Social Media handles. It might be really helpful to someone.</p><!--kg-card-begin: html--><p><em><small>Disclaimer: All data and information provided in this article are for informational purposes only. QuantInsti<sup>&reg;</sup> makes no representations as to accuracy, completeness, currentness, suitability, or validity of any information in this article and will not be liable for any errors, omissions, or delays in this information or any losses, injuries, or damages arising from its display or use. All information is provided on an as-is basis.</small></em></p><!--kg-card-end: html-->]]></content:encoded></item>
+<item><title><![CDATA[EPAT, Quantra or both! What should you take up and Why?]]></title><description><![CDATA[Explore the wide range of courses offered by QuantInsti with this comprehensive article. Get to know how we have segregated the learning process between EPAT and Quantra.]]></description><link>https://blog.quantinsti.com/epat-quantra/</link><guid isPermaLink="false">6afef50c010fe138cc4e2f95</guid><category><![CDATA[Industry]]></category><dc:creator><![CDATA[QuantInsti]]></dc:creator><pubDate>Thu, 19 Nov 2026 13:33:36 GMT</pubDate><content:encoded><![CDATA[<!--kg-card-begin: html--><div style="border-left:4px solid #92c94a;background:#f6fbef;padding:14px 18px;margin:0 0 20px;"><p><strong>EPAT or Quantra: what is the difference?</strong> Both are from QuantInsti. Quantra is QuantInsti's self-paced e-learning platform, with short courses and learning tracks on specific trading topics that you take at your own pace. EPAT (Executive Programme in Algorithmic Trading) is a six-month, live online programme with 120+ hours of lectures from 20+ faculty, plus career support. Choose Quantra to learn individual topics at your own pace, and EPAT for a complete, structured path. Many learners use both.</p></div><!--kg-card-end: html--><p>Providing a wide range of courses, QuantInsti understands that you need to know what the EPAT and Quantra courses offer and how they differ.</p><p>While trying to find the best course for yourself, there can be several questions such as the benefits of doing a particular course, placement-related queries, the type of learning platform and so on.</p><p>With this table below, we have covered the distinguishing features of each programme. You can go through the features mentioned in the table and find out which programme suits you best.</p><!--kg-card-begin: html--><table>
+<tbody>
+<tr>
+<td>
+<p><strong>Course Features</strong></p>
+</td>
+<td>
+<p><strong>EPAT</strong></p>
+</td>
+<td>
+<p><strong>Quantra</strong></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Course duration</p>
+</td>
+<td>
+<p>6 months</p>
+</td>
+<td>
+<p>Each course has its own duration</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Study at own pace</p>
+</td>
+<td>
+<p>No</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Type of learning</p>
+</td>
+<td>
+<p>Live online lectures (recordings available)</p>
+</td>
+<td>
+<p>Self study</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Pedagogy</p>
+</td>
+<td>
+<p>A structured course of 6 months</p>
+</td>
+<td>
+<p>Interactive &amp; Engaging Courses</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Can you opt for specific topics?</p>
+</td>
+<td>
+<p>No</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Faculty/authors</p>
+</td>
+<td>
+<p>20+ faculty members</p>
+</td>
+<td>
+<p>Practitioners and partner institutions</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Live lectures</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>No</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Lecture recording availability</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>Not Applicable</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Verified certification</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Faculty Live interaction</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>No</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Career assistance</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>Available with <a href="https://quantra.quantinsti.com/all-courses-bundle" target="_blank">All Courses Bundle</a></p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Lifelong community support</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td>Email/voice query resolution from SMEs</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td>Tutorial sessions or Practice Modules</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+<tr>
+<td>Dedicated support manager (in regular touch with the participant)</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>No</p>
+</td>
+</tr>
+<tr>
+<td>Alumni engagement</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>No</p>
+</td>
+</tr>
+<tr>
+<td>Lifelong alumni placement assistance</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>No</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Mentored Project work</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+<td>
+<p>No</p>
+</td>
+</tr>
+<tr>
+<td>
+<p>Self-Paced Capstone Projects</p>
+</td>
+<td>
+<p>No</p>
+</td>
+<td>
+<p>Yes</p>
+</td>
+</tr>
+</tbody>
+</table><!--kg-card-end: html--><p>Now, as you have gone through a basic introduction to EPAT and Quantra with the distinguishing table, we can dive deep into each programme.</p><h2 id="what-is-epat">What is EPAT?</h2><p>Executive Programme in Algorithmic Trading (EPAT®) helps the students in a stepwise manner, as follows:</p><ul><li>Learning</li><li>Automating</li><li>Trading</li></ul><p>Moreover, it is a six-months’ online part-time course in which you get access to the following modules:</p><figure class="kg-card kg-image-card kg-width-full"><img src="https://d1rwhvwstyk9gu.cloudfront.net/2023/06/Modules-epat.png" class="kg-image" alt="EPAT Modules"></figure><p>Afterwards, an exam is held, which is to help you showcase your competence in the algorithmic trading field.</p><hr><h2 id="what-is-quantra">What is Quantra?</h2><p>Quantra is QuantInsti's self-paced learning platform that offers courses and resources in the field of <a href="https://www.quantinsti.com/articles/quantitative-finance/">quantitative finance</a> and algorithmic trading. It provides a range of self-paced courses, tools, and materials on a wide range of topics such as <a href="https://quantra.quantinsti.com/course/quantitative-trading-strategies-models">quant strategies</a>, data analysis, <a href="https://quantra.quantinsti.com/glossary/How-to-Backtest-an-Options-Trading-Strategy">options backtesting</a>, machine learning, factor investing, and portfolio management. View <a href="https://quantra.quantinsti.com/courses">Courses of trading</a>.</p><h3 id="what-are-learning-tracks">What are learning tracks?</h3><p>Quantra provides the Learning Tracks with various courses under each track. Once you go to the page, you get to select your learning goal based on which you are suggested the learning track with relevant courses for you.</p><p>For those who want to learn <a href="https://quantra.quantinsti.com/learning-track/guide-quantitative-trading-beginners">quant trading</a>, these learning tracks offer a structured path to help you build the essential skills and strategies required for success in quantitative trading.</p><p>Below you can see how to navigate to find the best suited learning track for yourself based on your learning goal:</p><figure class="kg-card kg-image-card kg-width-full"><img src="https://d1rwhvwstyk9gu.cloudfront.net/2023/06/LT.gif" class="kg-image" alt="Learning Track"></figure><p>Also, you can paper trade/live trade with Quantra.</p><figure class="kg-card kg-image-card kg-width-full kg-card-hascaption"><img src="https://d1rwhvwstyk9gu.cloudfront.net/2023/06/Live-trading.gif" class="kg-image"><figcaption>Live Trading</figcaption></figure><!--kg-card-begin: html--><a class="new-cta-wrapper ga-four-click” data-elementtype=" inline cta" href="https://quantra.quantinsti.com/courses" data-elementtype="inline cta" data-elementtext="Explore the Algo Trading Courses">
+    <div class="grid-100 custom-grid-wrapper green-cta-wrapper">
+        <div class="mobile-grid-100 tablet-grid-70 grid-70">
+            <p class="cta-main-head">Explore the Algo Trading Courses</p>
+            <p class="cta-sub-head">Now with Live Trading Integration</p>
+        </div>
+        <div class="mobile-grid-100 tablet-grid-30 grid-30 cta-btn-wrapper">
+            <div class="cta-btn-div green-cta-div">Explore now</div>
+        </div>
+    </div>
+</a><!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2 id="is-a-quantra-course-worth-it">Is a Quantra course worth it?</h2><p>It is worth it if you want to learn a specific trading topic hands-on and at your own pace. Each Quantra course focuses on one area, such as a strategy type, machine learning or options, and you practise with hands-on exercises as you learn.</p><p>The easiest way to judge is to try one first. Quantra has free courses, such as <a href="https://quantra.quantinsti.com/course/python-trading-basic">Python for Trading: Basic</a>, so you can see whether the format suits you before you pay for anything. More than 270,000 learners have signed up on the platform. If you want a complete, structured path with live faculty rather than individual topics, EPAT is the better fit, as explained below.</p><!--kg-card-end: html--><hr><h2 id="should-you-choose-epat-or-quantra">Should you choose EPAT or Quantra?</h2><p>Both EPAT and Quantra complement each other and provide you with significant benefits. As a beginner, you can opt for the beginner’s courses under learning tracks on Quantra such as Algorithmic Trading for Everyone and then move to EPAT.</p><p>EPAT is meant for anyone and everyone looking for quantitative trading and automating their trading strategies for a contemporary trading journey. You can enrol in EPAT and get the tutorial sessions as a beginner along with the primers to help you out in beginning your journey.</p><p>With Quantra, you might have never coded before or never created any trading strategy and you can start from scratch with the basic courses and move on to the advanced ones.</p><p>Because of the learning curve, we recommend that you commit to learning and practice regularly on the hands-on learning exercises given in the course. With various authors such as Dr Ernest P. Chan, Laurent Bernut, NSE Academy, FXCM, Dr Thomas Starke and others, Quantra ensures knowledge from the experts.</p><h3 id="which-one-is-best-for-you">Which one is best for you?</h3><p>Since both EPAT and Quantra offer you “thorough knowledge imparting” courses with all the important concepts covered, we would like to help you decide what suits you the most. Depending on various factors, we have listed down these points and they are as follows:</p><p>Opt for EPAT if:</p><ul><li>You want a comprehensive training of 6 months</li><li>You want to gain maximum exposure and knowledge</li><li>You require support post completion of the course for implementation in your own practice</li><li>You want to remain in touch with our experts for getting the answer to any queries post lectures and if you need ongoing support through a dedicated support manager during the programme</li><li>You prefer interacting with the faculty for gaining a better understanding of the concepts</li><li>You want career support, including access to the career cell's network of 300+ hiring partners</li></ul><p>Opt for Quantra if:</p><ul><li>You are looking for a specialisation in the trading domain such as Machine learning implementation in the financial market and Natural Language Processing and its implementation</li><li>You do not want to be bound by time and wish to complete the course at your own pace</li><li>You wish to practise Python and its applications in trading</li><li>You want your trading strategies to be automated and implemented on the trading platform</li><li>You understand the financial markets at least on the basic level</li><li>You prefer self-study</li></ul><h3 id="what-is-unique-about-epat">What is unique about EPAT?</h3><p>The EPAT programme is exclusively designed to make sure that the most important topics to become an algorithmic trader are covered for the students over 6 months. Each topic covered under EPAT programme provides you with the required knowledge step by step for helping you automate your trading strategies.</p><p>Now, to discuss the unique points in EPAT, we have a list ready for you here which goes as follows:</p><ul><li>Dedicated support manager and lifelong support/learning</li><li>Career cell</li><li>Live Lectures</li><li>Alumni Community</li><li>Guest lectures exclusive</li><li>Industry recognitions</li><li>Platform to learn from experience of practitioners</li></ul><h3 id="what-is-unique-about-quantra">What is unique about Quantra?</h3><p>The Quantra courses are exclusively designed with the learning tracks specific to your requirements. Each learning track consists of courses meant for you to learn the concept from basic to advanced levels. This way, you get a set of courses provided under each broad concept.</p><p>For instance, the Learning Track known as <a href="https://quantra.quantinsti.com/learning-track/algorithmic-trading-beginners">Algorithmic Trading for Beginners</a> consists of the courses which need to be finished step by step for a combination of knowledge regarding the concept. The suggested courses begin from the foundation level to proceed to the beginner and finally intermediate level.</p><p>Learn more about the Quantra courses and the learning experience with the same in this video.</p><!--kg-card-begin: html--><iframe width="900" height="415" class="lazyload" data-src="https://www.youtube.com/embed/E6waVks18s0?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><p>Watch this lockdown story of an EPATian as well as an avid student of Quantra courses, Kevin Gaughan, from New York and find out about his experience:</p><!--kg-card-begin: html--><iframe width="900" height="415" class="lazyload" data-src="https://www.youtube.com/embed/aTqXuvjP5A0?rel=0" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><!--kg-card-end: html--><hr><!--kg-card-begin: html--><h2 id="faqs-epat-and-quantra">FAQs on EPAT and Quantra</h2><h3>What is Quantra?</h3><p>Quantra is QuantInsti's self-paced e-learning platform for algorithmic and quantitative trading. It offers short courses and learning tracks on specific topics, such as trading strategies, machine learning and options, which you take at your own pace.</p><h3>Is a Quantra course worth it?</h3><p>It is worth it if you want to learn a specific trading topic hands-on and at your own pace. Quantra has free courses, such as Python for Trading: Basic, so you can try the format before paying for a course.</p><h3>Should I choose EPAT or Quantra courses?</h3><p>Choose Quantra to learn individual topics at your own pace. Choose EPAT, the six-month live programme with 120+ hours of lectures, 20+ faculty and career support, if you want a complete, structured path. Many learners start with Quantra and move to EPAT, or use both.</p><!--kg-card-end: html--><hr><h2 id="conclusion">Conclusion</h2><p>With all the courses available at QuantInsti, in this blog, we aimed to provide you with a brief overview of what EPAT and Quantra programmes offer and how they are beneficial for you. In their own contexts, and with their specialisations, both the programmes are specially designed for helping students learn to automate their trading.</p><p>Since our students range from beginners to professional traders, we have segregated the programmes, that is, EPAT is meant for traders looking for a quantitative view and automating their trading strategies.</p><p>On the other hand, Quantra’s courses are designed with the Learning Tracks suited best for all depending on the kind of pace you want to pick. For beginners, there are courses which will give a detailed knowledge of the topic, and if you are a professional, you can skip the beginner’s courses and learn from the advanced set even in the same learning tracks. Quantra’s courses will give you the benefit of learning at your own pace with interactive features.</p><p>If you wish to learn more about algorithmic trading, do explore the <a href="https://www.quantinsti.com/epat">algo trading course</a>. This course will cover all your algorithmic trading related topics in a comprehensive way. You will be enrolled in the programme for a period of 6 months. The EPAT programme will help you grow in the field of algorithmic trading and quantitative trading with the help of practitioner faculty and vast topics covered.</p><!--kg-card-begin: html--><small><em>Note: The original post was updated in November 2026 for accuracy and recentness.</em></small><!--kg-card-end: html--><!--kg-card-begin: html--><p><em><small>Disclaimer: All data and information provided in this article are for informational purposes only. QuantInsti<sup>®</sup> makes no representations as to accuracy, completeness, currentness, suitability, or validity of any information in this article and will not be liable for any errors, omissions, or delays in this information or any losses, injuries, or damages arising from its display or use. All information is provided on an as-is basis.</small></em></p><!--kg-card-end: html-->]]></content:encoded></item></channel></rss>

@@ -109,3 +109,51 @@ def test_corrupt_previous_file_does_not_break_run(config, interests, tmp_path, n
     (tmp_path / "2026-12-01.json").write_text("{not json", encoding="utf-8")
     day = do_run(config, interests, tmp_path, no_sleep)
     assert day.sections.dev_news
+
+
+def test_quant_section_is_filled_and_does_not_leak_into_other_sections(
+    config, interests, tmp_path, no_sleep
+):
+    day = do_run(config, interests, tmp_path, no_sleep)
+    quant = day.sections.quant
+    assert quant and all(i.category == "quant" for i in quant)
+    assert {i.source for i in quant} >= {"arxiv_quant", "github_quant"}
+    assert any(i.source.startswith("rss:quant") for i in quant)
+    others = [
+        *day.sections.dev_news,
+        *day.sections.ai_news,
+        *day.sections.repos,
+        *day.sections.papers,
+    ]
+    assert not {i.id for i in quant} & {i.id for i in others}
+    assert all(i.category != "quant" for i in others)
+
+
+def test_quant_items_do_not_repeat_the_next_day(config, interests, tmp_path, no_sleep):
+    first = do_run(config, interests, tmp_path, no_sleep)
+    storage.write_day(tmp_path, first)
+    second = do_run(config, interests, tmp_path, no_sleep, now=NOW + timedelta(days=1))
+    repeated = {i.id for i in first.sections.quant} & {i.id for i in second.sections.quant}
+    assert not repeated
+
+
+def test_quant_source_failing_leaves_the_rest_intact(config, interests, tmp_path, no_sleep):
+    day = do_run(
+        config, interests, tmp_path, no_sleep, fail={"quantocracy.com", "rss.arxiv.org/atom/q-fin"}
+    )
+    assert day.sources["rss:quantocracy"].status == "failed"
+    assert day.sources["arxiv_quant"].status == "failed"
+    assert (
+        day.sections.papers and day.sections.repos and day.sections.quant
+    )  # còn repo quant, blog khác
+
+
+def test_day_file_without_quant_section_is_still_valid(config, interests, tmp_path, no_sleep):
+    """Tương thích ngược: file ngày cũ (trước mục Quant) không có `sections.quant` vẫn hợp lệ."""
+    day = do_run(config, interests, tmp_path, no_sleep)
+    payload = json.loads(day.model_dump_json())
+    del payload["sections"]["quant"]
+    assert DailyData.model_validate(payload).sections.quant == []
+    storage._validate(
+        payload, "daily.schema.json"
+    )  # schema nghiêm ngặt vẫn chấp nhận file không có `quant`

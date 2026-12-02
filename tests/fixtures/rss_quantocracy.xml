@@ -1,0 +1,290 @@
+<?xml version="1.0"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Quantocracy, Author at Quantocracy</title>
+	<atom:link href="https://quantocracy.com/author/quantadmin/feed/" rel="self" type="application/rss+xml" />
+	<link>https://quantocracy.com/author/quantadmin/</link>
+	<description>Quant Blog Mashup</description>
+	<lastBuildDate>Tue, 01 Dec 2026 06:15:06 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	
+	<item>
+		<title>Recent Quant Links from Quantocracy as of 11/30/2026</title>
+		<link>https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11302026/</link>
+		
+		<dc:creator><![CDATA[Quantocracy]]></dc:creator>
+		<pubDate>Tue, 01 Dec 2026 06:15:06 +0000</pubDate>
+				<category><![CDATA[Daily Wraps]]></category>
+		<guid isPermaLink="false">https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11302026/</guid>
+
+					<description><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Monday, 11/30/2026. To see our most recent links, visit the Quant Mashup. Read on readers! Capital Market Assumptions: Estimating Bitcoin Forward 10-year Return [Portfolio Optimizer] Few analysts attempt to formulate a 10-year forecast for Bitcoin because the crypto asset has only a short [&#8230;]</p>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11302026/">Recent Quant Links from Quantocracy as of 11/30/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Monday, 11/30/2026. To see our most recent links, visit the <a href="https://quantocracy.com/">Quant Mashup</a>. Read on readers!</p>
+<div id="qo-mashup">
+<ul>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://portfoliooptimizer.io/blog/capital-market-assumptions-estimating-bitcoin-forward-10-year-return/" target="_blank">Capital Market Assumptions: Estimating Bitcoin Forward 10-year Return [Portfolio Optimizer]</a></p>
+<div class="qo-description">Few analysts attempt to formulate a 10-year forecast for Bitcoin because the crypto asset has only a short history of useful data to model, regulation is still evolving, and institutional products have been widely available for only a few years1. Yet, for the first time, J.P. Morgan put a range on [future] Bitcoin returns2 in their 2027 longterm capital market assumptions, with a projected</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://quanterlab.com/research/four-ways-to-size-a-thirty-stock-factor-portfolio-tested-on-price-to-sales-and" target="_blank">Four ways to size a thirty-stock factor portfolio, tested on price to sales and cash-flow yield [Quanter Lab]</a></p>
+<div class="qo-description">Finance research has produced hundreds of measures said to predict stock returns, and its critics call the long list the factor zoo. Kenneth French&#039;s library publishes the returns of portfolios sorted on some of the best known of them. We took the simplest way a private investor can use one of these measures, buying a handful of the stocks it ranks first with the same money in each, and built</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://alphaarchitect.com/household-biases-stock-prices/" target="_blank">Noise Traders Matter! How Household Biases Show Up in Stock Prices [Alpha Architect]</a></p>
+<div class="qo-description">Heres the skeptics argument about household biases. The investors most likely to make behavioral mistakes are households. Households are a small part of the stock market. So their mistakes cant matter much for prices. Slam dunk, right? Not so fast. Five academics test this idea in Norway, where researchers can see who owns every listed stock. Their verdict: households, and biased</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://nikolai-alexander.com/research/shorting-leveraged-etfs.html" target="_blank">Shorting leveraged ETFs: the decay is built in, so how often does the short still go against you? [Nikolai Alexander]</a></p>
+<div class="qo-description">Leveraged and inverse ETFs lose value by design. They reset their leverage every day, and in a market that moves up and down, this daily reset eats into the fund. Funds that hold futures, like UVXY, also pay to roll their contracts. That is why they fall most of the time and rise mainly in corrections and crashes, often very quickly. SQQQ, the triple-inverse Nasdaq-100 fund, lost 52% a year on</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://yuratrading.com/blogs/quasimodo-reversal-h4" target="_blank">Quasimodo Pattern Backtest: 30 Trades in 3 Years of FX [YuRa Trading]</a></p>
+<div class="qo-description">The Quasimodo (QM) reversal waits for a failed new high, a break of structure, then a retrace to the old shoulder. We ran a published version on the 4-hour charts of EUR/USD, GBP/USD and USD/JPY for 2019 to 2021, before writing any code for a robot. 152 patterns, 30 trades, and an average of +1.62 pips before costs against 2.17 pips of cost. Short answer Does the Quasimodo (QM) reversal pattern</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://jherekhealy.github.io/blog/post/linear_total_variance_butterfly_arbitrage/" target="_blank">Linear total variance interpolation can create butterfly arbitrage [Jherek Healy]</a></p>
+<div class="qo-description">Interpolating in time is the first thing you need to do once you have a volatility surface with several expiries. The standard choice is linear interpolation in total variance w=2Tw=2T along fixed forward log-moneyness y=ln(K/F)y=ln(K/F), also known as flat forward variance. It is simple, and it guarantees that there is no calendar spread arbitrage, provided the total variance is increasing</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11302026/">Recent Quant Links from Quantocracy as of 11/30/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Recent Quant Links from Quantocracy as of 11/28/2026</title>
+		<link>https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11282026/</link>
+		
+		<dc:creator><![CDATA[Quantocracy]]></dc:creator>
+		<pubDate>Sun, 29 Nov 2026 06:15:06 +0000</pubDate>
+				<category><![CDATA[Daily Wraps]]></category>
+		<guid isPermaLink="false">https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11282026/</guid>
+
+					<description><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Saturday, 11/28/2026. To see our most recent links, visit the Quant Mashup. Read on readers! Introducing True Backtesting [Investment Idiocy] How should you backtest a new trading strategy idea? Yeah, yeah. I hear you say. I know how to do this. I&#039;ve read [&#8230;]</p>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11282026/">Recent Quant Links from Quantocracy as of 11/28/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Saturday, 11/28/2026. To see our most recent links, visit the <a href="https://quantocracy.com/">Quant Mashup</a>. Read on readers!</p>
+<div id="qo-mashup">
+<ul>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://qoppac.blogspot.com/2026/11/introducing-true-backtesting.html" target="_blank">Introducing True Backtesting [Investment Idiocy]</a></p>
+<div class="qo-description">How should you backtest a new trading strategy idea? Yeah, yeah. I hear you say. I know how to do this. I&#039;ve read all your books mate. Twice. And everything on the blog. I need to use data that doesn&#039;t look forward. I need to avoid survivorship bias. I should use a backward looking expanding or rolling window. I need to use robust fitting methods, like those you have elucidated in recent</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://quantifiableedges.com/extraordinarily-strong-and-persistent-selling-suggests-possible-washout-and-intermediate-term-rally/" target="_blank">Strong and Persistent Selling Suggests Possible Washout and Intermediate-Term Rally [Quantifiable Edges]</a></p>
+<div class="qo-description">The following study appeared in the Thanksgiving night gold subscriber letter. (Our Black Friday weekend sale is currently active  and it is the 1st sale we have had since Black Friday 2025!) The persistency of the selling lately has been exceptional. Over the last 2 weeks (through Wednesday the 25th) there has only been 1 day where the SPX managed to close higher. During the 60s and 70s</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://fx2owl.com/research/intramonth-momentum-six-days" target="_blank">Six days a month: does momentum really make its money in one week? [Fx2Owl]</a></p>
+<div class="qo-description">Momentum is one of the most studied ideas in investing. Shares that rose most over the past year tend to keep rising for a while, and the ones that fell most tend to keep falling. Big funds run billions on it, and it is not supposed to care what day of the month it is. So a paper from this spring made people sit up. It says most of momentum&#039;s money is earned on six particular trading days,</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://alphaarchitect.com/insider-trading-signals/" target="_blank">When Insider Trading Signals Reach You, the Alpha is Already Gone [Alpha Architect]</a></p>
+<div class="qo-description">Sixty years of academic literature agrees: legal insider trading carries information. When corporate insiders buy their own stock in the open market, future returns tend to be positive. Cluster buying by multiple insiders at once is even more predictive. The signal is real  so why cant most investors act on it? Thats the central question Tommi Johnsen, PhD and collaborator Svetlana</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://macrosynergy.com/research/macro-quantamental-fx-carry/" target="_blank">Macro-quantamental FX carry [Macrosynergy]</a></p>
+<div class="qo-description">FX forward-implied carry is a valid trading signal because it captures risk premia, monetary policy divergences, and real capital return differentials. However, in its traditional form, it measures these factors only roughly, and positions can be most vulnerable to global market setbacks. Simple common-sense improvements include accounting for inflation expectations and considering hedging costs</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://blog.aperiodic.io/p/quant-reads-weekly-1-llm-trading-costs" target="_blank">LLM trading backtests: half of 75 papers deduct no costs [Unexpected Correlations]</a></p>
+<div class="qo-description">Most of the AI papers I liked lately are about how AI fools the people using it. That is more useful to me than another agent with a Sharpe of 3. This is a new Friday list: the weeks research on data, AI and quant trading, with the links. The first one reaches back about three weeks. Get it the review every Friday: Subscribe Crypto and market microstructure Path-Independent Deleveraging Rules</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://www.quantitativo.com/p/the-intersection-of-expected-returns" target="_blank">The Intersection of Expected Returns [Quantitativo]</a></p>
+<div class="qo-description">If you are curious, youll find the puzzles around you. If you are determined, you will solve them.  Ern Rubik Budapest, 1974. In his mothers apartment, Professor Ern Rubik finally finished the prototype of his Magic Cube. He was always fascinated by geometry. I just made it for my own curiosity, he told The New York Post in an interview a couple of years ago. Half a</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://artursepp.com/2026/11/26/what-survives-when-a-log-normal-volatility-model-is-made-rough/" target="_blank">What survives when a log-normal volatility model is made rough? [Artur Sepp]</a></p>
+<div class="qo-description">Parviz Rakhmonov and I have written a new paper, Rough log-normal stochastic volatility with quadratic drift: second-moment stability and the martingale property under positive correlation. The paper adds memory to the log-normal stochastic volatility model of our 2023 paper. This post summarises what we proved, what we computed and what remains open. In the Karasinski-Sepp log-normal volatility</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11282026/">Recent Quant Links from Quantocracy as of 11/28/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Recent Quant Links from Quantocracy as of 11/24/2026</title>
+		<link>https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11242026/</link>
+		
+		<dc:creator><![CDATA[Quantocracy]]></dc:creator>
+		<pubDate>Wed, 25 Nov 2026 06:15:05 +0000</pubDate>
+				<category><![CDATA[Daily Wraps]]></category>
+		<guid isPermaLink="false">https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11242026/</guid>
+
+					<description><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Tuesday, 11/24/2026. To see our most recent links, visit the Quant Mashup. Read on readers! Fitting blunt instrument weights [Investment Idiocy] This is &#8230; pauses to check&#8230; post #12 in my 2026 series on portfolio optimisation. And it will be the last! But [&#8230;]</p>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11242026/">Recent Quant Links from Quantocracy as of 11/24/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Tuesday, 11/24/2026. To see our most recent links, visit the <a href="https://quantocracy.com/">Quant Mashup</a>. Read on readers!</p>
+<div id="qo-mashup">
+<ul>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://qoppac.blogspot.com/2026/11/fitting-blunt-instrument-weights.html" target="_blank">Fitting blunt instrument weights [Investment Idiocy]</a></p>
+<div class="qo-description">This is &#8230; pauses to check&#8230; post #12 in my 2026 series on portfolio optimisation. And it will be the last! But don&#039;t be sad, I&#039;ll be following it up with some posts on my new &#039;autofitter&#039; project which I&#039;ve briefly hinted at a few times. The autofitter code will implement the &#039;best practice&#039; of my work on optimisation. Since it&#039;s the last post, let&#039;s</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://beyondpassive.substack.com/p/40-years-of-nasdaq-vs-s-and-p-500" target="_blank">40 Years of Nasdaq vs S&amp;P 500: Leverage and a Bet [Beyond Passive]</a></p>
+<div class="qo-description">In this article I ask what I actually own when I hold the Nasdaq-100 instead of the S&amp;P 500, and whether anyone pays me for the difference. I answer it from first principles, by asking who is on the other side and why the extra return should persist, and not only with a backtest. Then I size the difference, and I test that size in the world where the belief behind it turns out to be wrong. The</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://quanterlab.com/research/fiddling-with-minervini-s-trend-template-tested-apart" target="_blank">Minervini&#8217;s trend template on the S&amp;P 500 [Quanter Lab]</a></p>
+<div class="qo-description">Mark Minervini is a trader who won the US Investing Championship and wrote several books about buying stocks that are already rising strongly. His trend template is the list of rules a stock has to meet before he looks at it at all: the price above its long moving averages, the averages stacked in order and rising, the price well above its low of the past year and close to its high, and the stock</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://nikolai-alexander.com/research/stock-market-drop-after-midterms.html" target="_blank">Is the stock market crashing? What followed similar drops [Nikolai Alexander]</a></p>
+<div class="qo-description">If you searched is the stock market crashing this week, you are not alone: it is one of the first things Google suggests right now. The S&amp;P 500 is 11.6% below its October high. What makes this drop unusual is its timing: we are in the post-midterm phase, the stretch from the midterm election to the end of the following year, historically the most reliable part of the four-year</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://yuratrading.com/blogs/gold-pm-fix-reversal" target="_blank">Gold PM Fix Reversal: Does It Work? We Measured It [YuRa Trading]</a></p>
+<div class="qo-description">Currency prices bounce back a little after the 4pm London fix. Gold has its own fix at 15:00 London, so we checked whether the same fade works there. On 2019 to 2021 one-minute data, before writing any code, the best of 9 setups made $0.049 an ounce before costs. One trade costs $0.27. The bigger the move into the fix, the worse fading it did. Short answer Does gold reverse after the London PM</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://yuratrading.com/blogs/usd-asian-hours-hedging" target="_blank">Short the Dollar in Asian Hours? We Tested the BIS Idea [YuRa Trading]</a></p>
+<div class="qo-description">A BIS paper found that most of the dollar&#039;s April 2025 drop came during Asian trading hours. We turned that into a daily rule, short the dollar against the euro and the yen from 00:05 to 08:55 UTC, and measured it on every weekday of 2025 with real spreads and commission. One month carried the whole year. Short answer Can you make money selling the US dollar during Asian trading hours? Not on</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://blog.harbourfronts.com/2026/11/21/herding-anti-herding-and-investment-performance/" target="_blank">Herding, Anti-Herding, and Investment Performance [Relative Value Arbitrage]</a></p>
+<div class="qo-description">Herding behavior is a common phenomenon in financial markets, where investors follow the actions of others rather than make independent decisions. But how does herding affect investment performance, and how can it be measured? In this post, we examine two studies that approach these questions from different perspectives. Anti-Herding Behavior of Hedge Funds Herding behavior is the tendency of</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11242026/">Recent Quant Links from Quantocracy as of 11/24/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+<item>
+		<title>Recent Quant Links from Quantocracy as of 11/19/2026</title>
+		<link>https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11192026/</link>
+		
+		<dc:creator><![CDATA[Quantocracy]]></dc:creator>
+		<pubDate>Fri, 20 Nov 2026 06:15:05 +0000</pubDate>
+				<category><![CDATA[Daily Wraps]]></category>
+		<guid isPermaLink="false">https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11192026/</guid>
+
+					<description><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Thursday, 11/19/2026. To see our most recent links, visit the Quant Mashup. Read on readers! Podcast: When the market has no choice [Trading the Breaking] In this episode, listeners will discover: Prices reflect obligations as much as investment decisions: Fund redemptions, financing pressure, [&#8230;]</p>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11192026/">Recent Quant Links from Quantocracy as of 11/19/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[<p>This is a summary of links recently featured on Quantocracy as of Thursday, 11/19/2026. To see our most recent links, visit the <a href="https://quantocracy.com/">Quant Mashup</a>. Read on readers!</p>
+<div id="qo-mashup">
+<ul>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://www.quantbeckman.com/p/when-the-market-has-no-choice" target="_blank">Podcast: When the market has no choice [Trading the Breaking]</a></p>
+<div class="qo-description">In this episode, listeners will discover: Prices reflect obligations as much as investment decisions: Fund redemptions, financing pressure, and portfolio mandates can force investors to trade regardless of their views on an asset. Quantitative research begins with understanding why trades occur: Statistical patterns become more useful when researchers can explain the behavior behind them. The</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://blog.aperiodic.io/p/closed-market-stock-perps" target="_blank">We trained a model on 25+ stock perps [Unexpected Correlations]</a></p>
+<div class="qo-description">You can trade Nvidia stock at 3am on a Sunday, through its perpetual future on Hyperliquid, while the underlying market on NASDAQ is closed. What does price discovery look like during the overnight session? What is driving price movements? While Nasdaq is open, it anchors the price of these stocks, and arbitrageurs keep the perpetual futures in line. But nights, weekends and holidays add up to</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://grzegorz.link/extended" target="_blank">Extended Analysis of the GGCE Strategy [Grzegorz Link]</a></p>
+<div class="qo-description">5 years have passed since the original Global Growth Cycle was formulated[1], and 1 year since its simple modification, the Global Growth Cycle Enhanced[2]. The first important test of the methodology came at the end of 2021[3], with the first risk-off signal in real-time data, which successfully identified the risk of a bear market that materialized in 2022. Since then, a risk-on signal in 2023</div>
+</div>
+</div>
+</li>
+<li>
+<div class="qo-entry">
+<div class="qo-content-col"><a class="qo-title" href="https://tommijohnsen.substack.com/p/three-articles-but-only-one-story" target="_blank">Three Articles But Only One Story? [Tommi Johnsen]</a></p>
+<div class="qo-description">A reader asked whether our next-day result could be an artifact of counting the same news three times. We grouped 146,000 headlines into underlying stories, checked the grouping against labelled pairs, and reran the test, including on seven weeks of data that were not in the frozen panel. The answer is no: the result does not care how many copies a story has. Along the way we tested two more</div>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<p>The post <a href="https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11192026/">Recent Quant Links from Quantocracy as of 11/19/2026</a> appeared first on <a href="https://quantocracy.com">Quantocracy</a>.</p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+	</channel>
+</rss>

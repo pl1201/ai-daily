@@ -70,7 +70,8 @@
             "dev_news",
             "ai_news",
             "repo",
-            "paper"
+            "paper",
+            "quant"
           ],
           "title": "Category",
           "type": "string"
@@ -228,6 +229,13 @@
             "$ref": "#/$defs/Item"
           },
           "title": "Papers",
+          "type": "array"
+        },
+        "quant": {
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "title": "Quant",
           "type": "array"
         }
       },

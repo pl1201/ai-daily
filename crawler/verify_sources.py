@@ -16,6 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 import httpx
 import yaml
@@ -29,6 +30,8 @@ from crawler.util import setup_console
 ROOT = Path(__file__).resolve().parent.parent
 ARXIV_API = "https://export.arxiv.org/api/query"
 _ARXIV_ID = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4}\.\d{4,5}|[a-z\-]+(?:\.[A-Z]{2})?/\d{7})")
+# ADR-0006: dự án không kết nối tới WorldQuant BRAIN, kể cả để kiểm link. Người dùng tự kiểm link này.
+SKIP_HOSTS = ("worldquant.com", "worldquantbrain.com")
 TITLE_SIMILARITY = 0.6
 BATCH = 50
 
@@ -39,6 +42,11 @@ class Report:
     warnings: list[str] = field(default_factory=list)
     checked_links: int = 0
     checked_papers: int = 0
+
+
+def is_skipped(url: str) -> bool:
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in SKIP_HOSTS)
 
 
 def arxiv_id(url: str) -> str | None:
@@ -108,6 +116,9 @@ def check_links(
 ) -> tuple[list[str], list[str]]:
     """`urls`: {url: [nơi dùng]}. Trả (lỗi, cảnh báo)."""
     errors, warnings = [], []
+    for url in [u for u in urls if is_skipped(u)]:
+        warnings.append(f"{url}: không kiểm tự động theo ADR-0006 (WorldQuant); hãy tự mở link")
+    urls = {u: w for u, w in urls.items() if not is_skipped(u)}
     for i, (url, where) in enumerate(sorted(urls.items())):
         if i:
             sleep(delay_s)

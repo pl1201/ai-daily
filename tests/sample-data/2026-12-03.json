@@ -3,9 +3,9 @@
   "date": "2026-12-03",
   "generated_at": "2026-12-02T23:07:00Z",
   "run": {
-    "run_id": "89b546ddf77b",
+    "run_id": "863fd5bbee8c",
     "trigger": "local",
-    "duration_s": 0.06,
+    "duration_s": 0.11,
     "agent": null
   },
   "sources": {
@@ -42,6 +42,18 @@
     "hf_papers": {
       "status": "ok",
       "count": 3,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    },
+    "arxiv_quant": {
+      "status": "ok",
+      "count": 6,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    },
+    "github_quant": {
+      "status": "ok",
+      "count": 5,
       "error": null,
       "fetched_at": "2026-12-02T23:07:00Z"
     },
@@ -102,6 +114,24 @@
     "rss:aws-ml": {
       "status": "ok",
       "count": 0,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    },
+    "rss:quantocracy": {
+      "status": "ok",
+      "count": 4,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    },
+    "rss:quantpedia": {
+      "status": "ok",
+      "count": 3,
+      "error": null,
+      "fetched_at": "2026-12-02T23:07:00Z"
+    },
+    "rss:quantinsti": {
+      "status": "ok",
+      "count": 4,
       "error": null,
       "fetched_at": "2026-12-02T23:07:00Z"
     }
@@ -547,6 +577,300 @@
           "math.oc"
         ],
         "summary": "Matrix-sign optimizers such as Muon show strong empirical gains in LLM pretraining, yet a theoretical explanation for their superiority over standard Stochastic Gradient Descent (SGD) remains elusive. A fundamental barrier is that under classical Euclidean smoothness and finite variance assumptions…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "quant": [
+      {
+        "id": "98dc12754cd6",
+        "title": "Does News Sentiment Add to Return Forecasts? A Leakage-Controlled Walk-Forward Evaluation with Market-Aligned Labels",
+        "url": "https://arxiv.org/abs/2611.40394",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 69.2,
+        "metrics": {},
+        "tags": [
+          "q-fin.tr",
+          "q-fin.rm"
+        ],
+        "summary": "Does news sentiment help predict stock returns? This paper tests a simple idea on market data: add a causal headline-sentiment signal to a standard set of price-based features and check, under strict out-of-sample rules, whether next-day return forecasts improve.",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/confidence-intervals-for-evals",
+          "evaluation-stats/eval-set-design-and-contamination",
+          "evaluation-stats/llm-as-judge-pitfalls"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "9b00cb9d7668",
+        "title": "When the Benchmark Is the Decision: A Construction Audit for Matched-Benchmark Evaluation of Regularised Allocation Rules",
+        "url": "https://arxiv.org/abs/2611.40781",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 69.2,
+        "metrics": {},
+        "tags": [
+          "q-fin.pm"
+        ],
+        "summary": "A common way to argue that an allocation rule performs well is to compare it with a benchmark that has been matched to it on some measure of concentration or dispersion. We show that when the benchmark optimises the same objective over the same feasible set using the same inputs, and its matched me…",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/eval-set-design-and-contamination",
+          "evaluation-stats/confidence-intervals-for-evals",
+          "evaluation-stats/llm-as-judge-pitfalls"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "6d47260e0ead",
+        "title": "Recent Quant Links from Quantocracy as of 11/30/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11302026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-12-01T06:15:06Z",
+        "score": 59.4,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Monday, 11/30/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "f9f103cf92bf",
+        "title": "Algo Trading with Zerodha Kite Connect API in Python",
+        "url": "https://blog.quantinsti.com/trading-with-python-indian-markets/",
+        "source": "rss:quantinsti",
+        "category": "quant",
+        "published_at": "2026-11-27T09:35:14Z",
+        "score": 59.4,
+        "metrics": {},
+        "tags": [
+          "automated-trading"
+        ],
+        "summary": "Algo trading with Zerodha Kite Connect in Python: SEBI rules, Personal vs Connect plans, login, market data, orders, live ticks and a worked example.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "9d15e906a69b",
+        "title": "Recent Quant Links from Quantocracy as of 11/28/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11282026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-11-29T06:15:06Z",
+        "score": 53.1,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Saturday, 11/28/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "5b6eee50a223",
+        "title": "The Capacity of Equity Anomalies",
+        "url": "https://quantpedia.com/the-capacity-of-equity-anomalies/",
+        "source": "rss:quantpedia",
+        "category": "quant",
+        "published_at": "2026-11-12T09:33:45Z",
+        "score": 52.7,
+        "metrics": {},
+        "tags": [
+          "blog-post",
+          "equity-long-short",
+          "factor-investing",
+          "liquidity-effect",
+          "low-risk-anomaly"
+        ],
+        "summary": "Every practitioner knows the pitch: a strategy with a Sharpe ratio of 1 and a t-stat above 2.0 must be a great business. But as Avramov, Bongaerts, Crego, and Kvaerner argue in their new paper, alpha tells you the return per dollar, not the size of the opportunity.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "516d9fced8aa",
+        "title": "Algo Trading Career Opportunities You Can Pursue With EPAT",
+        "url": "https://blog.quantinsti.com/algorithmic-trading-epat/",
+        "source": "rss:quantinsti",
+        "category": "quant",
+        "published_at": "2026-11-27T09:35:26Z",
+        "score": 49.4,
+        "metrics": {},
+        "tags": [
+          "jobs-&-skills"
+        ],
+        "summary": "The rapidly growing domain of Algorithmic trading and Quantitative trading are demanding skilled individuals. Learn how EPAT bridges the void.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "ddb8ec5f62ca",
+        "title": "Free Resources to Learn Algorithmic Trading | A Compiled List",
+        "url": "https://blog.quantinsti.com/free-resources-list-compilation-learn-algorithmic-trading/",
+        "source": "rss:quantinsti",
+        "category": "quant",
+        "published_at": "2026-11-27T09:35:00Z",
+        "score": 49.4,
+        "metrics": {},
+        "tags": [
+          "jobs-&-skills",
+          "popular-articles"
+        ],
+        "summary": "A very comprehensive and robust compiled list of resources that one would require or need to learn Algorithmic Trading and Quantitative Trading.",
+        "why_read": null,
+        "related_lessons": [
+          "devops-sre/kubernetes-resources-and-gpu-scheduling"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "f97d06bc486b",
+        "title": "Earnings Price Discovery Outside Regular Hours: Evidence from S&P 1500 Releases, 2016-2026",
+        "url": "https://arxiv.org/abs/2611.39750",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 49.2,
+        "metrics": {},
+        "tags": [
+          "q-fin.tr",
+          "q-fin.pm",
+          "q-fin.st"
+        ],
+        "summary": "Trading outside regular hours has grown over the past decade. We test whether it now accounts for a larger share of the price response to earnings news.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "daa91600dafc",
+        "title": "Recent Quant Links from Quantocracy as of 11/24/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11242026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-11-25T06:15:05Z",
+        "score": 46.7,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Tuesday, 11/24/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "6ee02cdf3c34",
+        "title": "Anchored Identification of Market Regimes for Dynamic Asset Allocation",
+        "url": "https://arxiv.org/abs/2611.41189",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 44.2,
+        "metrics": {},
+        "tags": [
+          "q-fin.pm"
+        ],
+        "summary": "A portfolio manager who allocates assets depending on market regimes needs the regimes to retain their economic meaning when the underlying model is re-estimated. We develop a semi-supervised procedure that uses economic templates and fourteen historical months selected as clear examples of crisis,…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "a50ed5fa8926",
+        "title": "Recent Quant Links from Quantocracy as of 11/19/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-11192026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-11-20T06:15:05Z",
+        "score": 43.8,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Thursday, 11/19/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c21c0d89382a",
+        "title": "Portfolio Optimisation with Causal Networks",
+        "url": "https://arxiv.org/abs/2611.39911",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 23.5,
+        "metrics": {},
+        "tags": [
+          "q-fin.pm",
+          "cs.lg",
+          "q-fin.st",
+          "stat.ml"
+        ],
+        "summary": "Hierarchical portfolio allocators typically take the return correlation matrix as their input, but correlation carries no notion of direction or causality. Causal discovery algorithms supply this as a directed acyclic graph (DAG), which can be decomposed into a skeleton (which assets are linked) an…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c99bc10a2a31",
+        "title": "EPAT, Quantra or both! What should you take up and Why?",
+        "url": "https://blog.quantinsti.com/epat-quantra/",
+        "source": "rss:quantinsti",
+        "category": "quant",
+        "published_at": "2026-11-19T13:33:36Z",
+        "score": 14.2,
+        "metrics": {},
+        "tags": [
+          "industry"
+        ],
+        "summary": "Explore the wide range of courses offered by QuantInsti with this comprehensive article. Get to know how we have segregated the learning process between EPAT and Quantra.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "337dcb723120",
+        "title": "Quantpedia’s Black Friday Deal",
+        "url": "https://quantpedia.com/quantpedias-black-friday-deal/",
+        "source": "rss:quantpedia",
+        "category": "quant",
+        "published_at": "2026-11-17T07:15:39Z",
+        "score": 13.9,
+        "metrics": {},
+        "tags": [
+          "blog-post",
+          "own-research"
+        ],
+        "summary": "Still deciding between Quantpedia Prime, Premium or Pro ? Do not wait any longer, as Black Friday promotion period is the best time to choose.",
         "why_read": null,
         "related_lessons": [],
         "related_terms": [],
