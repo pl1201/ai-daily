@@ -25,6 +25,8 @@ Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
 | `make papers Q="..."` | tìm paper mới nhất theo chủ đề (kèm abstract) |
 | `make agent-eval` / `agent-eval-score` | đánh giá agent trên 20 mục bạn chấm tay |
 | `make verify-problems` / `quant-lint` | mô phỏng Monte Carlo của 60 bài xác suất (`ARGS=--write` ghi `_results.json`) / kiểm plan và front-matter |
+| `make health` | kiểm sức khỏe: dữ liệu, ngày lỗi liên tiếp, lần chạy theo lịch, secret (cần `gh`) |
+| `make approve ARGS="lesson:t/n problem:s alpha:s"` | **chỉ chủ dự án chạy**: đổi `draft` thành `reviewed` cho từng mục được liệt kê |
 | `make alpha-lab` | lint thư viện alpha và so dấu vân tay trên dữ liệu giả (`ARGS=--write` để cập nhật) |
 | `make quant-report` / `quant-evening` | số liệu Quant của tuần từ `private/` / xem trước tin Telegram 19:27 |
 
@@ -67,7 +69,7 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 - Không thêm backend, database, đăng nhập, dịch vụ trả phí hoặc thứ gì cần thẻ.
 - Không gọi GitHub Models (đã ngừng, xem ADR-0002).
 - Không đổi quyết định đã ghi ADR mà không tạo ADR mới và hỏi chủ dự án.
-- Không đánh dấu bài `reviewed`; không xóa nhãn "Bản nháp".
+- Không đánh dấu bài `reviewed`; không xóa nhãn "Bản nháp". `make approve` và trang `/duyet` có để **chủ dự án** duyệt; trợ lý không chạy `make approve`.
 - Không viết code trước khi tài liệu liên quan của giai đoạn đó được cập nhật.
 - Không để workflow commit dữ liệu hỏng schema.
 

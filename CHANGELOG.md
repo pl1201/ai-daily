@@ -14,6 +14,16 @@
 - **Đã chạy thật trên GitHub (2026-12-02):** CI xanh, `daily` với nguồn tin quant (15 tin từ 5 nguồn), `quant-evening` (bỏ qua gửi vì thiếu secret).
 - **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening` nhiều ngày liên tiếp, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
+### Đồng bộ, buổi học dẫn đường, duyệt nội dung, sức khỏe (2026-12-02)
+
+- **Đồng bộ Gist mã hóa** (Cài đặt): gộp theo hợp tiến độ AI/Ops và Quant giữa các thiết bị; mã hóa PBKDF2 → AES-GCM trong trình duyệt vì Gist "bí mật" không riêng tư; token mặc định chỉ ở sessionStorage. Kiểm bằng GitHub giả (hai thiết bị, sai mật khẩu, lỗi 401/403/404). Chưa kiểm với GitHub thật. ADR-0008.
+- **`/quant/session`:** buổi học tối dẫn đường theo tuần mẫu, bước tự nhận biết xong, tổng kết cuối buổi.
+- **`/duyet` + `make approve`:** danh sách tiêu chí duyệt 107 bản nháp và lệnh duyệt do chủ dự án tự chạy (có `--dry-run`, lint lại, hoàn tác khi lỗi). Không nội dung nào bị đổi sang `reviewed`.
+- **Sức khỏe:** thanh cảnh báo dữ liệu cũ hơn 30 giờ, cột "Lỗi liên tiếp" ở /status, cảnh báo trong tin Telegram từ 3 ngày, `make health`. Phát hiện: `gh run list --event schedule` rỗng, tức cron chưa từng chạy theo lịch; chưa có secret Telegram.
+- Sửa: `last_verified` của alpha phải là ngày (YAML đọc `2026-12-02` thành ngày; test duyệt phát hiện).
+- Sửa test trình duyệt chập chờn trên Windows: `baseURL` của Playwright đổi từ `localhost` sang `127.0.0.1` (server chỉ nghe IPv4, `localhost` thử IPv6 trước) và cố định 2 worker khi chạy local (nhiều worker làm server preview nghẽn). Kết quả: 147 test qua trong 46 giây.
+- Runbook mục 0: các bước kiểm chứng lần đầu mà chỉ chủ dự án làm được (cron, Telegram, PWA trên điện thoại, đồng bộ).
+
 ### Lịch cập nhật 7h sáng (2026-12-02)
 
 - Cron của `daily` đổi từ `7 23 * * *` (06:07 giờ VN) sang `7 0 * * *` (07:07 giờ VN). Trang Hôm nay và /status ghi "Tin được tự động cập nhật thêm mỗi ngày lúc 7h sáng (giờ Việt Nam, có thể trễ vài phút)" kèm "Lần kế tiếp". `update-schedule.ts` có test khớp với dòng cron trong workflow. Chưa kiểm chứng: lần chạy theo cron 07:07 đầu tiên (ngày mai).

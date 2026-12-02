@@ -1,0 +1,125 @@
+---
+import Base from "../layouts/Base.astro";
+import { baseUrl, getLessons } from "../lib/content";
+import { getAlphas, getProblems } from "../lib/quant-content";
+import { CRITERIA, KIND_LABEL, refOf, type Kind } from "../lib/review-checklist";
+
+interface Item { ref: string; kind: Kind; title: string; href: string; file: string; status: string }
+const lessons = await getLessons();
+const problems = await getProblems();
+const alphas = await getAlphas();
+const items: Item[] = [
+  ...lessons.map((l) => ({ ref: refOf("lesson", l.id), kind: "lesson" as Kind, title: l.data.title, href: baseUrl(`/lesson/${l.id}`), file: `lessons/${l.id}.md`, status: l.data.status })),
+  ...problems.map((p) => ({ ref: refOf("problem", p.id), kind: "problem" as Kind, title: p.data.title, href: baseUrl(`/quant/problem/${p.id}`), file: `quant/problems/${p.id}.md`, status: p.data.status })),
+  ...alphas.map((a) => ({ ref: refOf("alpha", a.id), kind: "alpha" as Kind, title: a.data.title, href: baseUrl(`/quant/alpha/${a.id}`), file: `quant/alphas/${a.id}.md`, status: a.data.status })),
+];
+const drafts = items.filter((i) => i.status === "draft");
+const data = { items: drafts, reviewed: items.length - drafts.length, criteria: CRITERIA, labels: KIND_LABEL };
+---
+
+<Base title="Duyệt nội dung" search={false}>
+  <header class="page-head">
+    <h1>Duyệt nội dung</h1>
+    <p class="sub" id="rv-sub">{drafts.length} mục đang là bản nháp</p>
+  </header>
+  <noscript><p class="notice">Trang này cần JavaScript để lưu tiêu chí bạn đã kiểm.</p></noscript>
+
+  <section class="abstract" aria-label="Cách dùng">
+    <h2>Cách dùng</h2>
+    <p>
+      Mở từng mục, đọc, và tick các tiêu chí bạn đã tự kiểm. Trang này <strong>chỉ ghi lại bạn đã kiểm gì</strong> (lưu trong trình duyệt, nằm trong file xuất Quant).
+      Khi một mục đủ tiêu chí, trang sinh lệnh <code>make approve</code> để <strong>bạn tự chạy</strong> trong terminal: lệnh đổi <code>draft</code> thành
+      <code>reviewed</code>, ghi ngày kiểm, chạy lại lint và hoàn tác nếu lỗi. Không có chế độ "duyệt tất cả".
+    </p>
+  </section>
+
+  <div class="filters" role="group" aria-label="Lọc theo loại">
+    <button type="button" class="chip" data-kind="" aria-pressed="true">Tất cả</button>
+    <button type="button" class="chip" data-kind="lesson" aria-pressed="false">Bài học</button>
+    <button type="button" class="chip" data-kind="problem" aria-pressed="false">Bài xác suất</button>
+    <button type="button" class="chip" data-kind="alpha" aria-pressed="false">Alpha</button>
+  </div>
+
+  <section class="card boxed" aria-labelledby="h-cmd">
+    <h2 id="h-cmd" class="sec">Lệnh duyệt (<span id="ready-count">0</span> mục đủ tiêu chí)</h2>
+    <label class="visually-hidden" for="cmd">Lệnh duyệt</label>
+    <textarea id="cmd" class="cmd" readonly placeholder="Chưa có mục nào đủ tiêu chí."></textarea>
+    <p><button type="button" id="copy" disabled>Sao chép lệnh</button> <span role="status" id="copy-msg" class="muted" aria-live="polite"></span></p>
+    <p class="muted">Chạy trong thư mục dự án, xem <code>git diff</code>, rồi commit. Thêm <code>--dry-run</code> vào ARGS để xem trước.</p>
+  </section>
+
+  <div id="list" data-base={baseUrl("")}></div>
+  <script type="application/json" id="rv-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import { $, el } from "../lib/quant-dom.ts";
+  import { loadQuant, saveQuant, toggleReview } from "../lib/quant-state.ts";
+  import { approveCommand, isReady, type Criterion, type Kind } from "../lib/review-checklist.ts";
+
+  interface Item { ref: string; kind: Kind; title: string; href: string; file: string }
+  const data = JSON.parse($("rv-data").textContent || "{}") as { items: Item[]; reviewed: number; criteria: Record<Kind, Criterion[]>; labels: Record<Kind, string> };
+  let filter = "";
+  let open = new Set<string>();
+
+  function render() {
+    const state = loadQuant();
+    const shown = data.items.filter((i) => !filter || i.kind === filter);
+    const ready = data.items.filter((i) => isReady(i.kind, state.review[i.ref]));
+    $("ready-count").textContent = String(ready.length);
+    const cmd = approveCommand(ready.map((i) => i.ref));
+    $<HTMLTextAreaElement>("cmd").value = cmd;
+    $<HTMLButtonElement>("copy").disabled = !cmd;
+    $("rv-sub").textContent = `${data.items.length} mục đang là bản nháp, ${data.reviewed} đã duyệt, ${ready.length} đủ tiêu chí chờ lệnh`;
+    const groups = (["lesson", "problem", "alpha"] as Kind[]).filter((k) => !filter || filter === k);
+    $("list").replaceChildren(
+      ...groups.map((kind) => {
+        const items = shown.filter((i) => i.kind === kind);
+        return el(
+          "section",
+          {},
+          el("h2", { textContent: `${data.labels[kind]} (${items.length})` }),
+          ...items.map((item) => {
+            const have = state.review[item.ref] ?? [];
+            const details = el("details", { class: `rv-item${isReady(kind, have) ? " ready" : ""}`, open: open.has(item.ref) });
+            details.dataset.ref = item.ref;
+            details.addEventListener("toggle", () => (details.open ? open.add(item.ref) : open.delete(item.ref)));
+            const count = data.criteria[kind].filter((c) => have.includes(c.id)).length;
+            details.append(
+              el("summary", {}, el("strong", { textContent: item.title }), el("span", { class: "mark", textContent: `${count}/${data.criteria[kind].length}` })),
+              el("p", { class: "muted" }, el("a", { href: item.href, textContent: "Mở để đọc" }), ` · file `, el("code", { textContent: item.file })),
+              ...data.criteria[kind].map((c) => {
+                const box = el("input", { type: "checkbox", checked: have.includes(c.id) });
+                box.addEventListener("change", () => {
+                  saveQuant(toggleReview(loadQuant(), item.ref, c.id, box.checked));
+                  render();
+                });
+                return el("label", { class: "q-check" }, box, el("span", { textContent: c.text }));
+              }),
+            );
+            return details;
+          }),
+        );
+      }),
+    );
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".filters .chip").forEach((b) =>
+    b.addEventListener("click", () => {
+      filter = b.dataset.kind ?? "";
+      document.querySelectorAll(".filters .chip").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    }),
+  );
+  $("copy").addEventListener("click", async () => {
+    const text = $<HTMLTextAreaElement>("cmd").value;
+    try {
+      await navigator.clipboard.writeText(text);
+      $("copy-msg").textContent = "Đã sao chép.";
+    } catch {
+      $<HTMLTextAreaElement>("cmd").select();
+      $("copy-msg").textContent = "Không sao chép tự động được: lệnh đã được chọn, bấm Ctrl+C.";
+    }
+  });
+  render();
+</script>

@@ -41,7 +41,11 @@ def _link(url: str, text: str) -> str:
 
 
 def build_message(
-    day: DailyData, site_url: str, lesson_title: str | None = None, lesson_slug: str | None = None
+    day: DailyData,
+    site_url: str,
+    lesson_title: str | None = None,
+    lesson_slug: str | None = None,
+    warnings: list[str] | None = None,
 ) -> str:
     """HTML cho Telegram. Cắt bớt tin cho tới khi vừa 4096 ký tự."""
     base = site_url.rstrip("/")
@@ -49,7 +53,8 @@ def build_message(
     lesson = ""
     if lesson_slug and lesson_title:
         lesson = f"\n\n📚 Bài học hôm nay: {_link(f'{base}/lesson/{lesson_slug}', lesson_title)}"
-    tail = f"\n\n{_link(base + '/', 'Mở trang Hôm nay')}"
+    alert = ("\n\n⚠️ " + "; ".join(html.escape(w) for w in warnings)) if warnings else ""
+    tail = f"{alert}\n\n{_link(base + '/', 'Mở trang Hôm nay')}"
     news = top_news(day)
     while True:
         lines = [
@@ -131,7 +136,9 @@ def main() -> int:
             )
         except LintError:
             pass
-    text = build_message(day, site_url, title, day.lesson_of_the_day)
+    from crawler import health
+
+    text = build_message(day, site_url, title, day.lesson_of_the_day, health.warnings_for(data_dir))
     with http.make_client(config["user_agent"], 20) as client:
         ok = send(token, chat_id, text, client)
     log.info("Gửi Telegram: %s", "thành công" if ok else "thất bại (bỏ qua, không fail workflow)")

@@ -1,0 +1,98 @@
+{
+ "cases": [
+  {
+   "name": "không lỗi",
+   "days": [
+    {
+     "a": "ok",
+     "b": "ok"
+    }
+   ],
+   "streaks": {}
+  },
+  {
+   "name": "một nguồn lỗi 3 ngày liên tiếp",
+   "days": [
+    {
+     "a": "failed",
+     "b": "ok"
+    },
+    {
+     "a": "failed",
+     "b": "ok"
+    },
+    {
+     "a": "failed",
+     "b": "failed"
+    },
+    {
+     "a": "ok",
+     "b": "ok"
+    },
+    {
+     "a": "failed",
+     "b": "ok"
+    }
+   ],
+   "streaks": {
+    "a": 3
+   }
+  },
+  {
+   "name": "nguồn bị bỏ qua cắt chuỗi",
+   "days": [
+    {
+     "a": "failed"
+    },
+    {
+     "a": "skipped"
+    },
+    {
+     "a": "failed"
+    }
+   ],
+   "streaks": {
+    "a": 1
+   }
+  },
+  {
+   "name": "nguồn vắng mặt cắt chuỗi",
+   "days": [
+    {
+     "a": "failed"
+    },
+    {
+     "b": "ok"
+    },
+    {
+     "a": "failed"
+    }
+   ],
+   "streaks": {
+    "a": 1
+   }
+  },
+  {
+   "name": "mọi nguồn lỗi nhiều ngày",
+   "days": [
+    {
+     "a": "failed",
+     "b": "failed"
+    },
+    {
+     "a": "failed",
+     "b": "failed"
+    }
+   ],
+   "streaks": {
+    "a": 2,
+    "b": 2
+   }
+  },
+  {
+   "name": "không có ngày nào",
+   "days": [],
+   "streaks": {}
+  }
+ ]
+}

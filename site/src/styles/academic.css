@@ -251,3 +251,19 @@ progress { height: 8px; border-radius: 0; accent-color: var(--accent); }
 pre code, figure.equation code { border: 0; background: transparent; padding: 0; font-size: inherit; }
 .crumbs [aria-hidden="true"] { margin: 0 0.35em; }
 .heat td { color: var(--text); }
+
+/* buổi học dẫn đường, duyệt nội dung, đồng bộ */
+.primary-link { background: var(--accent) !important; color: var(--bg) !important; border-color: var(--accent) !important; font-weight: 650; }
+.steps { list-style: none; padding: 0; margin: 12px 0; }
+.step { border-bottom: 1px solid var(--border); }
+.step .q-check { padding: 10px 0; }
+.step.is-done > label span > a, .step.is-done > label span > span:first-child { text-decoration: line-through; text-decoration-color: var(--muted); }
+.step-detail { display: block; font-size: 0.88rem; }
+.step .mark { margin-top: 2px; display: inline-block; }
+.rv-item { border-top: 1px solid var(--border); padding: 8px 0; }
+.rv-item summary { cursor: pointer; min-height: 44px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-family: var(--sans); }
+.rv-item.ready summary strong::after { content: " ✓ đủ tiêu chí"; color: var(--ok); font-weight: 600; font-size: 0.8rem; }
+.cmd { width: 100%; font-family: var(--mono); font-size: 0.82rem; min-height: 4.5rem; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.sync-grid { display: grid; gap: 10px; }
+.sync-grid input[type="password"], .sync-grid input[type="text"] { font: inherit; font-family: var(--mono); min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); width: 100%; }
+#steps { min-height: 22rem; } #session-progress { min-height: 1.6em; }

@@ -1,11 +1,14 @@
 ---
 import Base from "../layouts/Base.astro";
-import { formatDateTime, loadIndex, loadLatest, sourceLabel } from "../lib/data";
+import { formatDateTime, loadIndex, loadLatest, loadRecentStatuses, sourceLabel } from "../lib/data";
+import { STREAK_WARN, failureStreaks } from "../lib/health";
 import { UPDATE_TEXT, formatNextUpdate } from "../lib/update-schedule";
 
 const day = loadLatest();
 const index = loadIndex();
 const rows = day ? Object.entries(day.sources) : [];
+const streaks = failureStreaks(loadRecentStatuses(14));
+const alerting = Object.entries(streaks).filter(([, n]) => n >= STREAK_WARN);
 const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e5 : null;
 ---
 
@@ -36,9 +39,17 @@ const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e
           </p>
         )}
 
+        {
+          alerting.length > 0 && (
+            <p class="notice" role="status">
+              Nguồn lỗi nhiều ngày liên tiếp: {alerting.map(([k, n]) => `${sourceLabel(k)} (${n} ngày)`).join(", ")}. Xem runbook mục 2.
+            </p>
+          )
+        }
+
         <h2>Nguồn</h2>
         <table>
-          <thead><tr><th>Nguồn</th><th>Trạng thái</th><th class="num">Số item</th></tr></thead>
+          <thead><tr><th>Nguồn</th><th>Trạng thái</th><th class="num">Số item</th><th class="num">Lỗi liên tiếp</th></tr></thead>
           <tbody>
             {rows.map(([name, s]) => (
               <tr>
@@ -48,6 +59,7 @@ const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e
                   {s.error && <div class="err">{s.error}</div>}
                 </td>
                 <td class="num">{s.count}</td>
+                <td class="num">{streaks[name] ? <strong class={streaks[name] >= STREAK_WARN ? "q-bad" : ""}>{streaks[name]}</strong> : "0"}</td>
               </tr>
             ))}
           </tbody>

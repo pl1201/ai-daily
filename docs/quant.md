@@ -150,6 +150,13 @@ Form nhập tay sau mỗi buổi BRAIN: ý tưởng kinh tế (**bắt buộc đ
 
 Toàn site đổi diện mạo bằng token CSS ở `site/src/styles/academic.css` (nạp cuối): chữ có chân Source Serif 4 tự host (có bộ ký tự tiếng Việt, không gọi bên thứ ba), nền giấy, đầu trang kiểu tạp chí (đường kẻ đôi, điều hướng gạch chân), đường kẻ mảnh thay cho thẻ nổi, bảng kiểu booktabs có chú thích "Bảng n.", khối **Tóm tắt** ở đầu bài học và alpha (plugin `rehype-lesson-structure.mjs`), tiêu đề mục tự đánh số, biểu thức đánh số (n), danh mục **Tài liệu tham khảo** đánh số [n] (trước đây là "Đọc thêm"), từ khóa, chế độ tối, và định dạng in/PDF chỉ giữ nội dung (link hiện URL). Không đổi URL hay dữ liệu.
 
+### Buổi học tối dẫn đường, duyệt nội dung, đồng bộ (ADR-0008)
+
+- **`/quant/session`:** danh sách bước theo thứ trong tuần mẫu, đứng đầu luôn là ôn bài đến hạn. Bước tự nhận biết xong từ dữ liệu thật (đã làm bài của ngày, đã ghi nhật ký, đã xuất sao lưu); bước còn lại bạn tự tick (lưu theo ngày). Có đồng hồ, thanh tiến độ và bản tổng kết cuối buổi. Nút "Bắt đầu buổi học tối nay" ở đầu `/quant`.
+- **`/duyet` (Duyệt nội dung):** liệt kê 107 bản nháp (35 bài học, 60 bài xác suất, 12 alpha), mỗi mục có 3-4 tiêu chí để bạn tick; đủ tiêu chí thì trang sinh lệnh `make approve ARGS="loại:tên ..."`. **Chỉ lệnh do chính bạn chạy** mới đổi `draft` thành `reviewed` (kèm `last_verified`, lint lại, lỗi thì hoàn tác); không có "duyệt tất cả". Trang không sửa file nào.
+- **Đồng bộ Gist** (Cài đặt): sao lưu và gộp tiến độ AI/Ops lẫn Quant giữa các thiết bị qua một Gist của bạn, **mã hóa trong trình duyệt** (PBKDF2 → AES-GCM). Gộp theo hợp, không mất dữ liệu của máy nào; giới hạn: xóa không lan truyền. Token và cụm mật khẩu mặc định chỉ ở tab đang mở, không bao giờ nằm trong file xuất.
+- **Sức khỏe:** thanh cảnh báo khi dữ liệu cũ hơn 30 giờ, đếm ngày lỗi liên tiếp của từng nguồn (/status, tin Telegram từ 3 ngày), `make health`.
+
 ## 9. Bản quyền
 
 - Đề phải **viết mới**: đặt tham số và bối cảnh riêng, không dùng lại câu chữ của nguồn nào. Các khái niệm kinh điển (Bayes, người chơi phá sản, order statistics, Pólya...) là kiến thức chung, nhưng câu hỏi, số liệu và lời giải là của dự án.
@@ -172,7 +179,7 @@ Toàn site đổi diện mạo bằng token CSS ở `site/src/styles/academic.cs
 
 **Đã kiểm chứng thật (2026-12-02, GitHub Actions):** CI xanh (python, site, e2e); `daily` chạy thành công với 6 nguồn quant (arXiv q-fin qua feed dự phòng, GitHub 3 topic, 3 blog) cho 15 tin quant từ 5 nguồn; `quant-evening` chạy thành công (bỏ qua gửi vì chưa có secret); site phục vụ `/quant` và các bài xác suất.
 
-**Chưa kiểm chứng (đừng coi là đã chạy):** gửi Telegram 19:27 thật (chưa có secret trên máy này); cron `quant-evening` chạy thật nhiều ngày; dùng trên iPhone/Android thật (đã kiểm bằng giả lập Pixel 5); xóa dữ liệu trình duyệt trên Safari. Bài xác suất và bài học chưa được chủ dự án duyệt. Hai nguồn trong bài thống kê (SSRN, cppreference) chặn bot nên link chưa được kiểm tự động.
+**Chưa kiểm chứng (đừng coi là đã chạy):** đồng bộ Gist với GitHub thật (mới có test với fetch giả; CORS đã kiểm), lần chạy cron theo lịch đầu tiên (`gh run list --event schedule` hiện rỗng), gửi Telegram 19:27 thật (chưa có secret trên máy này); cron `quant-evening` chạy thật nhiều ngày; dùng trên iPhone/Android thật (đã kiểm bằng giả lập Pixel 5); xóa dữ liệu trình duyệt trên Safari. Bài xác suất và bài học chưa được chủ dự án duyệt. Hai nguồn trong bài thống kê (SSRN, cppreference) chặn bot nên link chưa được kiểm tự động.
 
 ## 11. Để sau
 

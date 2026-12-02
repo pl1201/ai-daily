@@ -11,6 +11,7 @@ import json
 import math
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -63,7 +64,7 @@ class AlphaMeta(BaseModel):
     horizon: Literal["ngắn (vài ngày)", "trung (vài tuần)", "dài (vài tháng)"]
     data_category: str = "Giá - khối lượng"
     status: Literal["draft", "reviewed"]
-    last_verified: str | None = None
+    last_verified: date | None = None
     variants: list[Variant] = Field(default_factory=list)
     references: list[Reference] = Field(default_factory=list)
 

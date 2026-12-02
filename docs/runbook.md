@@ -4,6 +4,7 @@
 
 ## Mục lục
 
+0. [Kiểm chứng lần đầu](#0-kiểm-chứng-lần-đầu-việc-chỉ-bạn-làm-được)
 1. [Kiểm tra nhanh mỗi sáng](#1-kiểm-tra-nhanh-mỗi-sáng)
 2. [Workflow `daily` bị đỏ](#2-workflow-daily-bị-đỏ)
 3. [Trang không có dữ liệu mới](#3-trang-không-có-dữ-liệu-mới)
@@ -17,9 +18,28 @@
 11. [Sự cố môi trường local (Windows)](#11-sự-cố-môi-trường-local-windows)
 12. [Bảng tra cứu nhanh](#12-bảng-tra-cứu-nhanh)
 
+## 0. Kiểm chứng lần đầu (việc chỉ bạn làm được)
+
+Nhiều thứ đã chạy trong test nhưng **chưa ai thấy chạy thật**. Làm lần lượt rồi ghi ngày vào bảng cuối mục.
+
+1. **Kiểm tra tổng quan:** `make health` (cần `gh` đã đăng nhập). Nó báo tuổi dữ liệu, nguồn lỗi liên tiếp, đã có lần chạy theo lịch chưa và secret Telegram. `make health ARGS=--strict` thoát mã 1 nếu có mục ✗.
+2. **Cron 07:07:** sau 07:30 sáng mai chạy `gh run list --workflow daily --event schedule --limit 3`. Phải thấy một lần `schedule` thành công. GitHub có thể trễ vài phút, hiếm khi bỏ lượt. Lặp lại 3 sáng liên tiếp. Cron tắt sau 60 ngày repo không hoạt động: xem mục 5.
+3. **Telegram:** làm theo mục 6, rồi `gh workflow run quant-evening` và `gh workflow run daily`. Phải có 2 tin trên điện thoại. Tin sáng nếu có nguồn lỗi 3 ngày liên tiếp sẽ có dòng ⚠️.
+4. **Cài trên điện thoại (PWA):** mở https://pl1201.github.io/ai-daily/ → "Thêm vào màn hình chính". Bật chế độ máy bay rồi mở lại: trang Hôm nay, bài học của ngày và bài xác suất của ngày phải đọc được. Làm một bài xác suất offline, bật mạng lại, kiểm tiến độ còn.
+5. **Đồng bộ:** Cài đặt → "Đồng bộ giữa các thiết bị". Máy đầu: nhập token và cụm mật khẩu, bấm "Đồng bộ ngay", ghi lại Gist ID. Điện thoại: dán ID, cùng cụm mật khẩu. Kiểm nhật ký và thẻ ôn xuất hiện ở cả hai. (Mới chỉ kiểm bằng GitHub giả.)
+
+| Việc | Ngày bạn kiểm chứng | Kết quả |
+| --- | --- | --- |
+| Cron theo lịch 3 sáng liên tiếp | | |
+| Tin Telegram sáng | | |
+| Tin Telegram tối | | |
+| PWA trên iPhone/Android, offline | | |
+| Đồng bộ Gist giữa hai thiết bị | | |
+
 ## 1. Kiểm tra nhanh mỗi sáng
 
-- Mở site → **Trạng thái** (`/status`): ngày dữ liệu, nguồn nào `Lỗi`, cảnh báo nếu dữ liệu cũ hơn 36 giờ.
+- Mở site → **Trạng thái** (`/status`): ngày dữ liệu, nguồn nào `Lỗi` và số ngày lỗi liên tiếp, cảnh báo nếu dữ liệu cũ hơn 36 giờ. Trang **Hôm nay** tự hiện thanh cảnh báo khi dữ liệu cũ hơn 30 giờ.
+- Hoặc chạy `make health`.
 - Hoặc: `gh run list --workflow daily --limit 3`.
 - Email của GitHub báo khi workflow thất bại (cài đặt thông báo Actions của tài khoản).
 
@@ -114,6 +134,7 @@ Cập nhật: `site/astro.config.mjs` (`site`, `base`), `config/sources.yaml` (`
 
 | Triệu chứng | Nguyên nhân | Cách xử lý |
 | --- | --- | --- |
+| Playwright: `page.goto` lượt đầu treo tới hết 45 giây, chạy lẻ từng test thì qua | `baseURL` dùng `localhost` mà server preview chỉ nghe `127.0.0.1`; Windows thử IPv6 `::1` trước | Đã sửa: `baseURL` là `http://127.0.0.1:4321`. Thêm nữa, nhiều worker cùng lúc làm server preview nghẽn (lỗi ngẫu nhiên ở test khác nhau mỗi lần): local cố định 2 worker (`workers` trong `site/playwright.config.ts`). Nếu vẫn treo: `npx astro preview stop` rồi chạy lại |
 | `uv`: `invalid peer certificate: UnknownIssuer` | máy có chứng chỉ gốc riêng (proxy/phần mềm bảo mật) | `UV_SYSTEM_CERTS=1` (Makefile đã đặt); **đừng** tắt kiểm tra TLS |
 | `httpx`: `CERTIFICATE_VERIFY_FAILED` | `httpx` mặc định dùng bộ chứng chỉ riêng | dự án đã dùng `truststore`; nếu vẫn lỗi, kiểm tra chứng chỉ hệ thống |
 | `uv run pytest` báo thiếu module | gọi nhầm pytest ngoài venv | dùng `uv run python -m pytest` (Makefile đã vậy) |

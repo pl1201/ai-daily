@@ -1,0 +1,122 @@
+---
+import Base from "../../layouts/Base.astro";
+import { baseUrl } from "../../lib/content";
+import { loadPlan } from "../../lib/quant-plan-load";
+import { getProblems } from "../../lib/quant-content";
+
+const plan = loadPlan();
+const problems = (await getProblems()).map((p) => ({ slug: p.id, title: p.data.title, topic: p.data.topic }));
+const data = { plan, problems, base: baseUrl("") };
+---
+
+<Base title="Buổi học tối nay" search={false}>
+  <p class="crumbs"><a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span></p>
+  <header class="page-head">
+    <h1>Buổi học tối nay</h1>
+    <p class="sub" id="session-sub">Đang tải…</p>
+  </header>
+  <noscript><p class="notice">Trang này cần JavaScript để đọc tiến độ trong trình duyệt.</p></noscript>
+
+  <section class="card boxed" aria-labelledby="h-prog">
+    <h2 id="h-prog" class="sec">Tiến độ buổi học</h2>
+    <p class="q-big" id="session-progress">—</p>
+    <progress id="session-bar" value="0" max="1" aria-labelledby="h-prog"></progress>
+    <p class="muted"><span id="session-clock" role="timer" aria-label="Thời gian đã học">00:00</span> đã trôi qua · mục tiêu <span id="session-minutes">—</span> phút · <span id="session-phase"></span></p>
+  </section>
+
+  <ol class="steps" id="steps" aria-label="Các bước"></ol>
+
+  <p id="session-milestone" class="muted"></p>
+  <p><button type="button" id="finish">Kết thúc buổi học</button></p>
+  <section id="summary" class="card boxed" hidden aria-live="polite">
+    <h2 class="sec">Tổng kết</h2>
+    <ul class="q-list" id="summary-list"></ul>
+  </section>
+
+  <script type="application/json" id="quant-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<script>
+  import { $, el, fmtClock } from "../../lib/quant-dom.ts";
+  import { problemOfDay, type Plan } from "../../lib/quant-plan.ts";
+  import { buildSession, progress, sessionGroup, summary, type ProblemRef } from "../../lib/quant-session.ts";
+  import { loadQuant, saveQuant, tick } from "../../lib/quant-state.ts";
+  import { WEEKDAY_LABEL, fmtDay } from "../../lib/quant-topics.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  const data = JSON.parse($("quant-data").textContent || "{}") as { plan: Plan; problems: ProblemRef[]; base: string };
+  const today = todayVN();
+  const KEY = `ai-daily:quant:session-start:${today}`;
+  let start = Date.now();
+  try {
+    const saved = Number(sessionStorage.getItem(KEY));
+    if (saved > 0) start = saved;
+    else sessionStorage.setItem(KEY, String(start));
+  } catch {
+    /* không lưu được thì đồng hồ tính từ lúc mở trang */
+  }
+  const pod = problemOfDay(data.problems.map((p) => p.slug), data.plan, today);
+
+  function render() {
+    const state = loadQuant();
+    const s = buildSession({ plan: data.plan, state, today, base: data.base, problems: data.problems, podSlug: pod });
+    $("session-sub").textContent = `${WEEKDAY_LABEL[s.weekday]} ${fmtDay(today)} · ${s.focus}`;
+    $("session-minutes").textContent = String(s.minutes);
+    $("session-phase").textContent = s.phase ? `giai đoạn ${s.phase}` : "";
+    $("session-milestone").textContent = s.milestone ? `Mốc gần nhất: ${s.milestone.title} (${fmtDay(s.milestone.date)})` : "";
+    const p = progress(s.steps);
+    $("session-progress").textContent = `${p.done}/${p.total} bước bắt buộc`;
+    const bar = $<HTMLProgressElement>("session-bar");
+    bar.max = Math.max(1, p.total);
+    bar.value = p.done;
+    $("steps").replaceChildren(
+      ...s.steps.map((step) => {
+        const input = el("input", { type: "checkbox", checked: step.done, disabled: step.auto, id: `step-${step.id}` });
+        if (!step.auto) {
+          input.addEventListener("change", () => {
+            saveQuant(tick(loadQuant(), sessionGroup(today), step.id, input.checked));
+            render();
+          });
+        }
+        const label = step.href
+          ? el("a", { href: step.href, textContent: step.title })
+          : el("span", { textContent: step.title });
+        const tags = [step.auto ? "tự nhận biết" : "bạn tự tick", ...(step.optional ? ["tùy chọn"] : [])].join(" · ");
+        const li = el(
+          "li",
+          { class: `step${step.done ? " is-done" : ""}` },
+          el("label", { class: "q-check", htmlFor: `step-${step.id}` }, input, el("span", {}, label, el("span", { class: "muted step-detail", textContent: ` ${step.detail}` }), el("span", { class: "mark", textContent: tags }))),
+        );
+        li.dataset.step = step.id;
+        return li;
+      }),
+    );
+    return s;
+  }
+
+  const clock = () => ($("session-clock").textContent = fmtClock(Math.floor((Date.now() - start) / 1000)));
+  clock();
+  setInterval(clock, 1000);
+  render();
+  // Quay lại từ trang bài tập: cập nhật các bước đã tự xong.
+  for (const ev of ["pageshow", "visibilitychange", "focus"]) addEventListener(ev, () => !document.hidden && render());
+
+  $("finish").addEventListener("click", () => {
+    const s = render();
+    const state = loadQuant();
+    const sum = summary(state, today);
+    const p = progress(s.steps);
+    const minutes = Math.max(1, Math.round((Date.now() - start) / 60000));
+    $("summary").hidden = false;
+    $("summary-list").replaceChildren(
+      ...[
+        `${minutes} phút học (mục tiêu ${s.minutes} phút)`,
+        `${p.done}/${p.total} bước bắt buộc hoàn thành`,
+        `${sum.attempts} lượt làm bài xác suất hôm nay, ${sum.correct} đúng`,
+        `${sum.journal} mục nhật ký alpha hôm nay (${sum.passed} qua)`,
+        p.done === p.total ? "Đủ bước. Nghỉ ngơi và hẹn mai." : "Còn bước chưa xong: để mai hoặc làm tiếp ngay nếu còn sức.",
+      ].map((t) => el("li", { textContent: t })),
+    );
+    $("summary").scrollIntoView({ block: "nearest" });
+  });
+</script>

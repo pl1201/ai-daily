@@ -47,6 +47,7 @@ export interface QuantState {
   journal: AlphaEntry[];
   checklist: Record<string, boolean>; // "<YYYY-MM>|<nội dung mục>" -> đã tick
   last_export: string | null; // ISO
+  review: Record<string, string[]>; // tiêu chí duyệt đã tick cho từng bài nháp: "lesson:slug" -> [mã tiêu chí]
   alpha_notes: Record<string, string>; // ghi chú BRAIN riêng của bạn cho từng alpha trong thư viện (slug -> văn bản)
 }
 
@@ -59,6 +60,7 @@ export const emptyQuantState = (): QuantState => ({
   checklist: {},
   last_export: null,
   alpha_notes: {},
+  review: {},
 });
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -127,6 +129,8 @@ export function normalizeQuant(raw: unknown): QuantState {
     }));
   const checklist: Record<string, boolean> = {};
   for (const [k, v] of Object.entries(obj(r.checklist))) if (v === true) checklist[k] = true;
+  const review: Record<string, string[]> = {};
+  for (const [k, v] of Object.entries(obj(r.review))) if (Array.isArray(v)) review[k] = [...new Set(v.filter((x) => typeof x === "string"))].slice(0, 20) as string[];
   const alpha_notes: Record<string, string> = {};
   for (const [k, v] of Object.entries(obj(r.alpha_notes))) if (typeof v === "string" && v.trim() !== "") alpha_notes[k] = v.slice(0, MAX_NOTE);
   return {
@@ -138,6 +142,7 @@ export function normalizeQuant(raw: unknown): QuantState {
     checklist,
     last_export: typeof r.last_export === "string" ? r.last_export : null,
     alpha_notes,
+    review,
   };
 }
 
@@ -364,4 +369,15 @@ export function setAlphaNote(state: QuantState, slug: string, text: string): Qua
   if (text.trim() === "") delete alpha_notes[slug];
   else alpha_notes[slug] = text.slice(0, MAX_NOTE);
   return { ...state, alpha_notes };
+}
+
+// ---- Duyệt nội dung nháp: tick tiêu chí (riêng tư; lệnh `make approve` mới là thứ đổi file) ----
+export function toggleReview(state: QuantState, id: string, criterion: string, on: boolean): QuantState {
+  const cur = new Set(state.review[id] ?? []);
+  if (on) cur.add(criterion);
+  else cur.delete(criterion);
+  const review = { ...state.review };
+  if (cur.size) review[id] = [...cur];
+  else delete review[id];
+  return { ...state, review };
 }

@@ -14,6 +14,10 @@
 - [4.7 Luồng ôn Quant buổi tối](#47-luồng-ôn-quant-buổi-tối)
 - [4.8 Luồng thêm bài xác suất mới](#48-luồng-thêm-bài-xác-suất-mới)
 - [4.9 Luồng học một alpha từ thư viện](#49-luồng-học-một-alpha-từ-thư-viện)
+- [4.10 Luồng đồng bộ giữa các thiết bị](#410-luồng-đồng-bộ-giữa-các-thiết-bị)
+- [4.11 Luồng buổi học tối dẫn đường](#411-luồng-buổi-học-tối-dẫn-đường)
+- [4.12 Luồng duyệt nội dung nháp](#412-luồng-duyệt-nội-dung-nháp)
+- [4.13 Luồng theo dõi sức khỏe](#413-luồng-theo-dõi-sức-khỏe)
 
 ---
 
@@ -372,3 +376,97 @@ localStorage]
 | Alpha, lint, dấu vân tay | `quant/alphas/*.md`, `crawler/alphas.py`, `quant/alphas/_fingerprints.json` |
 | Trang | `site/src/pages/quant/alpha/index.astro`, `site/src/pages/quant/alpha/[slug].astro` |
 | Ghi chú BRAIN, điền sẵn nhật ký | `site/src/lib/quant-state.ts` (`alpha_notes`), `site/src/pages/quant/journal.astro` (`?idea=&expr=`) |
+
+---
+
+## 4.10 Luồng đồng bộ giữa các thiết bị
+
+```mermaid
+flowchart TD
+  S[Cài đặt: nhập token Gist
+và cụm mật khẩu] --> P{Đã có Gist?}
+  P -->|chưa| C[Tạo Gist bí mật
+chứa bản mã hóa]
+  P -->|rồi| G[Tải Gist về]
+  G --> D[Giải mã trong trình duyệt
+sai mật khẩu thì dừng]
+  D --> M[Gộp theo hợp:
+thẻ ôn, nhật ký, điểm thi thử...]
+  M --> L[Ghi vào localStorage]
+  L --> U[Mã hóa bản đã gộp
+và PATCH lên Gist]
+  C --> L
+```
+
+| Bước | File |
+| --- | --- |
+| Mã hóa, giải mã | `site/src/lib/sync-crypto.ts` |
+| Gộp, gọi API Gist | `site/src/lib/sync.ts` |
+| Giao diện | `site/src/pages/settings.astro` |
+
+## 4.11 Luồng buổi học tối dẫn đường
+
+```mermaid
+flowchart LR
+  A[Quant: Bắt đầu buổi học] --> B[Danh sách bước theo thứ
+trong tuần mẫu]
+  B --> C[Bước tự nhận biết xong:
+bài đến hạn, bài của ngày,
+nhật ký, sao lưu]
+  B --> D[Bước tick tay:
+đọc bài, phiên BRAIN]
+  C --> E[Tổng kết: bước xong,
+số phút, đúng/sai hôm nay]
+  D --> E
+```
+
+| Bước | File |
+| --- | --- |
+| Dựng bước (thuần hàm) | `site/src/lib/quant-session.ts` |
+| Trang | `site/src/pages/quant/session.astro` |
+
+## 4.12 Luồng duyệt nội dung nháp
+
+```mermaid
+flowchart TD
+  A[/duyet: danh sách bài nháp/] --> B[Đọc bài, tick từng tiêu chí
+lưu localStorage]
+  B --> C{Đủ tiêu chí?}
+  C -->|chưa| A
+  C -->|rồi| D[Sao chép lệnh
+make approve ARGS=...]
+  D --> E[Bạn tự chạy lệnh trong terminal]
+  E --> F[approve.py: draft thành reviewed
+thêm last_verified, lint lại,
+lỗi thì hoàn tác]
+  F --> G[Bạn commit]
+```
+
+| Bước | File |
+| --- | --- |
+| Trang duyệt | `site/src/pages/duyet.astro`, `site/src/lib/review-checklist.ts` |
+| Lệnh duyệt | `crawler/approve.py` (`make approve`) |
+
+## 4.13 Luồng theo dõi sức khỏe
+
+```mermaid
+flowchart TD
+  CR[Cron 07:07 VN] --> DATA[data/ngày.json]
+  DATA --> SITE[Site]
+  SITE --> ST{Dữ liệu cũ hơn 30 giờ?}
+  ST -->|có| BAN[Thanh cảnh báo trên Hôm nay]
+  DATA --> STK[Đếm ngày lỗi liên tiếp
+của từng nguồn]
+  STK --> STAT[/status/]
+  STK --> TG[Tin Telegram: cảnh báo
+nguồn lỗi từ 3 ngày]
+  YOU[make health] --> GH[gh: lần chạy theo lịch,
+secret] --> REP[Báo cáo]
+  DATA --> REP
+```
+
+| Bước | File |
+| --- | --- |
+| Tuổi dữ liệu, thanh cảnh báo | `site/src/lib/update-schedule.ts`, `site/src/components/Today.astro` |
+| Đếm ngày lỗi liên tiếp | `crawler/health.py`, `site/src/lib/health.ts` (đối chiếu bằng `tests/golden/failure_streaks.json`) |
+| Kiểm tra chủ động | `make health` |

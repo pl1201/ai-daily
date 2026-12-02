@@ -10,9 +10,13 @@ export default defineConfig({
   expect: { timeout: 7_000 },
   fullyParallel: false, // dùng chung một máy chủ; trạng thái nằm trong từng context nên song song vẫn an toàn, nhưng giữ đơn giản
   retries: process.env.CI ? 1 : 0,
+  // Máy local: nhiều worker cùng đánh vào một server preview làm điều hướng treo ngẫu nhiên; 2 worker vừa ổn định vừa nhanh hơn.
+  workers: process.env.CI ? undefined : 2,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: `http://localhost:${PORT}/ai-daily/`,
+    // 127.0.0.1, không phải localhost: trên Windows localhost thử IPv6 (::1) trước trong khi server chỉ nghe IPv4,
+    // làm lượt tải đầu của mỗi worker có thể treo tới hết thời gian chờ.
+    baseURL: `http://127.0.0.1:${PORT}/ai-daily/`,
     trace: "retain-on-failure",
     locale: "vi-VN",
     timezoneId: "Asia/Ho_Chi_Minh",

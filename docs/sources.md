@@ -61,6 +61,7 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 | `schedule` của Actions | Chạy mỗi sáng | UTC; chỉ chạy trên default branch; chu kỳ tối thiểu 5 phút; **có thể trễ hoặc bị bỏ khi tải cao, đặc biệt đầu mỗi giờ**; **repo public bị tự tắt cron sau 60 ngày không có hoạt động** | Dùng; cron đặt `7 0 * * *` (07:07 giờ VN) để tránh đầu giờ; commit dữ liệu mỗi ngày là "hoạt động" nhưng chưa xác minh commit của bot có được tính (xem mục 5) | [doc] |
 | GitHub Models | Agent biên tập (spec 8.1) | **Đã ngừng hoàn toàn từ 2026-07-30**: playground, catalog, inference API và BYOK không còn | **BỎ.** Xem [ADR-0002](decisions/ADR-0002-agent-provider.md) | [doc] [live] trang chính thức ghi "GitHub Models has been retired" |
 | Ollama | Agent biên tập chạy local (`make crawl`) | Miễn phí, chạy trên máy 8 GB VRAM với model nhỏ (cỡ 3B–8B lượng tử hóa). API: `POST /api/generate` với `model`, `prompt`, `format` (`json` hoặc JSON schema), `stream`, `options`; kết quả ở `response` | Dùng, tùy chọn | [doc] đọc `docs/api.md` chính thức 2026-12-01. **Chưa chạy được trên máy phát triển (chưa cài Ollama)** |
+| GitHub Gist API | Đồng bộ tiến độ giữa các thiết bị, gọi từ trình duyệt bằng token của chính bạn (ADR-0008) | `POST /gists` (tạo, `public: false`, `files.<tên>.content`), `PATCH /gists/{id}`, `GET /gists/{id}`; nội dung mỗi file tối đa 1 MB qua API (`truncated: true` nếu vượt). Header gợi ý `X-GitHub-Api-Version: 2026-03-10`. Gist "bí mật" **không riêng tư**: ai có link đọc được, nên nội dung được mã hóa trong trình duyệt trước khi tải lên | Dùng, tùy chọn | [doc] `docs.github.com/en/rest/gists/gists` đọc 2026-12-02. [live] preflight CORS của `api.github.com` cho `POST/PATCH` với `Authorization` và `X-GitHub-Api-Version` trả `Access-Control-Allow-Origin: *`. Trang quyền của token tinh chỉnh liệt kê "Gists" (ghi) nhưng **không có dòng cho đọc**: nếu token tinh chỉnh không đọc được, dùng token classic scope `gist`. **Chưa kiểm chứng với GitHub thật** (test dùng fetch giả) |
 | Telegram Bot API | Tin nhắn buổi sáng | Miễn phí ("at no cost"); 1 tin/giây/chat; nhóm ≤ 20 tin/phút; broadcast ≤ ~30 tin/giây; 429 khi vượt. Ta gửi 1 tin/ngày | Dùng, tùy chọn | [doc] giới hạn; [doc] `sendMessage`: `text` bắt buộc 1-4096 ký tự sau khi phân tích thực thể, `parse_mode` tùy chọn, `chat_id` bắt buộc, xem trước link qua `link_preview_options` (đọc văn bản gốc 2026-12-01) |
 
 ## 3. Nguồn bị bỏ và lý do
@@ -78,6 +79,12 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 | Alpha Architect (`alphaarchitect.com`) | `robots.txt` trả trang thử thách Cloudflare ("Just a moment...") cho client tự động: nhiều khả năng chặn bot từ IP của Actions | Quantocracy thường dẫn tới bài của họ |
 | QuantConnect blog | Feed trả 0 mục (2026-12-02) | Không |
 | Bất kỳ trang của WorldQuant BRAIN | Quy tắc dự án (ADR-0006): không kết nối, không scrape, không đọc | Người dùng tự nhập tay |
+
+### Đã cân nhắc và hoãn
+
+| Hạng mục | Lý do hoãn |
+| --- | --- |
+| Dữ liệu giá thật cho thư viện alpha | Chưa có nguồn miễn phí đã kiểm chứng điều khoản. Dữ liệu giá thường cấm phân phối lại mà repo là public; thư viện alpha hiện chỉ dùng dữ liệu giả. Nếu làm, phải chạy `source-scout` trước |
 
 ## 4. Ngân sách request mỗi ngày
 

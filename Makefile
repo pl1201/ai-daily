@@ -1,7 +1,7 @@
 # Học mỗi ngày. Chạy `make help` để xem lệnh.
 # Windows: dùng Git Bash (đi kèm Git for Windows) để chạy make.
 .DEFAULT_GOAL := help
-.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score verify-problems quant-lint quant-report quant-evening alpha-lab
+.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score verify-problems quant-lint quant-report quant-evening alpha-lab health approve
 
 # uv trên một số máy Windows/proxy cần kho chứng chỉ hệ thống để tải gói.
 export UV_SYSTEM_CERTS ?= 1
@@ -79,3 +79,9 @@ quant-evening:  ## In tin Telegram "Quant tối nay" ra màn hình (không gửi
 
 alpha-lab:  ## Lint thư viện alpha và so dấu vân tay trên dữ liệu giả; ARGS=--write để cập nhật _fingerprints.json
 	$(PY) -m crawler.alphas $(ARGS)
+
+health:  ## Kiểm tra sức khỏe: dữ liệu, lần chạy theo lịch, secret Telegram (cần gh); ARGS=--strict để thoát mã 1 khi có lỗi
+	$(PY) -m crawler.health $(ARGS)
+
+approve:  ## CHỈ chủ dự án chạy: make approve ARGS="lesson:track/ten problem:slug alpha:slug" (thêm --dry-run để xem trước)
+	$(PY) -m crawler.approve $(ARGS)

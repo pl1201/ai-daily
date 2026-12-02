@@ -84,6 +84,16 @@ export function listAllDays(): { date: string; items: number; archived: boolean 
   return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Trạng thái nguồn của `n` ngày gần nhất (mới nhất trước), để tính số ngày lỗi liên tiếp. */
+export function loadRecentStatuses(n = 14): Record<string, string>[] {
+  const out: Record<string, string>[] = [];
+  for (const d of loadIndex().days.slice(0, n)) {
+    const day = loadDay(d.date);
+    if (day) out.push(Object.fromEntries(Object.entries(day.sources).map(([k, v]) => [k, v.status])));
+  }
+  return out;
+}
+
 export const SOURCE_LABEL: Record<string, string> = {
   hackernews: "Hacker News",
   lobsters: "Lobsters",

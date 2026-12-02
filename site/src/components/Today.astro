@@ -54,6 +54,11 @@ const precache = [lesson ? baseUrl(`/lesson/${lesson.id}`) : "", baseUrl("/conte
         </p>
         {
           !archive && (
+            <p class="notice" id="stale-note" role="alert" data-generated={day.generated_at} hidden></p>
+          )
+        }
+        {
+          !archive && (
             <p class="update-status" id="update-status" role="status">
               <span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate()}.</span>
             </p>
@@ -112,4 +117,13 @@ const precache = [lesson ? baseUrl(`/lesson/${lesson.id}`) : "", baseUrl("/conte
 
 <script>
   import "../lib/item-actions.ts";
+  import { staleMessage } from "../lib/update-schedule.ts";
+
+  // Site tĩnh: nếu cron ngừng thì trang vẫn hiện tin cũ mà không báo. Tính tuổi dữ liệu theo giờ của người xem.
+  const note = document.getElementById("stale-note");
+  const msg = note ? staleMessage(note.dataset.generated ?? "") : null;
+  if (note && msg) {
+    note.textContent = msg;
+    note.hidden = false;
+  }
 </script>

@@ -90,7 +90,7 @@ const alphas = defineCollection({
     horizon: z.string(),
     data_category: z.string(),
     status: z.enum(["draft", "reviewed"]),
-    last_verified: z.string().nullable().optional(),
+    last_verified: z.coerce.date().nullable().optional(),
     variants: z.array(z.object({ expression: z.string(), note: z.string() })).max(3),
     references: z.array(z.object({ title: z.string(), note: z.string(), url: z.string().url().optional() })),
   }),

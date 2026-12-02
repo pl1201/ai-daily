@@ -26,3 +26,17 @@ export function formatNextUpdate(now: Date = new Date()): string {
   const n = nextUpdate(now);
   return `${n.time} ngày ${n.date.split("-").reverse().join("/")}`;
 }
+
+/** Dữ liệu cũ quá ngưỡng này (giờ) nghĩa là đã lỡ ít nhất một lần cập nhật 07:07. Giống crawler/health.py::STALE_HOURS. */
+export const STALE_HOURS = 30;
+
+export function dataAgeHours(generatedAt: string, now: Date = new Date()): number {
+  return (now.getTime() - new Date(generatedAt).getTime()) / 3_600_000;
+}
+
+export function staleMessage(generatedAt: string, now: Date = new Date()): string | null {
+  const h = dataAgeHours(generatedAt, now);
+  if (!Number.isFinite(h) || h <= STALE_HOURS) return null;
+  const days = Math.floor(h / 24); // dưới 48 giờ vẫn nói bằng giờ cho rõ
+  return `Tin trên trang này đã ${h >= 48 ? `${days} ngày` : `${Math.floor(h)} giờ`} tuổi: lần cập nhật gần đây có thể đã không chạy. Xem trang Trạng thái hoặc chạy "make health".`;
+}

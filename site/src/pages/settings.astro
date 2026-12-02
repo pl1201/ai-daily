@@ -47,6 +47,41 @@ import { TRACKS, TRACK_LABEL } from "../lib/schedule";
   </section>
 
   <section>
+    <h2>Đồng bộ giữa các thiết bị (Gist mã hóa)</h2>
+    <p class="muted">
+      Sao lưu và gộp tiến độ qua một Gist của chính bạn, không có máy chủ nào khác. Nội dung được <strong>mã hóa ngay trong trình duyệt</strong> bằng
+      cụm mật khẩu của bạn trước khi tải lên (Gist "bí mật" chỉ là không liệt kê công khai, ai có link vẫn đọc được). Gộp theo hợp: không mất dữ liệu
+      của máy nào; giới hạn: mục đã xóa ở một máy có thể quay lại khi đồng bộ với máy còn giữ nó.
+    </p>
+    <div class="sync-grid">
+      <label>Token GitHub (quyền Gists)
+        <input type="password" id="sync-token" autocomplete="off" spellcheck="false" placeholder="ghp_… hoặc github_pat_…" />
+      </label>
+      <label>Cụm mật khẩu mã hóa (ít nhất 8 ký tự, bạn tự nhớ: mất là không khôi phục được)
+        <input type="password" id="sync-pass" autocomplete="off" />
+      </label>
+      <label>Gist ID (để trống ở thiết bị đầu tiên; thiết bị khác dán ID đã hiện sau lần đồng bộ đầu)
+        <input type="text" id="sync-gist" autocomplete="off" spellcheck="false" />
+      </label>
+      <label class="opt"><input type="checkbox" id="sync-remember" /> <span>Ghi nhớ token và cụm mật khẩu trên thiết bị này (mặc định chỉ giữ trong tab đang mở)</span></label>
+    </div>
+    <p>
+      <button type="button" id="sync-run">Đồng bộ ngay</button>
+      <button type="button" class="secondary" id="sync-forget">Quên token</button>
+    </p>
+    <p role="status" id="sync-msg" aria-live="polite"></p>
+    <details class="muted">
+      <summary>Cách tạo token và lưu ý bảo mật</summary>
+      <ol>
+        <li>Vào <a href="https://github.com/settings/tokens" target="_blank" rel="noopener noreferrer">github.com/settings/tokens</a>, tạo token chỉ có quyền Gists (token tinh chỉnh: "Gists" ghi; hoặc token classic: scope <code>gist</code>).</li>
+        <li>Token và cụm mật khẩu <strong>không bao giờ</strong> nằm trong file xuất JSON hay bản sao lưu.</li>
+        <li><code>localStorage</code> dùng chung cho cả địa chỉ <code>pl1201.github.io</code>: mọi trang GitHub Pages khác của cùng tài khoản đọc được. Vì vậy mặc định token chỉ ở tab đang mở.</li>
+        <li>Chưa kiểm chứng với GitHub thật trong dự án; nếu token tinh chỉnh không đọc được Gist, hãy dùng token classic.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section>
     <h2>Xóa dữ liệu</h2>
     <p class="muted">Xóa mọi tiến độ (đã đọc, đã lưu, thẻ ôn tập, streak) khỏi trình duyệt này.</p>
     <button type="button" id="reset" class="secondary">Xóa tất cả</button>
@@ -54,7 +89,9 @@ import { TRACKS, TRACK_LABEL } from "../lib/schedule";
 </Base>
 
 <script>
-  import { emptyState, exportJson, importJson, load, save, type AppState } from "../lib/state.ts";
+  import { emptyState, exportJson, importJson, load, save, safeStorage, type AppState } from "../lib/state.ts";
+  import { loadQuant, saveQuant } from "../lib/quant-state.ts";
+  import { forgetSecrets, githubGist, loadSyncConfig, saveSyncConfig, SyncError, syncNow } from "../lib/sync.ts";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const msg = $("msg");
@@ -125,6 +162,61 @@ import { TRACKS, TRACK_LABEL } from "../lib/schedule";
       applyTheme("auto");
       commit(emptyState(), "Đã xóa.");
     }
+  });
+
+  // ---- Đồng bộ qua Gist mã hóa (ADR-0008) ----
+  const session = (() => {
+    try {
+      return sessionStorage;
+    } catch {
+      return null;
+    }
+  })();
+  const local = safeStorage();
+  const memory = new Map<string, string>();
+  const stores = {
+    local: local ?? { getItem: (k: string) => memory.get(k) ?? null, setItem: (k: string, v: string) => void memory.set(k, v), removeItem: (k: string) => void memory.delete(k) },
+    session: session ?? { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  };
+  const cfg = loadSyncConfig(stores.local, stores.session);
+  $<HTMLInputElement>("sync-token").value = cfg.token;
+  $<HTMLInputElement>("sync-pass").value = cfg.passphrase;
+  $<HTMLInputElement>("sync-gist").value = cfg.gist_id ?? "";
+  $<HTMLInputElement>("sync-remember").checked = cfg.remember;
+  const syncMsg = $("sync-msg");
+
+  $("sync-run").addEventListener("click", async () => {
+    const token = $<HTMLInputElement>("sync-token").value.trim();
+    const passphrase = $<HTMLInputElement>("sync-pass").value;
+    const gistId = $<HTMLInputElement>("sync-gist").value.trim() || null;
+    if (!token) return void (syncMsg.textContent = "Hãy nhập token GitHub (quyền Gists).");
+    if (passphrase.length < 8) return void (syncMsg.textContent = "Cụm mật khẩu cần ít nhất 8 ký tự.");
+    const run = $<HTMLButtonElement>("sync-run");
+    run.disabled = true;
+    syncMsg.textContent = "Đang đồng bộ…";
+    try {
+      const result = await syncNow({ api: githubGist(token), gistId, passphrase, local: { app: state, quant: loadQuant() } });
+      state = result.app;
+      const okApp = save(state);
+      const okQuant = saveQuant(result.quant);
+      saveSyncConfig({ gist_id: result.gistId, token, passphrase, remember: $<HTMLInputElement>("sync-remember").checked }, stores.local, stores.session);
+      $<HTMLInputElement>("sync-gist").value = result.gistId;
+      const a = result.added;
+      const got = a ? `Nhận thêm: ${a.journal} mục nhật ký, ${a.attempts} lượt làm bài, ${a.mocks} lần thi thử, ${a.cards} thẻ ôn, ${a.saved} mục đã lưu. ` : "";
+      syncMsg.textContent = `${result.created ? "Đã tạo Gist mới. Ghi lại ID để nhập ở thiết bị khác. " : "Đã đồng bộ. "}${got}${okApp && okQuant ? "" : "Cảnh báo: trình duyệt chặn lưu cục bộ. "}Gist ID: ${result.gistId}`;
+      paint();
+    } catch (err) {
+      syncMsg.textContent = err instanceof SyncError || err instanceof Error ? err.message : "Đồng bộ lỗi.";
+    } finally {
+      run.disabled = false;
+    }
+  });
+  $("sync-forget").addEventListener("click", () => {
+    forgetSecrets(stores.local, stores.session);
+    $<HTMLInputElement>("sync-token").value = "";
+    $<HTMLInputElement>("sync-pass").value = "";
+    $<HTMLInputElement>("sync-remember").checked = false;
+    syncMsg.textContent = "Đã xóa token và cụm mật khẩu khỏi trình duyệt này (Gist ID được giữ).";
   });
 
   paint();

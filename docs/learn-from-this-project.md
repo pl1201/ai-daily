@@ -21,6 +21,7 @@ Mỗi mục: công nghệ là gì (ngắn), tài liệu gốc, và **đoạn cod
 15. [Dùng Claude Code: subagent và slash command](#15-dùng-claude-code-subagent-và-slash-command)
 16. [Mô phỏng Monte Carlo để kiểm chứng đáp án](#16-mô-phỏng-monte-carlo-để-kiểm-chứng-đáp-án)
 17. [Hai phiên bản của cùng một thuật toán](#17-hai-phiên-bản-của-cùng-một-thuật-toán)
+18. [Mã hóa phía trình duyệt và gộp dữ liệu](#18-mã-hóa-phía-trình-duyệt-và-gộp-dữ-liệu)
 
 ## 1. GitHub Actions và cron
 
@@ -123,3 +124,10 @@ Mỗi mục: công nghệ là gì (ngắn), tài liệu gốc, và **đoạn cod
 
 **Là gì.** Lộ trình Quant (việc tối nay, mốc gần nhất, bài của ngày) được tính ở Python (tin Telegram) *và* TypeScript (trang web). Để hai bản không lệch nhau, một file golden `tests/golden/quant_plan.json` do Python sinh ra và test TypeScript đọc lại: ngày đầu, ngày cuối, ngày đúng mốc, ngày ngoài lộ trình đều được so.
 **Đọc:** [`crawler/quant.py`](../crawler/quant.py), [`site/src/lib/quant-plan.ts`](../site/src/lib/quant-plan.ts), [`site/tests/quant-plan.test.ts`](../site/tests/quant-plan.test.ts).
+
+## 18. Mã hóa phía trình duyệt và gộp dữ liệu
+
+**Là gì.** Muốn đồng bộ giữa các thiết bị mà không có máy chủ riêng, ta dùng nơi lưu trữ của bên thứ ba (một Gist) nhưng **mã hóa trước khi tải lên**, để bên đó chỉ thấy dữ liệu vô nghĩa. Mật khẩu đi qua PBKDF2 (làm chậm đoán mật khẩu) ra khóa AES-GCM (mã hóa có xác thực: sửa một bit là giải mã lỗi). Khi hai thiết bị cùng sửa, ta **gộp theo hợp**: phép gộp phải giao hoán và lũy đẳng (gộp hai lần không đổi gì), và test kiểm đúng các tính chất đó.
+**Điều cần nhớ.** Gist "bí mật" không riêng tư. `localStorage` dùng chung cho cả origin nên token mặc định chỉ để ở `sessionStorage`. Gộp theo hợp không lan truyền được thao tác xóa; muốn vậy cần "bia mộ" (tombstone), một đánh đổi đã ghi trong ADR-0008.
+**Tài liệu:** [Web Crypto (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API) · [REST API Gists](https://docs.github.com/en/rest/gists/gists)
+**Đọc:** [`site/src/lib/sync-crypto.ts`](../site/src/lib/sync-crypto.ts), [`sync.ts`](../site/src/lib/sync.ts), [`site/tests/sync.test.ts`](../site/tests/sync.test.ts) (Gist giả trong bộ nhớ), [`site/e2e/ops.spec.ts`](../site/e2e/ops.spec.ts).
