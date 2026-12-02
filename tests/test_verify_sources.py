@@ -83,7 +83,7 @@ def test_arxiv_api_outage_is_a_warning_not_a_crash(monkeypatch, capsys):
     from crawler import verify_sources as vs
 
     src = Source(title="Doc", url="https://example.org/d", kind="official")
-    pap = Source(title="X", url="https://arxiv.org/abs/2210.17323", kind="paper")
+    pap = Source(title="Một paper thử", url="https://arxiv.org/abs/2210.17323", kind="paper")
     monkeypatch.setattr(vs, "collect", lambda: ({"lesson/a": [src, pap]}, {src.url: ["lesson/a"]}))
     monkeypatch.setattr(vs, "check_links", lambda urls, client, **kw: ([], []))
 
