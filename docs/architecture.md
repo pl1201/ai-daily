@@ -20,7 +20,7 @@ Không có server. Toàn bộ hệ thống là một **pipeline chạy theo lị
 flowchart TB
   subgraph GH[GitHub - miễn phí, repo public]
     direction TB
-    CRON[Actions cron\n23:07 UTC] --> CRAWLER
+    CRON[Actions cron\n00:07 UTC = 07:07 VN] --> CRAWLER
     subgraph CRAWLER[crawler/ Python 3.12]
       AD[adapters/] --> PIPE[pipeline/\nnormalize - dedupe - rank]
       PIPE --> AG[agent/ tùy chọn]
@@ -102,5 +102,5 @@ Chi tiết ở [flows.md](flows.md) mục 4.5. Tóm tắt:
 | --- | --- | --- |
 | Agent dùng GitHub Models trong Actions | Dịch vụ đã ngừng 2026-07-30 | Agent chỉ chạy **local bằng Ollama**; interface cho phép thêm provider miễn phí khác sau ([ADR-0002](decisions/ADR-0002-agent-provider.md)) |
 | RSS từ Anthropic, Meta AI | Không có RSS chính thức (404) | Bỏ theo đúng luật "không có RSS thì bỏ"; thêm Meta Engineering, NVIDIA, AWS, Mistral, Google ([ADR-0003](decisions/ADR-0003-source-selection.md)) |
-| Cron 06:00 VN (23:00 UTC) | Đầu giờ là lúc tải cao, dễ trễ/bỏ | Đặt `7 23 * * *` |
+| Cron 07:00 VN (00:00 UTC) | Đầu giờ là lúc tải cao, dễ trễ/bỏ | Đặt `7 0 * * *` (07:07 VN) |
 | HN: "API chính thức hoặc Algolia" | Firebase cần 500 request item để xếp theo điểm | Dùng Algolia (1 request, lọc theo điểm + thời gian); Firebase là dự phòng |

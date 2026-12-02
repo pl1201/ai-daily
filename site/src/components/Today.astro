@@ -3,6 +3,7 @@ import ItemCard from "./ItemCard.astro";
 import LessonCard from "./LessonCard.astro";
 import { baseUrl, getLessons, getTerms } from "../lib/content";
 import { formatDate, formatDateTime, loadLatest, type DailyData } from "../lib/data";
+import { UPDATE_TEXT, formatNextUpdate } from "../lib/update-schedule";
 
 interface Props {
   /** Ngày cần hiển thị; bỏ trống thì lấy ngày mới nhất. */
@@ -51,6 +52,13 @@ const precache = [lesson ? baseUrl(`/lesson/${lesson.id}`) : "", baseUrl("/conte
           {formatDate(day.date)} · cập nhật {formatDateTime(day.generated_at)}
           {archive && " · bản lưu trữ"}
         </p>
+        {
+          !archive && (
+            <p class="update-status" id="update-status" role="status">
+              <span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate()}.</span>
+            </p>
+          )
+        }
       </header>
 
       {lesson && (

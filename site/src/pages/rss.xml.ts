@@ -36,7 +36,7 @@ export async function GET(context: APIContext) {
   <channel>
     <title>Học mỗi ngày</title>
     <link>${esc(site)}</link>
-    <description>Tin dev và AI, repo mới, paper mới. Tự động cập nhật mỗi sáng.</description>
+    <description>Tin dev và AI, repo mới, paper mới. Tự động cập nhật mỗi ngày lúc 7h sáng (giờ Việt Nam).</description>
     <language>vi</language>
 ${items}
   </channel>

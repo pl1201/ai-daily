@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { formatDateTime, loadIndex, loadLatest, sourceLabel } from "../lib/data";
+import { UPDATE_TEXT, formatNextUpdate } from "../lib/update-schedule";
 
 const day = loadLatest();
 const index = loadIndex();
@@ -12,6 +13,7 @@ const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e
   <header class="page-head">
     <h1>Trạng thái</h1>
     <p class="sub">Lần chạy gần nhất và tình trạng từng nguồn.</p>
+    <p class="update-status" role="status"><span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate()}.</span></p>
   </header>
 
   {

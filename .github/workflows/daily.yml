@@ -1,10 +1,11 @@
 name: daily
 
-# 06:07 giờ Việt Nam (23:07 UTC). Tránh đầu giờ vì lúc đó Actions tải cao, cron dễ trễ hoặc bị bỏ.
+# 07:07 giờ Việt Nam (00:07 UTC). Tránh đầu giờ vì lúc đó Actions tải cao, cron dễ trễ hoặc bị bỏ.
+# Giao diện nói "mỗi ngày lúc 7h sáng" (site/src/lib/update-schedule.ts, có test khớp với dòng cron này).
 # Build và deploy nằm CÙNG workflow: commit bằng GITHUB_TOKEN không kích hoạt workflow khác.
 on:
   schedule:
-    - cron: "7 23 * * *"
+    - cron: "7 0 * * *"
   workflow_dispatch:
 
 permissions:

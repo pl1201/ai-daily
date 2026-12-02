@@ -37,7 +37,7 @@ make crawl               # ghi data/<hôm nay>.json
 make build               # build site + chỉ mục tìm kiếm
 ```
 
-Trên GitHub: workflow `daily` chạy lúc 06:07 giờ Việt Nam; chạy tay bằng `gh workflow run daily`. Chi tiết vận hành ở [docs/runbook.md](docs/runbook.md).
+Trên GitHub: workflow `daily` chạy lúc 07:07 giờ Việt Nam mỗi ngày (site ghi "cập nhật mỗi ngày lúc 7h sáng"); chạy tay bằng `gh workflow run daily`. Chi tiết vận hành ở [docs/runbook.md](docs/runbook.md).
 
 ## Tài liệu
 

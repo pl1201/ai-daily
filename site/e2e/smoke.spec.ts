@@ -285,3 +285,32 @@ test.describe("Giao diện điện thoại", () => {
     expect(small).toEqual([]);
   });
 });
+
+test.describe("Trạng thái cập nhật tin", () => {
+  test("Hôm nay và /status ghi cập nhật mỗi ngày lúc 7h sáng kèm lần kế tiếp", async ({ page }) => {
+    await page.goto("");
+    const s = page.locator("#update-status");
+    await expect(s).toContainText("cập nhật thêm mỗi ngày lúc 7h sáng");
+    await expect(s).toContainText("giờ Việt Nam");
+    await expect(page.locator("#next-update")).toHaveText(/^Lần kế tiếp: 07:07 ngày \d{2}\/\d{2}\/\d{4}\.$/);
+    await page.goto("status");
+    await expect(page.locator(".update-status")).toContainText("7h sáng");
+    await expect(page.locator(".site-footer")).toContainText("mỗi ngày lúc 7h sáng");
+  });
+
+  test("lần kế tiếp tính theo giờ Việt Nam: 06:30 sáng thì là hôm nay, 08:00 thì là ngày mai", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-02T06:30:00+07:00"));
+    await page.goto("");
+    await expect(page.locator("#next-update")).toContainText("07:07 ngày 02/12/2026");
+    await page.clock.setFixedTime(new Date("2026-12-02T08:00:00+07:00"));
+    await page.goto("");
+    await expect(page.locator("#next-update")).toContainText("07:07 ngày 03/12/2026");
+  });
+
+  test("bản lưu trữ không hiện dòng trạng thái cập nhật", async ({ page }) => {
+    await page.goto("archive");
+    const link = page.locator('.archive-list a').first();
+    await link.click();
+    await expect(page.locator("#update-status")).toHaveCount(0);
+  });
+});

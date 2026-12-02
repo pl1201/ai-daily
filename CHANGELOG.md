@@ -14,6 +14,10 @@
 - **Đã chạy thật trên GitHub (2026-12-02):** CI xanh, `daily` với nguồn tin quant (15 tin từ 5 nguồn), `quant-evening` (bỏ qua gửi vì thiếu secret).
 - **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening` nhiều ngày liên tiếp, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
+### Lịch cập nhật 7h sáng (2026-12-02)
+
+- Cron của `daily` đổi từ `7 23 * * *` (06:07 giờ VN) sang `7 0 * * *` (07:07 giờ VN). Trang Hôm nay và /status ghi "Tin được tự động cập nhật thêm mỗi ngày lúc 7h sáng (giờ Việt Nam, có thể trễ vài phút)" kèm "Lần kế tiếp". `update-schedule.ts` có test khớp với dòng cron trong workflow. Chưa kiểm chứng: lần chạy theo cron 07:07 đầu tiên (ngày mai).
+
 ### Thư viện alpha và giao diện học thuật (2026-12-02)
 
 - **Thư viện alpha** (`/quant/alpha`, 12 alpha, 6 họ): ý tưởng kinh tế, giải nghĩa biểu thức, biểu thức chạy được bằng bộ đánh giá an toàn (duyệt AST) trên dữ liệu giả, dấu vân tay (turnover, Sharpe trên bảng ngẫu nhiên và bảng có hiệu ứng đảo chiều, ma trận tương quan) được CI chạy lại; ô **Ghi chú BRAIN** riêng tư (localStorage, `alpha_notes`); nút điền sẵn nhật ký. ADR-0007.
