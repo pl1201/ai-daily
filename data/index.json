@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-01",
+  "latest": "2026-12-02",
   "days": [
+    {
+      "date": "2026-12-02",
+      "items": 57,
+      "sources_failed": [
+        "arxiv"
+      ],
+      "lesson": "devops-sre/docker-image-best-practices"
+    },
     {
       "date": "2026-12-01",
       "items": 60,
