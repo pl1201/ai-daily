@@ -2,6 +2,10 @@
 
 ## [Chưa phát hành]
 
+### Giai đoạn 7 – Mục Quant (đang làm)
+
+- **Q0 (2026-12-02):** `QUANT.md`, `docs/quant.md`, hai luồng 4.7 và 4.8 trong `docs/flows.md`, ADR-0006 (8 quyết định). Chưa có code.
+
 ### Giai đoạn 6 – Hoàn thiện (2026-12-02)
 
 - **Sự cố thật phát hiện khi chạy `daily` trên GitHub và đã sửa:** (1) `git add data archive` lỗi khi `archive/` chưa tồn tại; (2) API arXiv trả 403 từ runner GitHub (và cả từ máy phát triển) nên thêm đường dự phòng bằng feed chính thức `rss.arxiv.org` (có test); `verify-sources` coi API bị chặn là cảnh báo.

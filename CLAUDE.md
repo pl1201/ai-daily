@@ -68,6 +68,12 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 - Không viết code trước khi tài liệu liên quan của giai đoạn đó được cập nhật.
 - Không để workflow commit dữ liệu hỏng schema.
 
+## Mục Quant (xem docs/quant.md, ADR-0006)
+
+- Dữ liệu cá nhân (tiến độ, điểm thi thử, **nhật ký alpha**) chỉ ở localStorage, **không bao giờ** vào repo (repo public); test dùng dữ liệu giả.
+- Không kết nối, không tự động hóa, không scrape, **không đọc tài liệu WorldQuant BRAIN**; nội dung BRAIN do chủ dự án nhập tay.
+- Mọi bài xác suất có script mô phỏng (hoặc lý do miễn); đề viết mới, không chép sách có bản quyền; luôn `draft`.
+
 ## Cách làm việc
 
 - Làm theo giai đoạn (SPEC mục 14). Cuối mỗi giai đoạn: chạy test, cập nhật docs liên quan và `CHANGELOG.md`, commit, rồi tóm tắt:

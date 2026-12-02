@@ -11,6 +11,8 @@
 - [4.4 Luồng học và ôn tập](#44-luồng-học-và-ôn-tập)
 - [4.5 Luồng lỗi](#45-luồng-lỗi)
 - [4.6 Luồng thêm nội dung](#46-luồng-thêm-nội-dung)
+- [4.7 Luồng ôn Quant buổi tối](#47-luồng-ôn-quant-buổi-tối)
+- [4.8 Luồng thêm bài xác suất mới](#48-luồng-thêm-bài-xác-suất-mới)
 
 ---
 
@@ -261,3 +263,78 @@ flowchart LR
 | Đăng ký nguồn | `config/sources.yaml` |
 | Subagent / command | `.claude/agents/*.md`, `.claude/commands/*.md` |
 | Kiểm tra front-matter bài học | [`crawler/lessons.py`](../crawler/lessons.py), [`verify_sources.py`](../crawler/verify_sources.py), [`run_lesson_code.py`](../crawler/run_lesson_code.py); lint chạy trong `ci.yml`, verify trong `link-check.yml` |
+
+---
+
+## 4.7 Luồng ôn Quant buổi tối
+
+> Mục Quant: xem [quant.md](quant.md). Trạng thái từng bước: cột "File" cập nhật khi code xong (bước Q1-Q8).
+
+```mermaid
+flowchart TD
+  A[Mở /quant] --> B[Xem việc tối nay
+theo tuần mẫu trong plan.yaml]
+  B --> C{Hôm nay là ngày gì?}
+  C -->|T2, T4: xác suất, thống kê| P[Làm bài xác suất có đồng hồ]
+  C -->|T3, T5, T7: alpha trên BRAIN| J[Làm trên BRAIN, nhập tay]
+  C -->|T6: tài chính định lượng| L[Đọc bài học quant]
+  C -->|CN: ôn tuần| R[Ôn hàng SM-2 và đọc nhật ký alpha]
+  P --> S[Bấm hiện gợi ý, rồi lời giải]
+  S --> M[Xem mô phỏng: code và kết quả CI]
+  M --> G{Tự chấm}
+  G -->|đúng| OK[Ghi nhận, tăng tiến độ so với mốc]
+  G -->|sai| Q[Vào hàng ôn SM-2 riêng của quant]
+  J --> N[Ghi nhật ký alpha sau buổi BRAIN]
+  N --> W{Biến thể thứ 4
+cùng ý tưởng?}
+  W -->|có| X[Cảnh báo: dừng, đổi ý tưởng]
+  W -->|không| T
+  OK --> T[Tick checklist tháng]
+  Q --> T
+  L --> T
+  R --> T
+  X --> T
+  T --> E{Quá 7 ngày chưa xuất JSON?}
+  E -->|có| Z[Nhắc xuất JSON]
+```
+
+| Bước | File (sẽ có) |
+| --- | --- |
+| Việc tối nay, giai đoạn, mốc | `quant/plan.yaml`, `site/src/lib/quant-plan.ts`, `site/src/pages/quant/index.astro` |
+| Bài xác suất và đồng hồ | `site/src/pages/quant/problem/[slug].astro`, `quant/problems/*.md` |
+| Mô phỏng | `quant/problems/*_sim.py`, `quant/problems/_results.json` |
+| SM-2 quant, tiến độ, checklist | `site/src/lib/quant-state.ts` (khóa `ai-daily:quant:v1`) |
+| Nhật ký alpha | `site/src/pages/quant/journal.astro` (chỉ localStorage) |
+
+---
+
+## 4.8 Luồng thêm bài xác suất mới
+
+```mermaid
+flowchart LR
+  A[/add-problem chủ đề độ khó/] --> W[quant-problem-writer:
+viết đề MỚI và lời giải
+status: draft]
+  W --> S[Viết script mô phỏng
+quant/problems/slug_sim.py]
+  S --> V[make verify-problems:
+ước lượng khớp đáp án
+trong 4 sai số chuẩn?]
+  V -->|lệch| F[Sửa đề, lời giải
+hoặc script] --> V
+  V -->|khớp| CI[CI chạy lại toàn bộ
+và so với _results.json]
+  CI --> RV[lesson-reviewer/quant review:
+đối chiếu lời giải]
+  RV --> ME[Bạn duyệt]
+  ME -->|đạt| PUB[status: reviewed
+bỏ nhãn Bản nháp]
+  ME -->|chưa| F
+```
+
+| Bước | File (sẽ có) |
+| --- | --- |
+| Định dạng bài, lint | `crawler/quant.py`, `quant/problems/_template.md` |
+| Chạy và so mô phỏng | `crawler/quant_sim.py`, `make verify-problems` |
+| Subagent, lệnh | `.claude/agents/quant-problem-writer.md`, `.claude/commands/add-problem.md` |
+
