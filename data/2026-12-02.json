@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T03:23:45.528878Z",
+  "generated_at": "2026-12-02T03:35:43.790289Z",
   "run": {
-    "run_id": "c3c647ff97e5",
+    "run_id": "1f92dd32460e",
     "trigger": "manual",
-    "duration_s": 38.18,
+    "duration_s": 40.48,
     "agent": null
   },
   "sources": {
@@ -13,127 +13,127 @@
       "status": "ok",
       "count": 40,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "lobsters": {
       "status": "ok",
       "count": 4,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "devto": {
       "status": "ok",
       "count": 111,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "github": {
       "status": "ok",
       "count": 12,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "arxiv": {
       "status": "ok",
       "count": 500,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "hf_papers": {
       "status": "ok",
       "count": 50,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "arxiv_quant": {
       "status": "ok",
       "count": 7,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "github_quant": {
       "status": "ok",
       "count": 16,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:openai": {
       "status": "ok",
       "count": 4,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:deepmind": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:google-research": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:google-ai": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:huggingface": {
       "status": "ok",
       "count": 9,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:pytorch": {
       "status": "ok",
       "count": 4,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:mistral": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:nvidia": {
       "status": "ok",
       "count": 6,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:meta-engineering": {
       "status": "ok",
       "count": 0,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:aws-ml": {
       "status": "ok",
       "count": 1,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:quantocracy": {
       "status": "ok",
       "count": 7,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:quantpedia": {
       "status": "ok",
       "count": 3,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     },
     "rss:quantinsti": {
       "status": "ok",
       "count": 10,
       "error": null,
-      "fetched_at": "2026-12-02T03:23:45.528878Z"
+      "fetched_at": "2026-12-02T03:35:43.790289Z"
     }
   },
   "headline": null,
@@ -147,7 +147,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T16:30:00Z",
-        "score": 83.3,
+        "score": 83.2,
         "metrics": {
           "reactions": 32,
           "comments": 12
@@ -171,10 +171,10 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T14:47:06Z",
-        "score": 81.7,
+        "score": 81.6,
         "metrics": {
           "reactions": 31,
-          "comments": 42
+          "comments": 47
         },
         "tags": [
           "ai",
@@ -197,15 +197,15 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T16:27:59Z",
-        "score": 80.2,
+        "score": 80.0,
         "metrics": {
-          "points": 345,
+          "points": 347,
           "comments": 153
         },
         "tags": [
           "hacker-news"
         ],
-        "summary": "345 điểm, 153 bình luận trên Hacker News.",
+        "summary": "347 điểm, 153 bình luận trên Hacker News.",
         "why_read": null,
         "related_lessons": [
           "mlops/llm-observability-tracing-and-cost"
@@ -220,7 +220,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T16:31:17Z",
-        "score": 78.3,
+        "score": 78.2,
         "metrics": {
           "reactions": 50,
           "comments": 6
@@ -242,7 +242,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T16:00:00Z",
-        "score": 74.7,
+        "score": 74.5,
         "metrics": {
           "reactions": 15,
           "comments": 5
@@ -269,7 +269,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T12:13:19Z",
-        "score": 71.1,
+        "score": 71.0,
         "metrics": {
           "reactions": 34,
           "comments": 2
@@ -291,7 +291,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T13:32:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {
           "reactions": 12,
           "comments": 0
@@ -318,15 +318,15 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T17:52:30Z",
-        "score": 68.6,
+        "score": 68.5,
         "metrics": {
-          "points": 1092,
-          "comments": 446
+          "points": 1108,
+          "comments": 451
         },
         "tags": [
           "hacker-news"
         ],
-        "summary": "1092 điểm, 446 bình luận trên Hacker News.",
+        "summary": "1108 điểm, 451 bình luận trên Hacker News.",
         "why_read": null,
         "related_lessons": [
           "mlops/llm-observability-tracing-and-cost"
@@ -341,17 +341,17 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T16:55:20Z",
-        "score": 67.2,
+        "score": 67.0,
         "metrics": {
-          "points": 479,
-          "comments": 116
+          "points": 483,
+          "comments": 117
         },
         "tags": [
           "hacker-news",
           "python",
           "release"
         ],
-        "summary": "479 điểm, 116 bình luận trên Hacker News.",
+        "summary": "483 điểm, 117 bình luận trên Hacker News.",
         "why_read": null,
         "related_lessons": [],
         "related_terms": [],
@@ -366,7 +366,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T15:14:07Z",
-        "score": 64.7,
+        "score": 64.5,
         "metrics": {
           "reactions": 6,
           "comments": 1
@@ -392,7 +392,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T15:11:00Z",
-        "score": 64.6,
+        "score": 64.5,
         "metrics": {
           "reactions": 6,
           "comments": 1
@@ -416,7 +416,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T16:00:00Z",
-        "score": 63.5,
+        "score": 63.3,
         "metrics": {
           "reactions": 5,
           "comments": 9
@@ -444,7 +444,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T05:31:40Z",
-        "score": 63.4,
+        "score": 63.3,
         "metrics": {
           "reactions": 9,
           "comments": 16
@@ -467,13 +467,37 @@
         "also_on": []
       },
       {
+        "id": "71a891f94fbe",
+        "title": "The TorchTPU Book: A Free Guide to PyTorch on Cloud TPU, With Numbers You Can Check",
+        "url": "https://dev.to/gde/the-torchtpu-book-a-free-guide-to-pytorch-on-cloud-tpu-with-numbers-you-can-check-28cj",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-02T03:22:30Z",
+        "score": 62.6,
+        "metrics": {
+          "reactions": 1,
+          "comments": 0
+        },
+        "tags": [
+          "pytorch",
+          "tpu",
+          "machinelearning",
+          "googlecloud"
+        ],
+        "summary": "The TorchTPU Book is a free online book for PyTorch engineers who move real models from CUDA to Cloud...",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
         "id": "3d35cbc8942e",
         "title": "Docker Security Dispatch — Issue 9: From Containers to Contain 🐳",
         "url": "https://dev.to/docker/docker-security-dispatch-issue-9-from-containers-to-contain-27hd",
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T15:05:15Z",
-        "score": 62.8,
+        "score": 62.6,
         "metrics": {
           "reactions": 5,
           "comments": 0
@@ -491,30 +515,6 @@
         ],
         "related_terms": [],
         "also_on": []
-      },
-      {
-        "id": "a54fab349c95",
-        "title": "Run Claude Code in a DigitalOcean Sandbox from TypeScript, Then Check Its Work",
-        "url": "https://dev.to/devopsdaily/run-claude-code-in-a-digitalocean-sandbox-from-typescript-then-check-its-work-3f0k",
-        "source": "devto",
-        "category": "dev_news",
-        "published_at": "2026-12-01T17:01:22Z",
-        "score": 59.2,
-        "metrics": {
-          "reactions": 5,
-          "comments": 0
-        },
-        "tags": [
-          "devops",
-          "digitalocean",
-          "aiagents",
-          "ai"
-        ],
-        "summary": "Claude Code fixed a real bug inside a DigitalOcean microVM, and the whole thing was driven from a...",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
       }
     ],
     "ai_news": [
@@ -525,7 +525,7 @@
         "source": "rss:nvidia",
         "category": "ai_news",
         "published_at": "2026-12-01T19:58:05Z",
-        "score": 74.2,
+        "score": 74.1,
         "metrics": {},
         "tags": [
           "agentic-ai-/-generative-ai",
@@ -573,7 +573,7 @@
         "source": "rss:nvidia",
         "category": "ai_news",
         "published_at": "2026-12-01T19:00:00Z",
-        "score": 73.8,
+        "score": 73.7,
         "metrics": {},
         "tags": [
           "data-center-/-cloud",
@@ -597,7 +597,7 @@
         "source": "rss:huggingface",
         "category": "ai_news",
         "published_at": "2026-12-01T15:56:55Z",
-        "score": 72.6,
+        "score": 72.5,
         "metrics": {},
         "tags": [],
         "summary": "",
@@ -616,7 +616,7 @@
         "source": "rss:openai",
         "category": "ai_news",
         "published_at": "2026-12-01T16:30:00Z",
-        "score": 57.8,
+        "score": 57.7,
         "metrics": {},
         "tags": [
           "company"
@@ -669,7 +669,7 @@
         "source": "rss:huggingface",
         "category": "ai_news",
         "published_at": "2026-11-30T22:15:02Z",
-        "score": 46.8,
+        "score": 46.7,
         "metrics": {},
         "tags": [],
         "summary": "",
@@ -701,7 +701,7 @@
         "source": "rss:huggingface",
         "category": "ai_news",
         "published_at": "2026-11-30T13:56:10Z",
-        "score": 44.7,
+        "score": 44.6,
         "metrics": {},
         "tags": [],
         "summary": "",
@@ -770,7 +770,7 @@
         "source": "rss:nvidia",
         "category": "ai_news",
         "published_at": "2026-12-01T19:00:00Z",
-        "score": 26.3,
+        "score": 26.2,
         "metrics": {},
         "tags": [
           "developer-tools-&-techniques",
@@ -792,7 +792,7 @@
         "source": "rss:deepmind",
         "category": "ai_news",
         "published_at": "2026-12-01T17:01:46Z",
-        "score": 25.8,
+        "score": 25.7,
         "metrics": {},
         "tags": [],
         "summary": "",
@@ -810,11 +810,11 @@
         "source": "github",
         "category": "repo",
         "published_at": "2026-11-25T07:28:51Z",
-        "score": 80.2,
+        "score": 80.1,
         "metrics": {
-          "stars": 4610,
+          "stars": 4611,
           "forks": 719,
-          "stars_delta": 157
+          "stars_delta": 158
         },
         "tags": [
           "assembly",
@@ -829,35 +829,6 @@
         "summary": "Qwen3-0.6B inference (12 KB), bare-metal bootable OS (22 KB), and from-scratch Mini-GPT trainer with live Braille TUI (32 KB) in 100% pure x86-64 NASM assembly. Zero C, zero libc, zero dependencies.",
         "why_read": null,
         "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "4138f7870cbd",
-        "title": "vladduucckk/shadow-agent",
-        "url": "https://github.com/vladduucckk/shadow-agent",
-        "source": "github",
-        "category": "repo",
-        "published_at": "2026-12-01T16:30:43Z",
-        "score": 71.8,
-        "metrics": {
-          "stars": 36,
-          "forks": 2
-        },
-        "tags": [
-          "llm",
-          "llm-agents",
-          "llm-evaluation",
-          "llm-tools",
-          "python"
-        ],
-        "summary": "Shadow-mode comparison for AI agents: run a candidate preset beside production without side effects and diff how they decide.",
-        "why_read": null,
-        "related_lessons": [
-          "llm-engineering/prompt-injection-and-agent-security",
-          "llm-engineering/tool-calling-and-agent-loop",
-          "mlops/model-registry-and-safe-deployment"
-        ],
         "related_terms": [],
         "also_on": []
       },
@@ -885,6 +856,35 @@
         "why_read": null,
         "related_lessons": [
           "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "4138f7870cbd",
+        "title": "vladduucckk/shadow-agent",
+        "url": "https://github.com/vladduucckk/shadow-agent",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-01T16:30:43Z",
+        "score": 71.7,
+        "metrics": {
+          "stars": 36,
+          "forks": 2
+        },
+        "tags": [
+          "llm",
+          "llm-agents",
+          "llm-evaluation",
+          "llm-tools",
+          "python"
+        ],
+        "summary": "Shadow-mode comparison for AI agents: run a candidate preset beside production without side effects and diff how they decide.",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop",
+          "mlops/model-registry-and-safe-deployment"
         ],
         "related_terms": [],
         "also_on": []
@@ -983,7 +983,7 @@
         "source": "github",
         "category": "repo",
         "published_at": "2026-11-26T21:37:37Z",
-        "score": 64.7,
+        "score": 64.6,
         "metrics": {
           "stars": 163,
           "forks": 0,
@@ -1014,9 +1014,9 @@
         "published_at": "2026-11-27T16:46:39Z",
         "score": 63.0,
         "metrics": {
-          "stars": 89,
+          "stars": 90,
           "forks": 9,
-          "stars_delta": 20
+          "stars_delta": 21
         },
         "tags": [
           "fine-tuning",
@@ -1103,7 +1103,7 @@
         "source": "github",
         "category": "repo",
         "published_at": "2026-11-25T06:27:44Z",
-        "score": 55.8,
+        "score": 55.7,
         "metrics": {
           "stars": 47,
           "forks": 3,
@@ -1169,7 +1169,7 @@
         "published_at": "2026-11-30T00:00:00Z",
         "score": 86.9,
         "metrics": {
-          "upvotes": 36
+          "upvotes": 48
         },
         "tags": [
           "hf-daily-papers"
@@ -1190,7 +1190,7 @@
         "source": "hf_papers",
         "category": "paper",
         "published_at": "2026-11-30T00:00:00Z",
-        "score": 74.8,
+        "score": 72.4,
         "metrics": {
           "upvotes": 13
         },
@@ -1204,91 +1204,13 @@
         "also_on": []
       },
       {
-        "id": "a5900458eb38",
-        "title": "Omni-modal Compression can be Surprisingly Simple",
-        "url": "https://arxiv.org/abs/2611.39519",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-29T00:00:00Z",
-        "score": 71.7,
-        "metrics": {
-          "upvotes": 14
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code",
-          "cs.lg",
-          "cs.cv"
-        ],
-        "summary": "Omni-modal large language models (OLLMs) convert audio-visual clips into thousands of tokens, inducing substantial inference overhead. Existing compression methods rely on heuristics such as key-frame selection, cross-modal token pairing, and additional scoring passes within the model.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": [
-          "arxiv"
-        ]
-      },
-      {
-        "id": "e9c442fefb38",
-        "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
-        "url": "https://arxiv.org/abs/2611.39694",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-29T00:00:00Z",
-        "score": 71.6,
-        "metrics": {
-          "upvotes": 9
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code",
-          "cs.cl"
-        ],
-        "summary": "Looped Transformers scale computational depth at a fixed parameter count, yet their key--value (KV) cache grows linearly with recursion depth under standard attention. Because recursions process the same sequence, their KV representations may encode shared and recursion-specific information.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [
-          "kv-cache"
-        ],
-        "also_on": [
-          "arxiv"
-        ]
-      },
-      {
-        "id": "590e807c8fee",
-        "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
-        "url": "https://arxiv.org/abs/2611.38050",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-25T00:00:00Z",
-        "score": 71.2,
-        "metrics": {
-          "upvotes": 15
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code",
-          "cs.cl",
-          "cs.ai",
-          "cs.lg",
-          "cs.se"
-        ],
-        "summary": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requirements. As these repositories grow to the size of a production library, benchmarks face two challenges: specifying req…",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": [
-          "arxiv"
-        ]
-      },
-      {
         "id": "8167cd0ed45c",
         "title": "A Data-Isolated Agent Harness for Analytical Workflows",
         "url": "https://arxiv.org/abs/2611.39978",
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai"
@@ -1309,7 +1231,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.cl"
@@ -1333,7 +1255,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai"
@@ -1351,7 +1273,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai",
@@ -1373,7 +1295,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai",
@@ -1392,7 +1314,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai",
@@ -1411,7 +1333,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai",
@@ -1430,7 +1352,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.ai"
@@ -1448,7 +1370,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.lg",
@@ -1473,7 +1395,7 @@
         "source": "arxiv",
         "category": "paper",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 70.6,
+        "score": 70.5,
         "metrics": {},
         "tags": [
           "cs.cl",
@@ -1485,6 +1407,64 @@
           "llm-engineering/hybrid-search-and-reranking",
           "llm-engineering/rag-pipeline-design"
         ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "78f8126c7d46",
+        "title": "Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning",
+        "url": "https://arxiv.org/abs/2611.38931",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 70.5,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on su…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c7b8cea7b439",
+        "title": "Agent Skills Under Change: A Lifecycle Benchmark and Coordinate-Guided Updates",
+        "url": "https://arxiv.org/abs/2611.39662",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 70.5,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "As agents accumulate reusable Skills, their capabilities depend on artifacts that must evolve with changing facts, tools, and policies. Yet an update that fixes today's failure can silently break working behavior and propagate errors into future tasks.",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/eval-set-design-and-contamination",
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "663aff45a7fa",
+        "title": "AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly",
+        "url": "https://arxiv.org/abs/2611.40798",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 70.5,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "Articulated 3D assets, doors, drawers, faucets, appliances, are essential ingredients for physical simulation, embodied AI training, and interactive content, yet authoring them remains expensive, because every part must be placed at the right pose and scale and every joint must be given the right p…",
+        "why_read": null,
+        "related_lessons": [],
         "related_terms": [],
         "also_on": []
       }
@@ -1525,7 +1505,7 @@
         "source": "arxiv_quant",
         "category": "quant",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 72.7,
+        "score": 72.6,
         "metrics": {},
         "tags": [
           "q-fin.tr",
@@ -1548,7 +1528,7 @@
         "source": "arxiv_quant",
         "category": "quant",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 72.7,
+        "score": 72.6,
         "metrics": {},
         "tags": [
           "q-fin.pm"
@@ -1629,7 +1609,7 @@
         "score": 67.1,
         "metrics": {
           "stars": 134,
-          "forks": 26
+          "forks": 27
         },
         "tags": [
           "ai-agent",
@@ -1668,24 +1648,6 @@
         "also_on": []
       },
       {
-        "id": "f9f103cf92bf",
-        "title": "Algo Trading with Zerodha Kite Connect API in Python",
-        "url": "https://blog.quantinsti.com/trading-with-python-indian-markets/",
-        "source": "rss:quantinsti",
-        "category": "quant",
-        "published_at": "2026-11-27T09:35:14Z",
-        "score": 60.9,
-        "metrics": {},
-        "tags": [
-          "automated-trading"
-        ],
-        "summary": "Algo trading with Zerodha Kite Connect in Python: SEBI rules, Personal vs Connect plans, login, market data, orders, live ticks and a worked example.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
         "id": "02a20ec0895b",
         "title": "byttrade/free-crypto-trading-bot",
         "url": "https://github.com/byttrade/free-crypto-trading-bot",
@@ -1708,6 +1670,24 @@
           "cryptocurrency"
         ],
         "summary": "Free crypto trading bot by BYTtrade: 4 backtested 4h trend-following strategies for perpetual futures, reproducible backtest, web panel, 11 exchanges, AI-agent API. Demo first.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "f9f103cf92bf",
+        "title": "Algo Trading with Zerodha Kite Connect API in Python",
+        "url": "https://blog.quantinsti.com/trading-with-python-indian-markets/",
+        "source": "rss:quantinsti",
+        "category": "quant",
+        "published_at": "2026-11-27T09:35:14Z",
+        "score": 60.8,
+        "metrics": {},
+        "tags": [
+          "automated-trading"
+        ],
+        "summary": "Algo trading with Zerodha Kite Connect in Python: SEBI rules, Personal vs Connect plans, login, market data, orders, live ticks and a worked example.",
         "why_read": null,
         "related_lessons": [],
         "related_terms": [],
@@ -1799,7 +1779,7 @@
         "source": "arxiv_quant",
         "category": "quant",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 52.7,
+        "score": 52.6,
         "metrics": {},
         "tags": [
           "q-fin.tr",
@@ -1819,7 +1799,7 @@
         "source": "arxiv_quant",
         "category": "quant",
         "published_at": "2026-12-01T05:00:00Z",
-        "score": 52.7,
+        "score": 52.6,
         "metrics": {},
         "tags": [
           "q-fin.st",
@@ -1843,11 +1823,11 @@
       "source": "github",
       "category": "repo",
       "published_at": "2026-11-25T07:28:51Z",
-      "score": 80.2,
+      "score": 80.1,
       "metrics": {
-        "stars": 4610,
+        "stars": 4611,
         "forks": 719,
-        "stars_delta": 157
+        "stars_delta": 158
       },
       "tags": [
         "assembly",
@@ -1874,9 +1854,9 @@
       "published_at": "2026-11-27T16:46:39Z",
       "score": 63.0,
       "metrics": {
-        "stars": 89,
+        "stars": 90,
         "forks": 9,
-        "stars_delta": 20
+        "stars_delta": 21
       },
       "tags": [
         "fine-tuning",
@@ -1990,7 +1970,7 @@
       "source": "github",
       "category": "repo",
       "published_at": "2026-11-25T06:27:44Z",
-      "score": 55.8,
+      "score": 55.7,
       "metrics": {
         "stars": 47,
         "forks": 3,
