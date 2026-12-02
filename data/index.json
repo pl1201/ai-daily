@@ -4,7 +4,7 @@
   "days": [
     {
       "date": "2026-12-02",
-      "items": 57,
+      "items": 72,
       "sources_failed": [],
       "lesson": "devops-sre/docker-image-best-practices"
     },
