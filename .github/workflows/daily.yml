@@ -41,7 +41,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data archive
+          git add --all -- data
+          # archive/ chỉ tồn tại khi đã có dữ liệu cũ hơn 90 ngày; `git add` thư mục không có sẽ lỗi.
+          if [ -d archive ]; then git add --all -- archive; fi
           if git diff --cached --quiet; then
             echo "Không có thay đổi dữ liệu."
             exit 0
