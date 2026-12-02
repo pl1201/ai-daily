@@ -1,0 +1,213 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { baseUrl } from "../../lib/content";
+import { getProblems, toMeta } from "../../lib/quant-content";
+import { loadPlan } from "../../lib/quant-plan-load";
+
+const plan = loadPlan();
+const problems = await getProblems();
+const rendered = await Promise.all(problems.map(async (p) => ({ meta: toMeta(p), Content: (await render(p)).Content })));
+const data = { mock: plan.mock, metas: rendered.map((r) => r.meta), base: baseUrl("") };
+---
+
+<Base title="Thi thử Quant" search={false}>
+  <p class="crumbs"><a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span></p>
+  <header class="page-head">
+    <h1>Thi thử</h1>
+    <p class="sub">{plan.mock.minutes} phút · {plan.mock.questions} câu · nhập đáp án số hoặc phân số (ví dụ 2/7)</p>
+  </header>
+  <noscript><p class="notice">Thi thử cần JavaScript.</p></noscript>
+
+  <section id="idle">
+    <p class="muted" id="target-line"></p>
+    <p><button type="button" id="start">Bắt đầu đề thi</button></p>
+    <p class="muted" id="pool-note"></p>
+    <section class="card" aria-labelledby="h-chart">
+      <h2 id="h-chart">Điểm theo tuần</h2>
+      <div id="chart"></div>
+    </section>
+    <section aria-labelledby="h-hist">
+      <h2 id="h-hist">Lịch sử</h2>
+      <ul class="q-list" id="history"></ul>
+    </section>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="timer"><span class="clock" id="clock" role="timer" aria-label="Thời gian còn lại">45:00</span><span class="muted">còn lại</span><button type="button" id="submit">Nộp bài</button></div>
+    <div id="questions"></div>
+  </section>
+
+  <section id="result" hidden>
+    <h2 id="score-line"></h2>
+    <p class="muted">Đáp án tự chấm theo số bạn nhập. Nếu bạn đúng nhưng viết dạng khác, tick vào ô để tính là đúng.</p>
+    <div id="result-list"></div>
+    <p><button type="button" id="save">Lưu kết quả</button> <button type="button" class="secondary" id="discard">Không lưu</button></p>
+    <p role="status" id="save-msg" aria-live="polite"></p>
+  </section>
+
+  <script type="application/json" id="quant-data" set:html={JSON.stringify(data)} />
+  {
+    rendered.map((r) => (
+      <template data-slug={r.meta.slug}>
+        <r.Content />
+      </template>
+    ))
+  }
+</Base>
+
+<script>
+  import { $, el, fmtClock } from "../../lib/quant-dom.ts";
+  import { answerMatches, mockStats, mulberry32, pickMock, targetStatus, type ProblemMeta } from "../../lib/quant-mock.ts";
+  import type { MockConfig } from "../../lib/quant-plan.ts";
+  import { loadQuant, recordMock, saveQuant, weeklyMockScores } from "../../lib/quant-state.ts";
+  import { TOPIC_LABEL, fmtDay } from "../../lib/quant-topics.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  const data = JSON.parse($("quant-data").textContent || "{}") as { mock: MockConfig; metas: ProblemMeta[]; base: string };
+  const { mock, metas, base } = data;
+  const today = todayVN();
+  const RUN_KEY = "ai-daily:quant:mock-run"; // đề đang làm dở (sessionStorage: sống qua tải lại trang, mất khi đóng tab)
+  interface Run { id: string; slugs: string[]; started: number; inputs: Record<string, string> }
+  const metaOf = (slug: string) => metas.find((m) => m.slug === slug)!;
+  let timerId = 0;
+  let run: Run | null = null;
+
+  const readRun = (): Run | null => {
+    try { return JSON.parse(sessionStorage.getItem(RUN_KEY) || "null"); } catch { return null; }
+  };
+  const writeRun = () => { try { run ? sessionStorage.setItem(RUN_KEY, JSON.stringify(run)) : sessionStorage.removeItem(RUN_KEY); } catch { /* bỏ qua */ } };
+
+  function chart(points: { week: string; avg: number; count: number }[]) {
+    const box = $("chart");
+    if (!points.length) { box.replaceChildren(el("p", { class: "muted", textContent: "Chưa có lần thi nào." })); return; }
+    const NS = "http://www.w3.org/2000/svg";
+    const w = 320, h = 140, padL = 28, padB = 22, bw = Math.min(40, (w - padL) / points.length - 8);
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    svg.setAttribute("class", "chart");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Điểm thi thử theo tuần: ${points.map((p) => `${fmtDay(p.week)} ${Math.round(p.avg * mock.questions * 10) / 10}/${mock.questions}`).join("; ")}`);
+    const y = (v: number) => h - padB - v * (h - padB - 8);
+    const add = (tag: string, attrs: Record<string, string | number>, text?: string) => {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+      if (text) n.textContent = text;
+      svg.append(n);
+    };
+    add("line", { x1: padL, x2: w, y1: y(mock.target_score / mock.questions), y2: y(mock.target_score / mock.questions), class: "goal" });
+    add("text", { x: 0, y: y(mock.target_score / mock.questions) + 4 }, `${mock.target_score}`);
+    add("text", { x: 0, y: y(0) + 4 }, "0");
+    points.forEach((p, i) => {
+      const x = padL + 8 + i * ((w - padL - 8) / points.length);
+      add("rect", { x, y: y(p.avg), width: bw, height: y(0) - y(p.avg), class: "bar" });
+      add("text", { x: x + bw / 2 - 12, y: h - 6 }, fmtDay(p.week).slice(0, 5));
+      add("text", { x: x + 2, y: y(p.avg) - 3 }, (Math.round(p.avg * mock.questions * 10) / 10).toString());
+    });
+    box.replaceChildren(svg);
+  }
+
+  function paintIdle() {
+    const state = loadQuant();
+    const last = state.mocks.at(-1) ?? null;
+    const t = targetStatus(mock, today, last);
+    $("target-line").textContent = `Mục tiêu ${t.text}.` + (t.active ? (t.met ? " Lần gần nhất: đạt." : " Lần gần nhất: chưa đạt.") : "");
+    $("pool-note").textContent = metas.length === 0 ? "Chưa có bài nào trong kho." : metas.length < mock.questions ? `Kho mới có ${metas.length} bài, đề sẽ ngắn hơn ${mock.questions} câu.` : "";
+    ($("start") as HTMLButtonElement).disabled = metas.length === 0;
+    chart(weeklyMockScores(state.mocks));
+    $("history").replaceChildren(
+      ...state.mocks.slice().reverse().slice(0, 12).map((m) =>
+        el("li", { textContent: `${fmtDay(m.date)}: ${m.score}/${m.total} (${Math.round(m.seconds / 60)} phút)` }),
+      ),
+    );
+  }
+
+  function questionNode(slug: string, i: number) {
+    const m = metaOf(slug);
+    const tpl = document.querySelector<HTMLTemplateElement>(`template[data-slug="${slug}"]`);
+    const de = tpl?.content.querySelector('[data-part="de"]')?.cloneNode(true) as HTMLElement | undefined;
+    de?.querySelector("h2")?.remove();
+    const input = el("input", { type: "text", inputMode: "decimal", autocomplete: "off", id: `ans-${slug}`, value: run!.inputs[slug] ?? "" });
+    input.addEventListener("input", () => { run!.inputs[slug] = input.value; writeRun(); });
+    return el(
+      "article",
+      { class: "card mock-q" },
+      el("p", { class: "eyebrow", textContent: `Câu ${i + 1} · ${TOPIC_LABEL[m.topic]}` }),
+      el("h3", { textContent: m.title }),
+      ...(de ? [de] : []),
+      el("label", { htmlFor: `ans-${slug}`, class: "muted", textContent: "Đáp án của bạn" }),
+      input,
+    );
+  }
+
+  function remaining() { return Math.max(0, mock.minutes * 60 - Math.floor((Date.now() - run!.started) / 1000)); }
+
+  function showExam() {
+    $("idle").hidden = true; $("result").hidden = true; $("exam").hidden = false;
+    $("questions").replaceChildren(...run!.slugs.map(questionNode));
+    const tick = () => {
+      const left = remaining();
+      $("clock").textContent = fmtClock(left);
+      $("clock").classList.toggle("over", left < 300);
+      if (left === 0) { clearInterval(timerId); finish(); }
+    };
+    clearInterval(timerId);
+    timerId = window.setInterval(tick, 500);
+    tick();
+  }
+
+  function finish() {
+    if (!run) return;
+    clearInterval(timerId);
+    const finished = run;
+    const used = Math.min(mock.minutes * 60, Math.floor((Date.now() - finished.started) / 1000));
+    $("exam").hidden = true; $("result").hidden = false;
+    const boxes: { slug: string; box: HTMLInputElement }[] = [];
+    const update = () => {
+      const s = mockStats(boxes.map((b) => ({ correct: b.box.checked })));
+      $("score-line").textContent = `Điểm: ${s.score}/${s.total}`;
+    };
+    $("result-list").replaceChildren(
+      ...finished.slugs.map((slug) => {
+        const m = metaOf(slug);
+        const given = finished.inputs[slug] ?? "";
+        const box = el("input", { type: "checkbox", checked: answerMatches(given, m.answer_value) });
+        box.addEventListener("change", update);
+        boxes.push({ slug, box });
+        return el(
+          "div",
+          { class: "card mock-q" },
+          el("h3", {}, el("a", { href: `${base}/quant/problem/${slug}`, textContent: m.title })),
+          el("p", { class: "muted", textContent: `Bạn nhập: ${given || "(trống)"} · đáp án: ${Number(m.answer_value.toPrecision(6))}` }),
+          el("label", { class: "q-check" }, box, el("span", { textContent: "Tính là đúng" })),
+        );
+      }),
+    );
+    update();
+    $("save").onclick = () => {
+      const answers = boxes.map((b) => ({ slug: b.slug, correct: b.box.checked }));
+      const s = mockStats(answers);
+      const next = recordMock(loadQuant(), { id: finished.id, date: today, score: s.score, total: s.total, seconds: used, answers }, today);
+      $("save-msg").textContent = saveQuant(next) ? `Đã lưu ${s.score}/${s.total}. Câu sai đã vào hàng ôn.` : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+      ($("save") as HTMLButtonElement).disabled = true;
+      run = null; writeRun(); paintIdle();
+      $("idle").hidden = false; // lịch sử và biểu đồ hiện ngay bên dưới kết quả
+    };
+    $("discard").onclick = () => { run = null; writeRun(); $("result").hidden = true; $("idle").hidden = false; paintIdle(); };
+  }
+
+  $("start").addEventListener("click", () => {
+    const seed = Date.now() >>> 0;
+    const slugs = pickMock(metas, mock, loadQuant(), today, mulberry32(seed));
+    run = { id: `m${seed.toString(36)}`, slugs, started: Date.now(), inputs: {} };
+    writeRun();
+    showExam();
+  });
+  $("submit").addEventListener("click", () => { if (confirm("Nộp bài ngay?")) finish(); });
+
+  paintIdle();
+  run = readRun();
+  if (run && run.slugs.every((s) => metas.some((m) => m.slug === s))) {
+    if (remaining() > 0) showExam(); else finish();
+  } else { run = null; writeRun(); }
+</script>

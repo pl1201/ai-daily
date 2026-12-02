@@ -1,0 +1,305 @@
+import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
+
+// Mục Quant (docs/quant.md). Dùng đồng hồ cố định để kết quả không đổi theo ngày chạy test.
+const WED = new Date("2026-12-02T12:00:00+07:00"); // thứ Tư, giai đoạn "Nền tảng", mốc kế 20/12/2026 (còn 18 ngày)
+const SLUG = "tin-hieu-mua-bayes";
+
+async function at(page: Page, when: Date) {
+  await page.clock.setFixedTime(when);
+}
+
+test.describe("Quant: lộ trình", () => {
+  test("hiện việc tối nay, giai đoạn, đếm ngược và tiến độ", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant");
+    await expect(page.getByRole("heading", { level: 1, name: "Quant" })).toBeVisible();
+    await expect(page.locator("#tonight-focus")).toHaveText("Xác suất và thống kê");
+    await expect(page.locator("#tonight-items li").first()).toBeVisible();
+    await expect(page.locator("#h-phase")).toHaveText("Nền tảng");
+    await expect(page.locator("#countdown")).toHaveText("Còn 18 ngày");
+    await expect(page.locator("#countdown-title")).toContainText("20/12/2026");
+    await expect(page.locator("#progress")).toContainText("0/60");
+    await expect(page.locator("#link-today")).toHaveAttribute("href", /\/quant\/problem\/.+/);
+  });
+
+  test("ngày đầu, ngày cuối và ngoài lộ trình", async ({ page }) => {
+    await at(page, new Date("2026-11-23T08:00:00+07:00"));
+    await page.goto("quant");
+    await expect(page.locator("#tonight-focus")).toHaveText("Xác suất và thống kê"); // thứ Hai
+    await expect(page.locator("#h-phase")).toHaveText("Nền tảng");
+
+    await at(page, new Date("2027-05-23T08:00:00+07:00"));
+    await page.goto("quant");
+    await expect(page.locator("#tonight-focus")).toHaveText("Ôn lại tuần"); // Chủ nhật cuối
+    await expect(page.locator("#h-phase")).toHaveText("IQC và phỏng vấn");
+    await expect(page.locator("#countdown")).toHaveText("Hôm nay"); // đúng ngày nộp đơn
+
+    await at(page, new Date("2026-11-22T08:00:00+07:00"));
+    await page.goto("quant");
+    await expect(page.locator("#state-note")).toContainText("23/11/2026");
+    await expect(page.locator("#tonight-focus")).toHaveText("Chưa bắt đầu");
+
+    await at(page, new Date("2027-06-01T08:00:00+07:00"));
+    await page.goto("quant");
+    await expect(page.locator("#state-note")).toContainText("kết thúc");
+    await expect(page.locator("#countdown")).toHaveText("Đã qua mọi mốc");
+  });
+
+  test("phím tắt q đi tới Quant; thanh điều hướng có Quant và không còn Đã lưu", async ({ page, isMobile }) => {
+    await page.goto("");
+    const names = await page.locator('nav[aria-label="Chính"] a').allTextContents();
+    expect(names).toContain("Quant");
+    expect(names).not.toContain("Đã lưu");
+    await expect(page.locator(".footer-links").getByRole("link", { name: "Đã lưu" })).toBeVisible();
+    if (!isMobile) {
+      await page.keyboard.press("q");
+      await expect(page).toHaveURL(/\/quant$/);
+    }
+  });
+
+  test("checklist trống hướng dẫn nơi điền", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant");
+    await expect(page.locator("#checklist")).toContainText("quant/plan.yaml");
+  });
+});
+
+test.describe("Quant: bài xác suất", () => {
+  test("làm một bài: đồng hồ, gợi ý, lời giải, công thức, tự chấm sai -> vào hàng ôn", async ({ page }) => {
+    await at(page, WED);
+    await page.goto(`quant/problem/${SLUG}`);
+    await expect(page.locator("#clock")).toBeVisible();
+    await expect(page.locator('.part[data-part="de"]')).toBeVisible();
+    await expect(page.locator('.part[data-part="goi-y"]')).toBeHidden();
+    await expect(page.locator('.part[data-part="loi-giai"]')).toBeHidden();
+    expect(await page.locator(".katex").count()).toBeGreaterThan(0);
+    await expect(page.locator(".draft").first()).toHaveText("Bản nháp");
+
+    await page.getByRole("button", { name: "Hiện gợi ý" }).click();
+    await expect(page.locator('.part[data-part="goi-y"]')).toBeVisible();
+    await expect(page.locator('.part[data-part="loi-giai"]')).toBeHidden();
+    await page.getByRole("button", { name: "Hiện lời giải" }).click();
+    await expect(page.locator('.part[data-part="loi-giai"]')).toBeVisible();
+    await expect(page.locator("#answer-line")).toContainText("48/83");
+
+    await page.getByRole("button", { name: "Tôi làm sai" }).click();
+    await expect(page.locator("#grade-msg")).toContainText("hàng ôn");
+    await expect(page.getByRole("button", { name: "Tôi làm đúng" })).toBeDisabled();
+
+    // Thẻ nằm trong khóa Quant, không đụng khóa AI/Ops.
+    const keys = await page.evaluate(() => Object.keys(localStorage));
+    expect(keys).toContain("ai-daily:quant:v1");
+    expect(keys).not.toContain("ai-daily:v1");
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem("ai-daily:quant:v1")!));
+    expect(state.cards[`qp:${SLUG}`]).toBeTruthy();
+    expect(state.problems[SLUG]).toHaveLength(1);
+    expect(state.problems[SLUG][0].correct).toBe(false);
+
+    await page.goto("quant");
+    await expect(page.locator("#progress")).toContainText("1/60");
+    await expect(page.locator("#due-card")).toBeHidden(); // sai hôm nay thì ôn lại ngày mai
+    await page.goto("quant/problem");
+    await expect(page.locator(`li[data-slug="${SLUG}"] .mark`)).toHaveText("đang ôn");
+
+    await at(page, new Date("2026-12-03T12:00:00+07:00")); // hôm sau: bài đến hạn ôn
+    await page.goto("quant");
+    await expect(page.locator("#due-list")).toContainText("Chỉ báo mua");
+    await page.goto("quant/problem");
+    await expect(page.locator(`li[data-slug="${SLUG}"] .mark`)).toHaveText("đến hạn ôn");
+  });
+
+  test("xem mô phỏng: có mã nguồn và kết quả CI", async ({ page }) => {
+    await page.goto(`quant/problem/${SLUG}`);
+    await page.locator(".sim summary").click();
+    await expect(page.locator(".sim pre")).toContainText("def simulate");
+    await expect(page.locator(".sim")).toContainText("sai số chuẩn");
+  });
+
+  test("kho bài có 60 bài, gom theo chủ đề, và đủ 8 chủ đề", async ({ page }) => {
+    await page.goto("quant/problem");
+    expect(await page.locator(".problem-list li").count()).toBeGreaterThanOrEqual(60);
+    expect(await page.locator("section > h2").count()).toBeGreaterThanOrEqual(8);
+  });
+});
+
+async function startMock(page: Page) {
+  await page.goto("quant/mock");
+  await page.getByRole("button", { name: "Bắt đầu đề thi" }).click();
+  await expect(page.locator("#exam")).toBeVisible();
+}
+
+async function answers(page: Page): Promise<Record<string, number>> {
+  const data = JSON.parse((await page.locator("#quant-data").textContent()) ?? "{}") as { metas: { slug: string; answer_value: number }[] };
+  return Object.fromEntries(data.metas.map((m) => [m.slug, m.answer_value]));
+}
+
+test.describe("Quant: thi thử", () => {
+  test("đề 10 câu; đúng hết thì 10/10, lưu vào lịch sử và biểu đồ", async ({ page }) => {
+    await at(page, WED);
+    await startMock(page);
+    await expect(page.locator(".mock-q")).toHaveCount(10);
+    await expect(page.locator("#clock")).toHaveText(/^4[45]:\d\d$/);
+    const truth = await answers(page);
+    for (const input of await page.locator('.mock-q input[type="text"]').all()) {
+      const slug = (await input.getAttribute("id"))!.replace("ans-", "");
+      await input.fill(String(truth[slug]));
+    }
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Nộp bài" }).click();
+    await expect(page.locator("#score-line")).toHaveText("Điểm: 10/10");
+    await page.getByRole("button", { name: "Lưu kết quả" }).click();
+    await expect(page.locator("#save-msg")).toContainText("Đã lưu 10/10");
+    await expect(page.locator("#history li").first()).toContainText("10/10");
+    await expect(page.locator("#chart svg")).toBeVisible();
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem("ai-daily:quant:v1")!));
+    expect(state.mocks).toHaveLength(1);
+    expect(Object.keys(state.cards)).toHaveLength(0); // đúng hết thì không có thẻ ôn
+  });
+
+  test("để trống thì sai hết; câu sai vào hàng ôn; có thể tick tính là đúng", async ({ page }) => {
+    await at(page, WED);
+    await startMock(page);
+    page.once("dialog", (d) => d.accept());
+    await page.getByRole("button", { name: "Nộp bài" }).click();
+    await expect(page.locator("#score-line")).toHaveText("Điểm: 0/10");
+    await page.locator("#result-list .q-check input").first().check();
+    await expect(page.locator("#score-line")).toHaveText("Điểm: 1/10");
+    await page.getByRole("button", { name: "Lưu kết quả" }).click();
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem("ai-daily:quant:v1")!));
+    expect(Object.keys(state.cards)).toHaveLength(9);
+    expect(state.mocks[0].score).toBe(1);
+  });
+
+  test("tải lại giữa chừng thì đề và đáp án đã nhập vẫn còn", async ({ page }) => {
+    await at(page, WED);
+    await startMock(page);
+    const first = page.locator('.mock-q input[type="text"]').first();
+    await first.fill("0.5");
+    const title = await page.locator(".mock-q h3").first().textContent();
+    await page.reload();
+    await expect(page.locator("#exam")).toBeVisible();
+    await expect(page.locator(".mock-q h3").first()).toHaveText(title!);
+    await expect(page.locator('.mock-q input[type="text"]').first()).toHaveValue("0.5");
+  });
+});
+
+async function addEntry(page: Page, idea: string, opts: { passed?: boolean; category?: string; expr?: string } = {}) {
+  await page.locator('input[name="idea"]').fill(idea);
+  await page.locator('textarea[name="expression"]').fill(opts.expr ?? "-rank(delta(close, 5))");
+  await page.locator('input[name="data_category"]').fill(opts.category ?? "price");
+  await page.locator('input[name="sharpe"]').fill("1.35");
+  await page.locator('input[name="turnover"]').fill("0.3");
+  if (opts.passed) await page.locator('input[name="passed"]').check();
+  await page.locator('textarea[name="why"]').fill("Sharpe đủ, tương quan thấp");
+  await page.getByRole("button", { name: /Ghi vào nhật ký|Vẫn ghi/ }).click();
+}
+
+test.describe("Quant: nhật ký alpha", () => {
+  test("ghi mục, bắt buộc có ý tưởng, thống kê và dữ liệu chỉ ở khóa Quant", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant/journal");
+    await page.getByRole("button", { name: "Ghi vào nhật ký" }).click(); // ô ý tưởng bắt buộc: trình duyệt chặn gửi form
+    await expect(page.locator("#entries .j-entry")).toHaveCount(0);
+
+    await addEntry(page, "Đảo chiều ngắn hạn", { passed: true });
+    await expect(page.locator("#entries .j-entry")).toHaveCount(1);
+    await expect(page.locator("#stats-line")).toContainText("1 alpha đã thử · 1 qua tiêu chí · 1 ý tưởng · 1 nhóm dữ liệu");
+    await expect(page.locator(".j-entry")).toContainText("-rank(delta(close, 5))");
+    const keys = await page.evaluate(() => Object.keys(localStorage));
+    expect(keys).toEqual(["ai-daily:quant:v1"]);
+  });
+
+  test("biến thể thứ 4 của cùng một ý tưởng bị cảnh báo và phải xác nhận", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant/journal");
+    for (let i = 1; i <= 3; i++) await addEntry(page, "Momentum theo ngành", { expr: `rank(ts_mean(returns, ${i * 5}))` });
+    await expect(page.locator("#entries .j-entry")).toHaveCount(3);
+    await page.locator('input[name="idea"]').fill("momentum  THEO ngành"); // khác hoa thường/khoảng trắng vẫn là cùng ý tưởng
+    await expect(page.locator("#variant-warn")).toBeVisible();
+    await expect(page.locator("#variant-warn")).toContainText(/biến thể thứ 4/i);
+    await expect(page.locator("#add")).toHaveText("Vẫn ghi biến thể thứ 4");
+    await page.locator("#add").click(); // lần bấm đầu: chỉ cảnh báo
+    await expect(page.locator("#entries .j-entry")).toHaveCount(3);
+    await page.locator("#add").click(); // lần hai: xác nhận ghi
+    await expect(page.locator("#entries .j-entry")).toHaveCount(4);
+    await page.locator('input[name="idea"]').fill("Ý tưởng khác hẳn");
+    await expect(page.locator("#variant-warn")).toBeHidden();
+  });
+
+  test("export JSON và CSV, xóa dữ liệu, rồi import lại", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant/journal");
+    await addEntry(page, "Giá đảo chiều", { passed: true, expr: '-rank(a, "b")' });
+    await addEntry(page, "Dòng tiền thông minh", { passed: false, category: "volume" });
+
+    const [json] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Xuất JSON" }).click()]);
+    const jsonText = readFileSync((await json.path())!, "utf-8");
+    expect(json.suggestedFilename()).toMatch(/^quant-\d{4}-\d{2}-\d{2}\.json$/);
+    expect(JSON.parse(jsonText).state.journal).toHaveLength(2);
+
+    const [csv] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Xuất CSV" }).click()]);
+    const csvText = readFileSync((await csv.path())!, "utf-8");
+    expect(csvText.startsWith("﻿date,idea,expression")).toBe(true);
+    expect(csvText).toContain("Giá đảo chiều");
+    expect(csvText).toContain(",pass,");
+    expect(csvText).toContain("\"'-rank(a, \"\"b\"\")\""); // chặn công thức Excel, thoát ngoặc kép
+
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await expect(page.locator("#entries .j-entry")).toHaveCount(0);
+
+    await page.setInputFiles("#import", { name: "quant.json", mimeType: "application/json", buffer: Buffer.from(jsonText) });
+    await expect(page.locator("#io-msg")).toContainText("Đã nhập: 2 mục");
+    await expect(page.locator("#entries .j-entry")).toHaveCount(2);
+    await page.reload();
+    await expect(page.locator("#entries .j-entry")).toHaveCount(2);
+
+    await page.setInputFiles("#import", { name: "rac.json", mimeType: "application/json", buffer: Buffer.from("không phải json") });
+    await expect(page.locator("#io-msg")).toContainText("JSON");
+    await expect(page.locator("#entries .j-entry")).toHaveCount(2); // dữ liệu cũ không mất khi nhập lỗi
+  });
+
+  test("luyện trình bày chọn một alpha đã qua và đếm ngược 2 phút", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant/journal");
+    await page.getByRole("button", { name: "Chọn một alpha" }).click();
+    await expect(page.locator("#present-idea")).toContainText("Chưa có alpha nào đã qua");
+    await addEntry(page, "Chênh lệch giá theo ngành", { passed: true });
+    await page.getByRole("button", { name: "Chọn một alpha" }).click();
+    await expect(page.locator("#present-idea")).toContainText("Chênh lệch giá theo ngành");
+    await expect(page.locator("#present-clock")).toHaveText(/^0[12]:\d\d$/);
+  });
+
+  test("nhắc sao lưu hiện khi có dữ liệu mà chưa từng xuất", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant/journal");
+    await expect(page.locator("#backup-note")).toBeHidden();
+    await addEntry(page, "Ý tưởng bất kỳ");
+    await page.reload();
+    await expect(page.locator("#backup-note")).toContainText("chưa từng xuất");
+    const [d] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Xuất JSON" }).click()]);
+    await d.path();
+    await expect(page.locator("#backup-note")).toBeHidden();
+  });
+});
+
+test.describe("Quant: điện thoại và truy cập", () => {
+  for (const path of ["quant", "quant/problem", `quant/problem/${SLUG}`, "quant/mock", "quant/journal"]) {
+    test(`không tràn ngang: /${path}`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator("h1").first()).toBeVisible();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+    });
+  }
+
+  test("nút và ô nhập đủ lớn để chạm (>= 44px)", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "chỉ đo trên điện thoại");
+    await page.goto("quant/journal");
+    for (const sel of ["#add", "#export-json", 'input[name="idea"]']) {
+      const box = await page.locator(sel).boundingBox();
+      expect(box!.height, sel).toBeGreaterThanOrEqual(43);
+    }
+  });
+});

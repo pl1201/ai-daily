@@ -50,4 +50,32 @@ const glossary = defineCollection({
   }),
 });
 
-export const collections = { lessons, glossary };
+// Bài xác suất Quant (quant/problems/). Quy tắc đầy đủ do crawler/quant_problems.py kiểm (make verify-problems).
+export const TOPICS = [
+  "conditional-bayes",
+  "indicator-expectation",
+  "order-statistics",
+  "random-walk",
+  "martingale",
+  "markov-chain",
+  "brainteaser",
+  "statistics",
+] as const;
+
+const problems = defineCollection({
+  loader: glob({ pattern: "[!_]*.md", base: "../quant/problems" }),
+  schema: z.object({
+    title: z.string(),
+    topic: z.enum(TOPICS),
+    difficulty: z.number().int().min(1).max(5),
+    target_minutes: z.number(),
+    answer_value: z.number(),
+    answer_expr: z.string(),
+    status: z.enum(["draft", "reviewed"]),
+    sim_exempt: z.string().optional(),
+    similar_to: z.string().optional(),
+    last_verified: z.coerce.date().nullable().optional(),
+  }),
+});
+
+export const collections = { lessons, glossary, problems };

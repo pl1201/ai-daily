@@ -1,0 +1,228 @@
+---
+import Base from "../../layouts/Base.astro";
+import { baseUrl } from "../../lib/content";
+---
+
+<Base title="Nhật ký alpha" search={false}>
+  <p class="crumbs"><a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span></p>
+  <header class="page-head">
+    <h1>Nhật ký alpha</h1>
+    <p class="sub">Bạn tự nhập tay sau mỗi buổi BRAIN. Chỉ lưu trong trình duyệt này, không bao giờ lên repo.</p>
+  </header>
+  <noscript><p class="notice">Nhật ký cần JavaScript.</p></noscript>
+  <p id="backup-note" class="q-warn" role="status" hidden></p>
+
+  <section class="card" aria-labelledby="h-stats">
+    <h2 id="h-stats">Thống kê</h2>
+    <p id="stats-line" class="muted"></p>
+    <div id="weeks"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-new">
+    <h2 id="h-new">Ghi một alpha</h2>
+    <form id="form" class="j-form" autocomplete="off">
+      <label class="wide">Ý tưởng kinh tế (điền trước, bắt buộc)
+        <input type="text" name="idea" list="ideas" required maxlength="300" placeholder="Ví dụ: giá đảo chiều ngắn hạn do thanh khoản" />
+        <datalist id="ideas"></datalist>
+      </label>
+      <p class="wide q-warn" id="variant-warn" role="alert" hidden></p>
+      <p class="wide muted" id="variant-info"></p>
+      <label class="wide">Biểu thức
+        <textarea name="expression" spellcheck="false" placeholder="Ví dụ: -rank(delta(close, 5))"></textarea>
+      </label>
+      <label>Ngày <input type="date" name="date" required /></label>
+      <label>Settings <input type="text" name="settings" placeholder="Ví dụ: USA, TOP3000, decay 4" /></label>
+      <label>Nhóm dữ liệu <input type="text" name="data_category" list="cats" placeholder="Ví dụ: price" /><datalist id="cats"></datalist></label>
+      <label>Sharpe <input type="number" name="sharpe" step="any" inputmode="decimal" /></label>
+      <label>Fitness <input type="number" name="fitness" step="any" inputmode="decimal" /></label>
+      <label>Turnover <input type="number" name="turnover" step="any" inputmode="decimal" /></label>
+      <label>Drawdown <input type="number" name="drawdown" step="any" inputmode="decimal" /></label>
+      <label>Tương quan cao nhất <input type="number" name="max_corr" step="any" inputmode="decimal" /></label>
+      <label class="q-check wide"><input type="checkbox" name="passed" /> <span>Qua tiêu chí nộp</span></label>
+      <label class="wide">Qua hay trượt, vì sao <textarea name="why"></textarea></label>
+      <label class="wide">Lần sau thử gì <textarea name="next"></textarea></label>
+      <p class="wide"><button type="submit" id="add">Ghi vào nhật ký</button></p>
+      <p class="wide" role="status" id="form-msg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="h-present">
+    <h2 id="h-present">Luyện trình bày (2 phút)</h2>
+    <p class="muted">Chọn ngẫu nhiên một alpha đã qua và tự giải thích: ý tưởng, vì sao có tín hiệu, rủi ro, vì sao bền.</p>
+    <p><button type="button" id="present-start">Chọn một alpha</button></p>
+    <div id="present" hidden>
+      <p class="present" id="present-idea"></p>
+      <p class="q-big" id="present-clock" role="timer">02:00</p>
+      <details><summary>Xem lại biểu thức và ghi chú</summary><code id="present-expr"></code><p id="present-why" class="muted"></p></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-list">
+    <h2 id="h-list">Các mục (<span id="count">0</span>)</h2>
+    <div id="entries"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-io">
+    <h2 id="h-io">Xuất và nhập</h2>
+    <p>
+      <button type="button" id="export-json">Xuất JSON</button>
+      <button type="button" class="secondary" id="export-csv">Xuất CSV</button>
+      <label class="file-btn">Nhập JSON<input type="file" id="import" accept="application/json,.json" hidden /></label>
+    </p>
+    <p role="status" id="io-msg" aria-live="polite"></p>
+  </section>
+</Base>
+
+<script>
+  import { $, download, el, newId } from "../../lib/quant-dom.ts";
+  import { weekdayKey } from "../../lib/quant-plan.ts";
+  import {
+    MAX_VARIANTS, addEntry, checkVariants, exportQuantJson, exportReminder, importQuantJson, journalCsv, journalStats,
+    loadQuant, markExported, pickPresentation, removeEntry, saveQuant, type AlphaEntry,
+  } from "../../lib/quant-state.ts";
+  import { fmtClock } from "../../lib/quant-dom.ts";
+  import { fmtDay } from "../../lib/quant-topics.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  const today = todayVN();
+  let state = loadQuant();
+  const form = $<HTMLFormElement>("form");
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+  field("date").value = today;
+  let acknowledged = false; // đã thấy cảnh báo biến thể thứ 4 và vẫn muốn ghi
+
+  const numOrNull = (n: string) => {
+    const v = field(n).value.trim();
+    return v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
+  };
+
+  function paintVariants() {
+    const idea = field("idea").value;
+    const warn = $("variant-warn");
+    const info = $("variant-info");
+    acknowledged = false;
+    if (idea.trim() === "") { warn.hidden = true; info.textContent = `Quy tắc: mỗi ý tưởng tối đa ${MAX_VARIANTS} biến thể.`; return; }
+    const c = checkVariants(state.journal, idea);
+    info.textContent = `Ý tưởng này đã có ${c.count}/${MAX_VARIANTS} biến thể.`;
+    warn.hidden = c.ok;
+    warn.textContent = c.ok ? "" : c.message;
+    $("add").textContent = c.ok ? "Ghi vào nhật ký" : `Vẫn ghi biến thể thứ ${c.count + 1}`;
+  }
+  field("idea").addEventListener("input", paintVariants);
+
+  function paint() {
+    const st = journalStats(state.journal);
+    $("stats-line").textContent = `${st.total} alpha đã thử · ${st.passed} qua tiêu chí · ${st.ideas} ý tưởng · ${st.dataCategoriesPassed} nhóm dữ liệu có alpha qua`;
+    $("weeks").replaceChildren(
+      st.weeks.length
+        ? el("table", {}, el("thead", {}, el("tr", {}, el("th", { textContent: "Tuần (từ thứ Hai)" }), el("th", { class: "num", textContent: "Đã thử" }), el("th", { class: "num", textContent: "Đã qua" }))),
+            el("tbody", {}, ...st.weeks.slice().reverse().map((w) => el("tr", {}, el("td", { textContent: fmtDay(w.week) }), el("td", { class: "num", textContent: String(w.tried) }), el("td", { class: "num", textContent: String(w.passed) })))))
+        : el("p", { class: "muted", textContent: "Chưa có mục nào." }),
+    );
+    $("ideas").replaceChildren(...[...new Set(state.journal.map((e) => e.idea))].map((v) => el("option", { value: v })));
+    $("cats").replaceChildren(...[...new Set(state.journal.map((e) => e.data_category).filter(Boolean))].map((v) => el("option", { value: v })));
+    $("count").textContent = String(state.journal.length);
+    $("entries").replaceChildren(
+      ...state.journal.slice().reverse().map((e) => entryCard(e)),
+      ...(state.journal.length ? [] : [el("p", { class: "muted", textContent: "Chưa có mục nào." })]),
+    );
+    const reminder = exportReminder(state, today, weekdayKey(today) === "sun");
+    $("backup-note").hidden = !reminder;
+    $("backup-note").textContent = reminder ?? "";
+    paintVariants();
+  }
+
+  function entryCard(e: AlphaEntry) {
+    const fmt = (v: number | null) => (v === null ? "—" : String(v));
+    const del = el("button", { type: "button", class: "chip", textContent: "Xóa" });
+    del.addEventListener("click", () => {
+      if (!confirm("Xóa mục này khỏi nhật ký?")) return;
+      state = removeEntry(state, e.id);
+      saveQuant(state);
+      paint();
+    });
+    return el(
+      "article",
+      { class: "card j-entry" },
+      el("p", { class: "meta" }, el("span", { textContent: fmtDay(e.date) }), el("span", { class: e.passed ? "q-ok badge" : "q-bad badge", textContent: e.passed ? "Qua" : "Trượt" }), el("span", { textContent: e.data_category || "chưa ghi nhóm dữ liệu" })),
+      el("h3", { textContent: e.idea }),
+      ...(e.expression ? [el("code", { textContent: e.expression })] : []),
+      el("p", { class: "metrics" }, ...[["Sharpe", e.sharpe], ["Fitness", e.fitness], ["Turnover", e.turnover], ["Drawdown", e.drawdown], ["Corr", e.max_corr]].map(([k, v]) => el("span", { textContent: `${k}: ${fmt(v as number | null)}` })), ...(e.settings ? [el("span", { textContent: `Settings: ${e.settings}` })] : [])),
+      ...(e.why ? [el("p", { textContent: `Vì sao: ${e.why}` })] : []),
+      ...(e.next ? [el("p", { class: "muted", textContent: `Lần sau: ${e.next}` })] : []),
+      del,
+    );
+  }
+
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const idea = field("idea").value.trim();
+    const msg = $("form-msg");
+    if (!idea) { msg.textContent = "Hãy điền ý tưởng kinh tế trước."; field("idea").focus(); return; }
+    const c = checkVariants(state.journal, idea);
+    if (!c.ok && !acknowledged) {
+      acknowledged = true; // lần bấm đầu chỉ cảnh báo; bấm lần hai (nút đã đổi chữ) mới ghi
+      $("variant-warn").hidden = false;
+      msg.textContent = "Cảnh báo ở trên: bấm lại nếu vẫn muốn ghi.";
+      return;
+    }
+    state = addEntry(state, {
+      date: field("date").value || today, idea, expression: field("expression").value.trim(), settings: field("settings").value.trim(),
+      data_category: field("data_category").value.trim(), sharpe: numOrNull("sharpe"), fitness: numOrNull("fitness"),
+      turnover: numOrNull("turnover"), drawdown: numOrNull("drawdown"), max_corr: numOrNull("max_corr"),
+      passed: field("passed").checked, why: field("why").value.trim(), next: field("next").value.trim(),
+    }, newId());
+    msg.textContent = saveQuant(state) ? "Đã ghi." : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+    const keepDate = field("date").value;
+    form.reset();
+    field("date").value = keepDate;
+    paint();
+  });
+
+  // Luyện trình bày: đồng hồ 2 phút.
+  let presentTimer = 0;
+  $("present-start").addEventListener("click", () => {
+    const e = pickPresentation(state.journal);
+    clearInterval(presentTimer);
+    if (!e) { $("present").hidden = false; $("present-idea").textContent = "Chưa có alpha nào đã qua để luyện. Ghi một alpha có tick \"Qua tiêu chí nộp\" trước."; $("present-clock").textContent = ""; return; }
+    $("present").hidden = false;
+    $("present-idea").textContent = `Hãy trình bày: ${e.idea}`;
+    $("present-expr").textContent = e.expression;
+    $("present-why").textContent = e.why;
+    const end = Date.now() + 120_000;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      $("present-clock").textContent = fmtClock(left);
+      if (left === 0) clearInterval(presentTimer);
+    };
+    tick();
+    presentTimer = window.setInterval(tick, 250);
+  });
+
+  $("export-json").addEventListener("click", () => {
+    state = markExported(state);
+    saveQuant(state);
+    download(`quant-${today}.json`, exportQuantJson(state), "application/json");
+    $("io-msg").textContent = "Đã tạo tệp JSON.";
+    paint();
+  });
+  $("export-csv").addEventListener("click", () => {
+    download(`nhat-ky-alpha-${today}.csv`, journalCsv(state.journal), "text/csv;charset=utf-8");
+    $("io-msg").textContent = "Đã tạo tệp CSV.";
+  });
+  $<HTMLInputElement>("import").addEventListener("change", async (ev) => {
+    const input = ev.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      state = importQuantJson(await file.text());
+      $("io-msg").textContent = saveQuant(state) ? `Đã nhập: ${state.journal.length} mục nhật ký.` : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+      paint();
+    } catch (err) {
+      $("io-msg").textContent = err instanceof Error ? err.message : "Không đọc được tệp.";
+    }
+    input.value = "";
+  });
+
+  paint();
+</script>

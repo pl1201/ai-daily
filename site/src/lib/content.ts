@@ -1,6 +1,6 @@
 // Truy cập bài học/thuật ngữ cho các trang. Quy tắc nội dung được kiểm ở crawler/lessons.py.
 import { getCollection, type CollectionEntry } from "astro:content";
-import { TRACKS, type LessonRef } from "./schedule.ts";
+import { ALL_TRACKS, type LessonRef } from "./schedule.ts";
 
 export type Lesson = CollectionEntry<"lessons">;
 export type Term = CollectionEntry<"glossary">;
@@ -8,7 +8,7 @@ type Source = Lesson["data"]["sources"][number];
 
 export async function getLessons(): Promise<Lesson[]> {
   const all = await getCollection("lessons");
-  const trackIndex = (t: string) => TRACKS.indexOf(t as (typeof TRACKS)[number]);
+  const trackIndex = (t: string) => ALL_TRACKS.indexOf(t as (typeof ALL_TRACKS)[number]);
   return all.sort((a, b) => trackIndex(a.data.track) - trackIndex(b.data.track) || a.data.order - b.data.order);
 }
 

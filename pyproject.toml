@@ -16,6 +16,11 @@ dependencies = [
 dev = [
     "pytest>=8.2",
     "ruff>=0.5",
+    {include-group = "quant"},
+]
+# Mô phỏng Monte Carlo cho bài xác suất (make verify-problems). Nằm trong dev để CI và test dùng được.
+quant = [
+    "numpy>=2.0",
 ]
 
 [tool.uv]

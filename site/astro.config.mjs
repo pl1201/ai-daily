@@ -1,5 +1,8 @@
 import { defineConfig } from "astro/config";
 import remarkBaseLinks from "./plugins/remark-base-links.mjs";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
+import rehypeProblemSections from "./plugins/rehype-problem-sections.mjs";
 import remarkMermaid from "./plugins/remark-mermaid.mjs";
 
 // Đổi tên tài khoản/repo thì sửa ở đây (xem docs/decisions/ADR-0001).
@@ -12,7 +15,8 @@ export default defineConfig({
   trailingSlash: "ignore",
   build: { format: "directory" },
   markdown: {
-    remarkPlugins: [remarkMermaid, [remarkBaseLinks, { base }]],
+    remarkPlugins: [remarkMath, remarkMermaid, [remarkBaseLinks, { base }]],
+    rehypePlugins: [[rehypeKatex, { strict: "ignore" }], rehypeProblemSections],
     shikiConfig: { themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" }, wrap: true },
   },
 });

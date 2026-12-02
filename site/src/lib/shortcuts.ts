@@ -1,7 +1,7 @@
 // Phím tắt trên máy tính: j/k chuyển mục, o mở, s lưu, / tìm kiếm, ? xem danh sách.
 // Phần quyết định (thuần hàm) tách riêng để test bằng `node --test`.
 
-export type ShortcutAction = "next" | "prev" | "open" | "save" | "search" | "help" | "close" | null;
+export type ShortcutAction = "next" | "prev" | "open" | "save" | "search" | "quant" | "help" | "close" | null;
 
 export interface KeyInfo {
   key: string;
@@ -30,6 +30,8 @@ export function shortcutAction(e: KeyInfo): ShortcutAction {
       return "save";
     case "/":
       return "search";
+    case "q":
+      return "quant"; // đi tới mục Quant từ mọi trang
     case "?":
       return "help";
     default:
@@ -49,6 +51,7 @@ export const SHORTCUT_HELP: { keys: string; text: string }[] = [
   { keys: "o", text: "Mở bài gốc (và đánh dấu đã đọc)" },
   { keys: "s", text: "Lưu hoặc bỏ lưu mục đang chọn" },
   { keys: "/", text: "Đi tới trang tìm kiếm" },
+  { keys: "q", text: "Đi tới mục Quant" },
   { keys: "?", text: "Hiện/ẩn bảng phím tắt" },
   { keys: "Esc", text: "Đóng bảng phím tắt" },
 ];

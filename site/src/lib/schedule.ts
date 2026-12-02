@@ -10,6 +10,16 @@ export const TRACKS = [
   "linux-networking",
 ] as const;
 
+/** Track Quant: có bài học nhưng không vào lịch xoay vòng hằng ngày (ADR-0006). Giống crawler/lessons.py::QUANT_TRACKS. */
+export const QUANT_TRACKS = [
+  "quant-probability",
+  "quant-statistics",
+  "quant-finance",
+  "quant-brain",
+  "quant-interview",
+] as const;
+export const ALL_TRACKS = [...TRACKS, ...QUANT_TRACKS] as const;
+
 export const TRACK_LABEL: Record<string, string> = {
   "ai-ml-foundations": "AI/ML nền tảng",
   "llm-engineering": "LLM engineering",
@@ -18,6 +28,11 @@ export const TRACK_LABEL: Record<string, string> = {
   mlops: "MLOps",
   "devops-sre": "DevOps/SRE",
   "linux-networking": "Linux và networking",
+  "quant-probability": "Xác suất cho phỏng vấn",
+  "quant-statistics": "Thống kê cho quant",
+  "quant-finance": "Tài chính định lượng",
+  "quant-brain": "Alpha trên BRAIN",
+  "quant-interview": "Chuẩn bị phỏng vấn",
 };
 
 export interface LessonRef {

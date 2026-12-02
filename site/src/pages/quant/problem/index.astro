@@ -1,0 +1,89 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { baseUrl } from "../../../lib/content";
+import { getProblems, toMeta } from "../../../lib/quant-content";
+import { loadPlan } from "../../../lib/quant-plan-load";
+import { DIFFICULTY_LABEL, TOPIC_LABEL } from "../../../lib/quant-topics";
+
+const problems = await getProblems();
+const plan = loadPlan();
+const metas = problems.map((p) => ({ ...toMeta(p), status: p.data.status }));
+const groups = Object.keys(TOPIC_LABEL)
+  .map((t) => ({ topic: t, items: metas.filter((m) => m.topic === t) }))
+  .filter((g) => g.items.length);
+---
+
+<Base title="Bài xác suất" search={false}>
+  <p class="crumbs"><a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span></p>
+  <header class="page-head">
+    <h1>Bài xác suất</h1>
+    <p class="sub" id="summary">{metas.length} bài · mỗi bài có mô phỏng Monte Carlo kiểm chứng đáp án</p>
+  </header>
+
+  {
+    metas.length === 0 ? (
+      <p class="muted">Chưa có bài nào.</p>
+    ) : (
+      <section class="card" aria-labelledby="h-today">
+        <p class="eyebrow">Bài của hôm nay</p>
+        <h2 id="h-today"><a id="today-link" href={baseUrl(`/quant/problem/${metas[0].slug}`)}>{metas[0].title}</a></h2>
+        <p class="muted" id="today-meta"></p>
+      </section>
+    )
+  }
+
+  {
+    groups.map((g) => (
+      <section>
+        <h2>{TOPIC_LABEL[g.topic]}</h2>
+        <ul class="problem-list">
+          {g.items.map((m) => (
+            <li data-slug={m.slug}>
+              <a href={baseUrl(`/quant/problem/${m.slug}`)}>{m.title}</a>
+              <span class="muted">{DIFFICULTY_LABEL[m.difficulty]} · {m.target_minutes} phút</span>
+              {m.status === "draft" && <span class="draft">Bản nháp</span>}
+              <span class="mark-slot"></span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+  <script type="application/json" id="quant-data" set:html={JSON.stringify({ plan: { start: plan.start }, metas, base: baseUrl("") })} />
+</Base>
+
+<script>
+  import { $, el } from "../../../lib/quant-dom.ts";
+  import { problemOfDay, type Plan } from "../../../lib/quant-plan.ts";
+  import { doneCount, dueProblems, loadQuant, wrongProblems } from "../../../lib/quant-state.ts";
+  import { TOPIC_LABEL } from "../../../lib/quant-topics.ts";
+  import { todayVN } from "../../../lib/schedule.ts";
+
+  const data = JSON.parse($("quant-data").textContent || "{}") as {
+    plan: Pick<Plan, "start">;
+    metas: { slug: string; title: string; topic: string; target_minutes: number }[];
+    base: string;
+  };
+  const today = todayVN();
+  const state = loadQuant();
+  const slugs = data.metas.map((m) => m.slug);
+  const pod = problemOfDay(slugs, data.plan as Plan, today);
+  const meta = data.metas.find((m) => m.slug === pod);
+  const link = document.getElementById("today-link") as HTMLAnchorElement | null;
+  if (meta && link) {
+    link.href = `${data.base}/quant/problem/${meta.slug}`;
+    link.textContent = meta.title;
+    $("today-meta").textContent = `${TOPIC_LABEL[meta.topic]} · mục tiêu ${meta.target_minutes} phút`;
+  }
+  const wrong = wrongProblems(state);
+  const due = new Set(dueProblems(state, today));
+  document.querySelectorAll<HTMLElement>(".problem-list li").forEach((li) => {
+    const slug = li.dataset.slug!;
+    const slot = li.querySelector(".mark-slot")!;
+    const done = (state.problems[slug] ?? []).length > 0;
+    if (due.has(slug)) slot.replaceWith(el("span", { class: "mark due", textContent: "đến hạn ôn" }));
+    else if (wrong.has(slug)) slot.replaceWith(el("span", { class: "mark wrong", textContent: "đang ôn" }));
+    else if (done) slot.replaceWith(el("span", { class: "mark done", textContent: "đã làm" }));
+  });
+  $("summary").textContent = `${doneCount(state, slugs)}/${slugs.length} bài đã làm · mỗi bài có mô phỏng Monte Carlo kiểm chứng đáp án`;
+</script>

@@ -1,0 +1,183 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import { baseUrl } from "../../../lib/content";
+import { getProblems, simInfo, type Problem } from "../../../lib/quant-content";
+import { DIFFICULTY_LABEL, TOPIC_LABEL } from "../../../lib/quant-topics";
+
+export const getStaticPaths = (async () => {
+  const all = await getProblems();
+  return all.map((problem, i) => ({
+    params: { slug: problem.id },
+    props: { problem, prev: all[i - 1]?.id ?? null, next: all[i + 1]?.id ?? null },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  problem: Problem;
+  prev: string | null;
+  next: string | null;
+}
+const { problem, prev, next } = Astro.props;
+const d = problem.data;
+const { Content } = await render(problem);
+const sim = simInfo(problem.id);
+const answerShown = Number.isInteger(d.answer_value) ? String(d.answer_value) : String(Number(d.answer_value.toPrecision(6)));
+---
+
+<Base title={d.title} description={`Bài xác suất: ${d.title}`}>
+  <p class="crumbs">
+    <a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span>
+    <a href={baseUrl("/quant/problem")}>Bài xác suất</a>
+  </p>
+  <h1>{d.title}</h1>
+  <p class="meta">
+    <span>{TOPIC_LABEL[d.topic]}</span>
+    <span>Độ khó: {DIFFICULTY_LABEL[d.difficulty]} ({d.difficulty}/5)</span>
+    <span>Mục tiêu {d.target_minutes} phút</span>
+    {d.status === "draft" ? <span class="draft" title="Chưa được chủ dự án duyệt">Bản nháp</span> : <span class="reviewed">Đã duyệt</span>}
+  </p>
+  {
+    d.status === "draft" && (
+      <p class="notice" role="note">
+        Bản nháp: mô phỏng chỉ kiểm chứng <strong>đáp án số</strong>. Gợi ý và lời giải chưa được duyệt; nếu thấy chỗ vô lý, đừng tin.
+      </p>
+    )
+  }
+  {d.similar_to && <p class="muted">{d.similar_to}</p>}
+
+  <div class="timer" id="timer" data-target={d.target_minutes} hidden>
+    <span class="clock" id="clock" role="timer" aria-label="Thời gian đã làm">00:00</span>
+    <span class="muted" id="clock-target">/ {d.target_minutes}:00</span>
+    <button type="button" class="secondary" id="pause">Tạm dừng</button>
+  </div>
+
+  <article class="problem prose" id="problem" data-slug={problem.id} data-answer={answerShown} data-expr={d.answer_expr}>
+    <Content />
+  </article>
+  <noscript><p class="notice">Cần JavaScript để hiện gợi ý, lời giải và ghi kết quả.</p></noscript>
+
+  <div class="q-actions" id="reveal-actions" hidden>
+    <button type="button" class="secondary" id="show-hint">Hiện gợi ý</button>
+    <button type="button" id="show-solution">Hiện lời giải</button>
+  </div>
+
+  <section class="card" id="grade-card" hidden aria-labelledby="h-grade">
+    <h2 id="h-grade">Đáp án</h2>
+    <p class="q-big" id="answer-line"></p>
+    <p class="muted">Bạn làm đúng hay sai? Bài sai sẽ vào hàng ôn tập (SM-2) của Quant.</p>
+    <div class="q-actions">
+      <button type="button" id="mark-right">Tôi làm đúng</button>
+      <button type="button" class="secondary" id="mark-wrong">Tôi làm sai</button>
+    </div>
+    <p role="status" id="grade-msg" aria-live="polite"></p>
+  </section>
+
+  <p class="muted" id="history"></p>
+
+  <details class="sim card">
+    <summary><strong>Xem mô phỏng</strong></summary>
+    {
+      sim.result ? (
+        <p>
+          Kết quả đã chạy sẵn (<code>make verify-problems</code>, CI chạy lại): {sim.result.n.toLocaleString("en-US")} lần mô phỏng cho{" "}
+          <strong>{Number(sim.result.estimate.toPrecision(5))}</strong> ± {Number(sim.result.se.toPrecision(2))} (sai số chuẩn), đáp án{" "}
+          {answerShown}, lệch {sim.result.z.toFixed(2)} sai số chuẩn. Ngưỡng chấp nhận: 4.
+        </p>
+      ) : (
+        <p class="muted">Chưa có kết quả mô phỏng đã chạy cho bài này.</p>
+      )
+    }
+    {
+      sim.source ? (
+        <pre><code set:text={sim.source} /></pre>
+      ) : (
+        <p class="muted">Bài này không có script mô phỏng: {d.sim_exempt ?? "chưa ghi lý do"}.</p>
+      )
+    }
+  </details>
+
+  <nav class="q-links" aria-label="Chuyển bài">
+    {prev && <a href={baseUrl(`/quant/problem/${prev}`)}>← Bài trước</a>}
+    <a href={baseUrl("/quant/problem")}>Kho bài</a>
+    {next && <a href={baseUrl(`/quant/problem/${next}`)}>Bài sau →</a>}
+  </nav>
+</Base>
+
+<script>
+  import { $, fmtClock } from "../../../lib/quant-dom.ts";
+  import { loadQuant, recordAttempt, saveQuant } from "../../../lib/quant-state.ts";
+  import { todayVN } from "../../../lib/schedule.ts";
+
+  const root = $("problem");
+  const slug = root.dataset.slug!;
+  const today = todayVN();
+  const target = Number($("timer").dataset.target) * 60;
+  const part = (name: string) => root.querySelector<HTMLElement>(`[data-part="${name}"]`);
+
+  // Đồng hồ đếm lên; vượt mục tiêu thì đổi màu.
+  let seconds = 0;
+  let running = true;
+  let last = performance.now();
+  $("timer").hidden = false;
+  $("reveal-actions").hidden = false;
+  const tick = () => {
+    const now = performance.now();
+    if (running) seconds += (now - last) / 1000;
+    last = now;
+    const s = Math.floor(seconds);
+    $("clock").textContent = fmtClock(s);
+    $("clock").classList.toggle("over", s > target);
+  };
+  setInterval(tick, 500);
+  $("pause").addEventListener("click", () => {
+    tick();
+    running = !running;
+    $("pause").textContent = running ? "Tạm dừng" : "Tiếp tục";
+  });
+
+  const hint = part("goi-y");
+  if (!hint) $("show-hint").hidden = true;
+  $("show-hint").addEventListener("click", () => {
+    if (hint) hint.hidden = !hint.hidden;
+    $("show-hint").textContent = hint?.hidden ? "Hiện gợi ý" : "Ẩn gợi ý";
+  });
+  $("show-solution").addEventListener("click", () => {
+    tick();
+    running = false; // xem lời giải thì dừng đồng hồ: thời gian ghi là thời gian trước khi xem
+    $("pause").hidden = true;
+    const sol = part("loi-giai");
+    if (sol) sol.hidden = false;
+    $("answer-line").textContent = `${root.dataset.expr} (≈ ${root.dataset.answer})`;
+    $("grade-card").hidden = false;
+    $("reveal-actions").hidden = true;
+    $("grade-card").scrollIntoView({ block: "nearest" });
+  });
+
+  function history() {
+    const a = loadQuant().problems[slug] ?? [];
+    $("history").textContent = a.length
+      ? `Bạn đã làm ${a.length} lần; lần gần nhất ${a[a.length - 1].date}: ${a[a.length - 1].correct ? "đúng" : "sai"}.`
+      : "Bạn chưa làm bài này.";
+  }
+  history();
+
+  let graded = false;
+  for (const [id, correct] of [["mark-right", true], ["mark-wrong", false]] as const) {
+    $(id).addEventListener("click", () => {
+      if (graded) return;
+      graded = true;
+      const next = recordAttempt(loadQuant(), slug, { correct, seconds }, today);
+      const saved = saveQuant(next);
+      ($("mark-right") as HTMLButtonElement).disabled = true;
+      ($("mark-wrong") as HTMLButtonElement).disabled = true;
+      $("grade-msg").textContent = !saved
+        ? "Không lưu được: trình duyệt đang chặn lưu trữ."
+        : correct
+          ? "Đã ghi: đúng."
+          : "Đã ghi: sai. Bài này vào hàng ôn tập, đến hạn ngày mai.";
+      history();
+    });
+  }
+</script>

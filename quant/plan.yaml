@@ -1,0 +1,102 @@
+# Lộ trình Quant 6 tháng. Nguồn sự thật duy nhất: trang /quant, tin Telegram và báo cáo tuần đều đọc file này.
+# Công khai (repo public): KHÔNG ghi gì riêng tư ở đây. Tiến độ cá nhân nằm trong localStorage.
+# Giải thích: docs/quant.md mục 3. Kiểm tra: `uv run python -m crawler.quant`.
+
+start: 2026-11-23
+end: 2027-05-23
+
+phases:
+  - id: nen-tang
+    name: Nền tảng
+    from: 2026-11-23
+    to: 2027-01-22
+    focus: Xác suất và thống kê chắc tay, có alpha đầu tiên qua tiêu chí nộp, làm quen 3 nhóm dữ liệu.
+  - id: do-ben
+    name: Độ bền và đa dạng hóa
+    from: 2027-01-23
+    to: 2027-03-22
+    focus: Alpha bền (ít overfit, turnover hợp lý), đa dạng nhóm dữ liệu, bắt đầu thi thử đều đặn, lập đội IQC.
+  - id: iqc
+    name: IQC và phỏng vấn
+    from: 2027-03-23
+    to: 2027-05-23
+    focus: Thi thử đạt 7/10, luyện trình bày alpha, chuẩn bị phỏng vấn, nộp đơn.
+
+milestones:
+  - date: 2026-12-20
+    title: Có alpha đầu tiên qua tiêu chí nộp và đã làm 60 bài xác suất
+    targets: {probability_problems: 60, alpha_passed: 1}
+  - date: 2027-01-17
+    title: Có alpha từ 3 nhóm dữ liệu
+    targets: {data_categories: 3}
+  - date: 2027-03-14
+    title: Lập xong đội IQC
+    targets: {}
+  - date: 2027-05-23
+    title: Nộp đơn
+    targets: {}
+  # Ngày IQC 2027: điền khi có lịch (YYYY-MM-DD). Để null thì trang bỏ qua mốc này.
+  - date: null
+    title: IQC 2027
+    targets: {}
+
+# Tuần mẫu. Khóa: mon..sun (T2..CN). `minutes` là thời lượng gợi ý (buổi tối 1-2 giờ).
+weekly:
+  mon:
+    focus: Xác suất và thống kê
+    items: ["1 bài xác suất có bấm giờ", "Đọc lời giải và xem mô phỏng", "Thêm bài làm sai vào hàng ôn"]
+    minutes: 90
+  tue:
+    focus: Alpha trên BRAIN
+    items: ["Chọn một ý tưởng kinh tế và viết vào nhật ký trước", "Thử tối đa 3 biến thể", "Ghi nhật ký alpha"]
+    minutes: 90
+  wed:
+    focus: Xác suất và thống kê
+    items: ["1 bài xác suất có bấm giờ", "1 bài thống kê (ước lượng, kiểm định, hồi quy)", "Ôn thẻ đến hạn"]
+    minutes: 90
+  thu:
+    focus: Alpha trên BRAIN
+    items: ["Cải tiến alpha tuần này (không quá 3 biến thể mỗi ý tưởng)", "Kiểm tra tương quan và turnover", "Ghi nhật ký alpha"]
+    minutes: 90
+  fri:
+    focus: Tài chính định lượng
+    items: ["Đọc một bài trong track Tài chính định lượng", "Đọc tin Quant của tuần", "Ghi lại điều chưa hiểu"]
+    minutes: 75
+  sat:
+    focus: BRAIN 2 giờ
+    items: ["Phiên làm alpha dài, 2 giờ liền", "Ghi nhật ký alpha ngay sau phiên"]
+    minutes: 120
+  sun:
+    focus: Ôn lại tuần
+    items: ["Đọc lại nhật ký alpha của tuần", "Ôn thẻ quant đến hạn", "Xuất JSON sao lưu", "Tick checklist tháng"]
+    minutes: 60
+
+# Thi thử (trang /quant/mock). Trọng số chọn câu = topic_weights x các hệ số tăng cho bài từng sai / đến hạn ôn / chưa làm.
+mock:
+  minutes: 45
+  questions: 10
+  target_score: 7          # mục tiêu từ target_from: đúng từ 7/10
+  target_from: 2027-04-01
+  topic_weights:
+    conditional-bayes: 3
+    indicator-expectation: 3
+    order-statistics: 2
+    random-walk: 2
+    martingale: 2
+    markov-chain: 2
+    brainteaser: 1
+    statistics: 2
+  wrong_boost: 3           # bài lần làm gần nhất sai, hoặc thẻ SM-2 chưa thuộc
+  due_boost: 2             # thẻ đến hạn ôn hôm nay (nhân thêm)
+  unseen_boost: 1.5        # bài chưa làm lần nào
+
+# Checklist từng tháng: để trống cho bạn điền (id = YYYY-MM, tính theo tháng dương lịch).
+# Ví dụ:  checklist: ["Hoàn thành 20 bài xác suất", "3 alpha qua tiêu chí"]
+months:
+  - {id: 2026-11, checklist: []}
+  - {id: 2026-12, checklist: []}
+  - {id: 2027-01, checklist: []}
+  - {id: 2027-02, checklist: []}
+  - {id: 2027-03, checklist: []}
+  - {id: 2027-04, checklist: []}
+  - {id: 2027-05, checklist: []}

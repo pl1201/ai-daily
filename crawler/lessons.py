@@ -30,6 +30,15 @@ TRACKS = (
     "devops-sre",
     "linux-networking",
 )
+# Track Quant (ADR-0006): có bài trong lessons/ nhưng KHÔNG vào lịch xoay vòng của bài học hằng ngày.
+QUANT_TRACKS = (
+    "quant-probability",
+    "quant-statistics",
+    "quant-finance",
+    "quant-brain",
+    "quant-interview",
+)
+ALL_TRACKS = (*TRACKS, *QUANT_TRACKS)
 Track = Literal[
     "ai-ml-foundations",
     "llm-engineering",
@@ -38,6 +47,11 @@ Track = Literal[
     "mlops",
     "devops-sre",
     "linux-networking",
+    "quant-probability",
+    "quant-statistics",
+    "quant-finance",
+    "quant-brain",
+    "quant-interview",
 ]
 
 # 7 mục trong thân bài (mục 8 "Đọc thêm" được site sinh từ `sources`).
@@ -96,6 +110,11 @@ class LessonMeta(BaseModel):
     quiz: list[QuizQuestion] = Field(min_length=3, max_length=3)
     status: Literal["draft", "reviewed"]
     last_verified: date | None = None
+
+    @property
+    def domain(self) -> Literal["ai-ops", "quant"]:
+        """Suy ra từ track để không thể mâu thuẫn. Bài `quant` không vào lịch bài hằng ngày."""
+        return "quant" if self.track in QUANT_TRACKS else "ai-ops"
 
     @model_validator(mode="after")
     def _rules(self):

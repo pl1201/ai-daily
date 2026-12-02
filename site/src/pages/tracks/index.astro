@@ -1,31 +1,38 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { baseUrl, getLessons } from "../../lib/content";
-import { TRACKS, TRACK_LABEL } from "../../lib/schedule";
+import { QUANT_TRACKS, TRACKS, TRACK_LABEL } from "../../lib/schedule";
 
 const lessons = await getLessons();
-const rows = TRACKS.map((t) => ({
-  id: t,
-  label: TRACK_LABEL[t],
-  lessons: lessons.filter((l) => l.data.track === t),
-}));
+const rowsOf = (tracks: readonly string[]) =>
+  tracks.map((t) => ({ id: t, label: TRACK_LABEL[t], lessons: lessons.filter((l) => l.data.track === t) }));
+const groups = [
+  { title: "AI và vận hành", rows: rowsOf(TRACKS) },
+  { title: "Quant (ôn thi WorldQuant)", rows: rowsOf(QUANT_TRACKS), note: "Không vào bài học hằng ngày; học theo lộ trình ở mục Quant." },
+];
 ---
 
 <Base title="Lộ trình học">
   <header class="page-head">
     <h1>Lộ trình học</h1>
-    <p class="sub">7 lộ trình. Mỗi lộ trình có sơ đồ thứ tự và bài tiên quyết.</p>
+    <p class="sub">12 lộ trình (7 AI/vận hành, 5 Quant). Mỗi lộ trình có sơ đồ thứ tự và bài tiên quyết.</p>
   </header>
   {
-    rows.map((r) => (
-      <article class="card">
-        <h2><a href={baseUrl(`/tracks/${r.id}`)}>{r.label}</a></h2>
-        <p class="meta">
-          <span>{r.lessons.length} bài</span>
-          <span>{r.lessons.reduce((n, l) => n + l.data.est_minutes, 0)} phút</span>
-          {r.lessons.length === 0 && <span class="muted">Chưa có bài</span>}
-        </p>
-      </article>
+    groups.map((g) => (
+      <section aria-labelledby={`g-${g.title.length}`}>
+        <h2 id={`g-${g.title.length}`}>{g.title}</h2>
+        {g.note && <p class="muted">{g.note}</p>}
+        {g.rows.map((r) => (
+          <article class="card">
+            <h3><a href={baseUrl(`/tracks/${r.id}`)}>{r.label}</a></h3>
+            <p class="meta">
+              <span>{r.lessons.length} bài</span>
+              <span>{r.lessons.reduce((n, l) => n + l.data.est_minutes, 0)} phút</span>
+              {r.lessons.length === 0 && <span class="muted">Chưa có bài</span>}
+            </p>
+          </article>
+        ))}
+      </section>
     ))
   }
 </Base>

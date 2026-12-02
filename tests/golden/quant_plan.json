@@ -1,0 +1,154 @@
+{
+ "slugs": [
+  "b-bai-2",
+  "a-bai-1",
+  "c-bai-3",
+  "d-bai-4",
+  "e-bai-5"
+ ],
+ "cases": [
+  {
+   "day": "2026-11-22",
+   "state": "before",
+   "weekday": "sun",
+   "focus": null,
+   "phase": null,
+   "next_milestone": "Có alpha đầu tiên qua tiêu chí nộp và đã làm 60 bài xác suất",
+   "next_milestone_date": "2026-12-20",
+   "days_to_next": 28,
+   "problem": "e-bai-5"
+  },
+  {
+   "day": "2026-11-23",
+   "state": "active",
+   "weekday": "mon",
+   "focus": "Xác suất và thống kê",
+   "phase": "nen-tang",
+   "next_milestone": "Có alpha đầu tiên qua tiêu chí nộp và đã làm 60 bài xác suất",
+   "next_milestone_date": "2026-12-20",
+   "days_to_next": 27,
+   "problem": "a-bai-1"
+  },
+  {
+   "day": "2026-12-02",
+   "state": "active",
+   "weekday": "wed",
+   "focus": "Xác suất và thống kê",
+   "phase": "nen-tang",
+   "next_milestone": "Có alpha đầu tiên qua tiêu chí nộp và đã làm 60 bài xác suất",
+   "next_milestone_date": "2026-12-20",
+   "days_to_next": 18,
+   "problem": "e-bai-5"
+  },
+  {
+   "day": "2026-12-19",
+   "state": "active",
+   "weekday": "sat",
+   "focus": "BRAIN 2 giờ",
+   "phase": "nen-tang",
+   "next_milestone": "Có alpha đầu tiên qua tiêu chí nộp và đã làm 60 bài xác suất",
+   "next_milestone_date": "2026-12-20",
+   "days_to_next": 1,
+   "problem": "b-bai-2"
+  },
+  {
+   "day": "2026-12-20",
+   "state": "active",
+   "weekday": "sun",
+   "focus": "Ôn lại tuần",
+   "phase": "nen-tang",
+   "next_milestone": "Có alpha đầu tiên qua tiêu chí nộp và đã làm 60 bài xác suất",
+   "next_milestone_date": "2026-12-20",
+   "days_to_next": 0,
+   "problem": "c-bai-3"
+  },
+  {
+   "day": "2026-12-21",
+   "state": "active",
+   "weekday": "mon",
+   "focus": "Xác suất và thống kê",
+   "phase": "nen-tang",
+   "next_milestone": "Có alpha từ 3 nhóm dữ liệu",
+   "next_milestone_date": "2027-01-17",
+   "days_to_next": 27,
+   "problem": "d-bai-4"
+  },
+  {
+   "day": "2027-01-22",
+   "state": "active",
+   "weekday": "fri",
+   "focus": "Tài chính định lượng",
+   "phase": "nen-tang",
+   "next_milestone": "Lập xong đội IQC",
+   "next_milestone_date": "2027-03-14",
+   "days_to_next": 51,
+   "problem": "a-bai-1"
+  },
+  {
+   "day": "2027-01-23",
+   "state": "active",
+   "weekday": "sat",
+   "focus": "BRAIN 2 giờ",
+   "phase": "do-ben",
+   "next_milestone": "Lập xong đội IQC",
+   "next_milestone_date": "2027-03-14",
+   "days_to_next": 50,
+   "problem": "b-bai-2"
+  },
+  {
+   "day": "2027-03-14",
+   "state": "active",
+   "weekday": "sun",
+   "focus": "Ôn lại tuần",
+   "phase": "do-ben",
+   "next_milestone": "Lập xong đội IQC",
+   "next_milestone_date": "2027-03-14",
+   "days_to_next": 0,
+   "problem": "b-bai-2"
+  },
+  {
+   "day": "2027-03-23",
+   "state": "active",
+   "weekday": "tue",
+   "focus": "Alpha trên BRAIN",
+   "phase": "iqc",
+   "next_milestone": "Nộp đơn",
+   "next_milestone_date": "2027-05-23",
+   "days_to_next": 61,
+   "problem": "a-bai-1"
+  },
+  {
+   "day": "2027-05-22",
+   "state": "active",
+   "weekday": "sat",
+   "focus": "BRAIN 2 giờ",
+   "phase": "iqc",
+   "next_milestone": "Nộp đơn",
+   "next_milestone_date": "2027-05-23",
+   "days_to_next": 1,
+   "problem": "a-bai-1"
+  },
+  {
+   "day": "2027-05-23",
+   "state": "active",
+   "weekday": "sun",
+   "focus": "Ôn lại tuần",
+   "phase": "iqc",
+   "next_milestone": "Nộp đơn",
+   "next_milestone_date": "2027-05-23",
+   "days_to_next": 0,
+   "problem": "b-bai-2"
+  },
+  {
+   "day": "2027-05-24",
+   "state": "after",
+   "weekday": "mon",
+   "focus": null,
+   "phase": null,
+   "next_milestone": null,
+   "next_milestone_date": null,
+   "days_to_next": null,
+   "problem": "c-bai-3"
+  }
+ ]
+}

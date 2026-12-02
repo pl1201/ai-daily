@@ -1,0 +1,53 @@
+/* ---- Mục Quant ---- */
+.q-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-block: 12px; }
+.q-grid .card { margin: 0; }
+.q-big { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0; font-variant-numeric: tabular-nums; }
+.q-list { margin: 8px 0 0; padding-left: 1.2rem; }
+.q-list li { margin: 4px 0; }
+progress { width: 100%; height: 12px; accent-color: var(--accent); }
+.q-progress { margin: 10px 0; }
+.q-progress label { display: flex; justify-content: space-between; font-size: 0.9rem; gap: 8px; }
+.q-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.q-links a { padding: 8px 16px; min-height: 44px; display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; text-decoration: none; background: var(--surface); }
+.q-check { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; min-height: 44px; }
+.q-check input { width: 20px; height: 20px; margin-top: 4px; flex: none; }
+.q-warn { background: var(--warn-bg); border-radius: var(--radius); padding: 10px 14px; margin: 12px 0; }
+.q-ok { color: var(--ok); }
+.q-bad { color: var(--bad); }
+
+/* bài xác suất */
+.problem .part { margin-top: 8px; }
+.problem .part[hidden] { display: none; }
+.problem .part > h2 { font-size: 1.1rem; margin-top: 24px; }
+.timer { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.timer .clock { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.timer .over { color: var(--bad); }
+.q-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.sim pre { overflow-x: auto; padding: 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 0.82rem; line-height: 1.5; }
+.sim summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.problem-list { list-style: none; padding: 0; }
+.problem-list li { display: flex; gap: 8px 12px; align-items: baseline; flex-wrap: wrap; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.mark { font-size: 0.8rem; font-weight: 600; border-radius: 999px; padding: 0 8px; border: 1px solid var(--border); color: var(--muted); }
+.mark.done { color: var(--ok); border-color: var(--ok); }
+.mark.wrong { color: var(--bad); border-color: var(--bad); }
+.mark.due { color: var(--draft-fg); border-color: var(--draft-fg); }
+
+/* thi thử */
+.mock-q { margin-bottom: 14px; }
+.mock-q input[type="text"], .j-form input[type="text"], .j-form input[type="number"], .j-form input[type="date"], .j-form textarea, .j-form select { font: inherit; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.j-form textarea { min-height: 72px; }
+.mock-q .res { margin: 6px 0 0; font-weight: 600; }
+.chart { width: 100%; height: auto; max-width: 100%; }
+.chart text { fill: var(--muted); font-size: 11px; }
+.chart .bar { fill: var(--accent); }
+.chart .goal { stroke: var(--ok); stroke-dasharray: 4 3; }
+
+/* nhật ký alpha */
+.j-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.j-form .wide { grid-column: 1 / -1; }
+.j-form label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+.j-entry { overflow-wrap: anywhere; }
+.j-entry code { white-space: pre-wrap; display: block; padding: 6px 8px; }
+.j-entry .metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; color: var(--muted); margin: 6px 0; }
+.present { font-size: 1.1rem; }

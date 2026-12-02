@@ -26,3 +26,6 @@ Thumbs.db
 site/test-results/
 site/playwright-report/
 site/blob-report/
+
+# Dữ liệu cá nhân của mục Quant (file export nhật ký alpha, điểm thi thử...): KHÔNG BAO GIỜ commit, repo là public.
+private/

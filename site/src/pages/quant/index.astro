@@ -1,0 +1,217 @@
+---
+import Base from "../../layouts/Base.astro";
+import { baseUrl } from "../../lib/content";
+import { loadPlan } from "../../lib/quant-plan-load";
+import { getProblems } from "../../lib/quant-content";
+import { fmtDay } from "../../lib/quant-topics";
+
+const plan = loadPlan();
+const problems = (await getProblems()).map((p) => ({ slug: p.id, title: p.data.title }));
+const data = { plan, problems, base: baseUrl("") };
+---
+
+<Base title="Quant" search={false}>
+  <header class="page-head">
+    <h1>Quant</h1>
+    <p class="sub">Ôn thi WorldQuant · lộ trình {fmtDay(plan.start)} – {fmtDay(plan.end)}</p>
+  </header>
+  <noscript><p class="notice">Trang này cần JavaScript để đọc tiến độ lưu trong trình duyệt.</p></noscript>
+
+  <p id="state-note" class="notice" role="status" hidden></p>
+  <p id="backup-note" class="q-warn" role="status" hidden></p>
+
+  <div class="q-grid">
+    <section class="card" id="tonight" aria-labelledby="h-tonight">
+      <p class="eyebrow" id="tonight-day"></p>
+      <h2 id="h-tonight">Việc tối nay</h2>
+      <p class="q-big" id="tonight-focus"></p>
+      <ul class="q-list" id="tonight-items"></ul>
+      <p class="muted" id="tonight-min"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-phase">
+      <p class="eyebrow">Giai đoạn hiện tại</p>
+      <h2 id="h-phase">—</h2>
+      <p class="muted" id="phase-focus"></p>
+      <p class="eyebrow" style="margin-top:12px">Mốc gần nhất</p>
+      <p class="q-big" id="countdown">—</p>
+      <p class="muted" id="countdown-title"></p>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-progress">
+    <h2 id="h-progress">Tiến độ so với mốc</h2>
+    <div id="progress"></div>
+  </section>
+
+  <nav class="q-links" aria-label="Mục Quant">
+    <a id="link-today" href={baseUrl("/quant/problem")}>Bài xác suất hôm nay</a>
+    <a href={baseUrl("/quant/problem")}>Kho bài</a>
+    <a href={baseUrl("/quant/mock")}>Thi thử</a>
+    <a href={baseUrl("/quant/journal")}>Nhật ký alpha</a>
+    <a href={baseUrl("/tracks")}>Bài học Quant</a>
+  </nav>
+
+  <section class="card" id="due-card" aria-labelledby="h-due" hidden>
+    <h2 id="h-due">Bài đến hạn ôn</h2>
+    <ul class="q-list" id="due-list"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-check">
+    <h2 id="h-check">Checklist tháng <span id="check-month" class="muted"></span></h2>
+    <div id="checklist"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-backup">
+    <h2 id="h-backup">Sao lưu Quant</h2>
+    <p class="muted" id="backup-stats"></p>
+    <p>
+      <button type="button" id="export">Xuất JSON</button>
+      <label class="file-btn">
+        Nhập JSON
+        <input type="file" id="import" accept="application/json,.json" hidden />
+      </label>
+    </p>
+    <p role="status" id="msg" aria-live="polite"></p>
+    <p class="muted">
+      Dữ liệu chỉ nằm trong trình duyệt này, không bao giờ lên repo. Trình duyệt (nhất là Safari trên iPhone) có thể
+      xóa dữ liệu web, nên hãy xuất JSON mỗi Chủ nhật.
+    </p>
+  </section>
+
+  <script type="application/json" id="quant-data" set:html={JSON.stringify(data)} />
+  <div id="precache" data-precache={baseUrl("/quant") + " " + baseUrl("/quant/problem") + " " + baseUrl("/quant/mock") + " " + baseUrl("/quant/journal")} hidden></div>
+</Base>
+
+<script>
+  import { $, download, el } from "../../lib/quant-dom.ts";
+  import {
+    checklistFor, currentPhase, nextMilestone, nextTarget, planState, problemOfDay, todayTasks, weekdayKey, type Plan,
+  } from "../../lib/quant-plan.ts";
+  import {
+    doneCount, dueProblems, exportQuantJson, exportReminder, importQuantJson, isTicked, journalStats, loadQuant, markExported,
+    saveQuant, tick,
+  } from "../../lib/quant-state.ts";
+  import { WEEKDAY_LABEL, fmtDay } from "../../lib/quant-topics.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  const data = JSON.parse($("quant-data").textContent || "{}") as {
+    plan: Plan;
+    problems: { slug: string; title: string }[];
+    base: string;
+  };
+  const { plan, problems, base } = data;
+  const today = todayVN();
+  let state = loadQuant();
+  const slugs = problems.map((p) => p.slug);
+  const titleOf = (slug: string) => problems.find((p) => p.slug === slug)?.title ?? slug;
+
+  function progressRow(label: string, value: number, target: number, date: string) {
+    const done = Math.min(value, target);
+    return el(
+      "div",
+      { class: "q-progress" },
+      el("label", {}, el("span", { textContent: label }), el("span", { textContent: `${value}/${target} · tới ${fmtDay(date)}` })),
+      el("progress", { value: done, max: target, title: label }),
+    );
+  }
+
+  function render() {
+    const st = planState(plan, today);
+    const note = $("state-note");
+    note.hidden = st === "active";
+    if (st === "before") note.textContent = `Lộ trình bắt đầu ngày ${fmtDay(plan.start)}. Trong lúc chờ, bạn có thể làm thử bài xác suất.`;
+    if (st === "after") note.textContent = `Lộ trình đã kết thúc ngày ${fmtDay(plan.end)}.`;
+
+    const tasks = todayTasks(plan, today);
+    $("tonight-day").textContent = WEEKDAY_LABEL[weekdayKey(today)] + ` · ${fmtDay(today)}`;
+    $("tonight-focus").textContent = tasks ? tasks.focus : st === "before" ? "Chưa bắt đầu" : "Đã kết thúc";
+    $("tonight-items").replaceChildren(...(tasks?.items ?? []).map((i) => el("li", { textContent: i })));
+    $("tonight-min").textContent = tasks ? `Khoảng ${tasks.minutes} phút` : "";
+
+    const phase = currentPhase(plan, today);
+    $("h-phase").textContent = phase ? phase.name : "—";
+    $("phase-focus").textContent = phase?.focus ?? "";
+
+    const nxt = nextMilestone(plan, today);
+    if (nxt?.date) {
+      const days = Math.round((Date.parse(nxt.date) - Date.parse(today)) / 86_400_000);
+      $("countdown").textContent = days === 0 ? "Hôm nay" : `Còn ${days} ngày`;
+      $("countdown-title").textContent = `${nxt.title} (${fmtDay(nxt.date)})`;
+    } else {
+      $("countdown").textContent = "Đã qua mọi mốc";
+      $("countdown-title").textContent = "";
+    }
+
+    const stats = journalStats(state.journal);
+    const rows: Node[] = [];
+    const tp = nextTarget(plan, today, "probability_problems");
+    if (tp) rows.push(progressRow("Bài xác suất đã làm", doneCount(state, slugs.length ? slugs : undefined), tp.value, tp.date));
+    const ta = nextTarget(plan, today, "alpha_passed");
+    if (ta) rows.push(progressRow("Alpha qua tiêu chí nộp", stats.passed, ta.value, ta.date));
+    const td = nextTarget(plan, today, "data_categories");
+    if (td) rows.push(progressRow("Nhóm dữ liệu đã có alpha qua", stats.dataCategoriesPassed, td.value, td.date));
+    $("progress").replaceChildren(...rows);
+
+    const pod = problemOfDay(slugs, plan, today);
+    const link = $<HTMLAnchorElement>("link-today");
+    link.href = pod ? `${base}/quant/problem/${pod}` : `${base}/quant/problem`;
+    link.textContent = pod ? `Bài hôm nay: ${titleOf(pod)}` : "Bài xác suất hôm nay";
+
+    const due = dueProblems(state, today).filter((s) => slugs.includes(s));
+    $("due-card").hidden = due.length === 0;
+    $("due-list").replaceChildren(
+      ...due.map((s) => el("li", {}, el("a", { href: `${base}/quant/problem/${s}`, textContent: titleOf(s) }))),
+    );
+
+    const month = checklistFor(plan, today);
+    $("check-month").textContent = month ? `(${month.id})` : "";
+    const box = $("checklist");
+    if (!month || month.checklist.length === 0) {
+      box.replaceChildren(
+        el("p", { class: "muted", textContent: "Chưa có mục nào. Thêm vào quant/plan.yaml, phần months → checklist của tháng này." }),
+      );
+    } else {
+      box.replaceChildren(
+        ...month.checklist.map((text) => {
+          const input = el("input", { type: "checkbox", checked: isTicked(state, month.id, text) });
+          input.addEventListener("change", () => {
+            state = tick(state, month.id, text, input.checked);
+            saveQuant(state);
+          });
+          return el("label", { class: "q-check" }, input, el("span", { textContent: text }));
+        }),
+      );
+    }
+
+    const reminder = exportReminder(state, today, weekdayKey(today) === "sun");
+    $("backup-note").hidden = !reminder;
+    $("backup-note").textContent = reminder ?? "";
+    $("backup-stats").textContent =
+      `${stats.total} mục nhật ký · ${doneCount(state)} bài đã làm · ${state.mocks.length} lần thi thử · ` +
+      (state.last_export ? `xuất lần cuối ${state.last_export.slice(0, 10)}` : "chưa từng xuất");
+  }
+
+  $("export").addEventListener("click", () => {
+    state = markExported(state);
+    saveQuant(state);
+    download(`quant-${today}.json`, exportQuantJson(state), "application/json");
+    $("msg").textContent = "Đã tạo tệp xuất.";
+    render();
+  });
+  $<HTMLInputElement>("import").addEventListener("change", async (ev) => {
+    const input = ev.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      state = importQuantJson(await file.text());
+      $("msg").textContent = saveQuant(state) ? "Đã nhập dữ liệu Quant." : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+      render();
+    } catch (err) {
+      $("msg").textContent = err instanceof Error ? err.message : "Không đọc được tệp.";
+    }
+    input.value = "";
+  });
+
+  render();
+</script>

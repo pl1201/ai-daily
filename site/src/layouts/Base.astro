@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import "katex/dist/katex.min.css"; // công thức trong bài xác suất và bài học quant; font chỉ tải khi có công thức
+import "../styles/quant.css";
 interface Props {
   title: string;
   description?: string;
@@ -18,12 +20,13 @@ const nav = [
   { href: `${base}/`, label: "Hôm nay", active: path === base || is("/today") },
   { href: `${base}/lesson`, label: "Bài học", active: is("/lesson") },
   { href: `${base}/review`, label: "Ôn tập", active: is("/review") },
+  { href: `${base}/quant`, label: "Quant", active: is("/quant") },
   { href: `${base}/tracks`, label: "Lộ trình", active: is("/tracks") },
-  { href: `${base}/saved`, label: "Đã lưu", active: is("/saved") },
   { href: `${base}/search`, label: "Tìm", active: is("/search"), search: true },
 ];
 const footerLinks = [
   { href: `${base}/start`, label: "Bắt đầu" },
+  { href: `${base}/saved`, label: "Đã lưu" },
   { href: `${base}/archive`, label: "Lưu trữ" },
   { href: `${base}/glossary`, label: "Thuật ngữ" },
   { href: `${base}/settings`, label: "Cài đặt" },
@@ -90,6 +93,17 @@ const footerLinks = [
       import { load } from "../lib/state.ts";
       import { todayVN } from "../lib/schedule.ts";
       import { displayStreak } from "../lib/streak.ts";
+      import { shortcutAction } from "../lib/shortcuts.ts";
+
+      // Phím tắt `q` dùng được ở mọi trang (j/k/o/s nằm ở item-actions, chỉ có trên trang có thẻ tin).
+      document.addEventListener("keydown", (ev) => {
+        const t = ev.target as HTMLElement | null;
+        const action = shortcutAction({ key: ev.key, ctrlKey: ev.ctrlKey, metaKey: ev.metaKey, altKey: ev.altKey, targetTag: t?.tagName, isContentEditable: t?.isContentEditable });
+        if (action === "quant") {
+          ev.preventDefault();
+          location.href = document.querySelector<HTMLAnchorElement>('nav[aria-label="Chính"] a[href$="/quant"]')?.href ?? "quant";
+        }
+      });
 
       const n = displayStreak(load().streak, todayVN());
       const el = document.querySelector<HTMLElement>("[data-streak]");

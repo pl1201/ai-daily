@@ -1,0 +1,486 @@
+{
+ "note": "Sinh bởi `make verify-problems ARGS=--write`. Seed cố định theo slug; CI chạy lại và so sánh.",
+ "z_max": 4.0,
+ "problems": {
+  "be-que-thanh-tam-giac": {
+   "n": 400000,
+   "estimate": 0.2500725,
+   "se": 0.00068472,
+   "z": 0.106,
+   "answer": 0.25,
+   "ok": true
+  },
+  "beta-binomial-bay-trong-muoi": {
+   "n": 1500000,
+   "estimate": 0.66788783,
+   "se": 0.00127357,
+   "z": 0.959,
+   "answer": 0.6666666666666666,
+   "ok": true
+  },
+  "binh-phuong-gia-tri-lon-nhat": {
+   "n": 400000,
+   "estimate": 102.88587855,
+   "se": 0.04847588,
+   "z": 0.593,
+   "answer": 102.85714285714286,
+   "ok": true
+  },
+  "binh-polya-tam-lan": {
+   "n": 400000,
+   "estimate": 0.11068,
+   "se": 0.00049606,
+   "z": 0.869,
+   "answer": 0.1111111111111111,
+   "ok": true
+  },
+  "cap-dao-thu-tu-khop": {
+   "n": 100000,
+   "estimate": 22.50198,
+   "se": 0.01766895,
+   "z": 0.112,
+   "answer": 22.5,
+   "ok": true
+  },
+  "cap-trung-sinh-nhat": {
+   "n": 200000,
+   "estimate": 1.191275,
+   "se": 0.00243819,
+   "z": 0.207,
+   "answer": 1.1917808219178083,
+   "ok": true
+  },
+  "cham-day-co-xu-huong": {
+   "n": 400000,
+   "estimate": 0.29683,
+   "se": 0.00072236,
+   "z": 0.739,
+   "answer": 0.2962962962962963,
+   "ok": true
+  },
+  "cham-moc-ba-trong-sau-buoc": {
+   "n": 400000,
+   "estimate": 0.217065,
+   "se": 0.00065182,
+   "z": 2.585,
+   "answer": 0.21875,
+   "ok": true
+  },
+  "cham-muc-hai-muoi-lam": {
+   "n": 400000,
+   "estimate": 0.400365,
+   "se": 0.00077471,
+   "z": 0.471,
+   "answer": 0.4,
+   "ok": true
+  },
+  "cho-mau-hth": {
+   "n": 200000,
+   "estimate": 10.02475,
+   "se": 0.01708305,
+   "z": 1.449,
+   "answer": 10.0,
+   "ok": true
+  },
+  "chon-quy-hai-quy-thang": {
+   "n": 400000,
+   "estimate": 0.46599895,
+   "se": 0.0015548,
+   "z": 0.986,
+   "answer": 0.4675324675324675,
+   "ok": true
+  },
+  "chuoi-nam-lan-ngua": {
+   "n": 200000,
+   "estimate": 62.042785,
+   "se": 0.13041318,
+   "z": 0.328,
+   "answer": 62.0,
+   "ok": true
+  },
+  "cuc-dai-dia-phuong": {
+   "n": 400000,
+   "estimate": 7.6661475,
+   "se": 0.00169818,
+   "z": 0.306,
+   "answer": 7.666666666666667,
+   "ok": true
+  },
+  "do-rong-min-max-bay-mau": {
+   "n": 400000,
+   "estimate": 0.7500326,
+   "se": 0.00022823,
+   "z": 0.143,
+   "answer": 0.75,
+   "ok": true
+  },
+  "do-thi-tam-giac-co-duoi": {
+   "n": 400000,
+   "estimate": 0.12402,
+   "se": 0.00052115,
+   "z": 1.88,
+   "answer": 0.125,
+   "ok": true
+  },
+  "gia-nhan-doi-chia-doi": {
+   "n": 400000,
+   "estimate": 0.19957,
+   "se": 0.00063195,
+   "z": 0.68,
+   "answer": 0.2,
+   "ok": true
+  },
+  "hai-chi-bao-doc-lap": {
+   "n": 400000,
+   "estimate": 0.57343479,
+   "se": 0.00268077,
+   "z": 1.132,
+   "answer": 0.5764705882352941,
+   "ok": true
+  },
+  "hai-ky-luc-lien-tiep": {
+   "n": 400000,
+   "estimate": 0.1337675,
+   "se": 0.00053822,
+   "z": 0.807,
+   "answer": 0.13333333333333333,
+   "ok": true
+  },
+  "hai-muoi-chien-luoc-vo-gia-tri": {
+   "n": 400000,
+   "estimate": 0.640825,
+   "se": 0.00075856,
+   "z": 0.908,
+   "answer": 0.6415140775914581,
+   "ok": true
+  },
+  "hai-nguoi-hen-gap": {
+   "n": 400000,
+   "estimate": 0.4371425,
+   "se": 0.0007843,
+   "z": 0.456,
+   "answer": 0.4375,
+   "ok": true
+  },
+  "hai-so-lech-duoi-hai-phan-muoi": {
+   "n": 400000,
+   "estimate": 0.359945,
+   "se": 0.00075892,
+   "z": 0.072,
+   "answer": 0.36,
+   "ok": true
+  },
+  "hai-so-nguyen-cung-nhau": {
+   "n": 400000,
+   "estimate": 0.6170525,
+   "se": 0.0007686,
+   "z": 0.502,
+   "answer": 0.6166666666666667,
+   "ok": true
+  },
+  "hai-trang-thai-sau-ba-buoc": {
+   "n": 400000,
+   "estimate": 0.64972,
+   "se": 0.00075429,
+   "z": 0.371,
+   "answer": 0.65,
+   "ok": true
+  },
+  "he-so-hoi-quy-bi-giam": {
+   "n": 20000,
+   "estimate": 1.00037007,
+   "se": 0.00062209,
+   "z": 0.595,
+   "answer": 1.0,
+   "ok": true
+  },
+  "hht-truoc-thh": {
+   "n": 200000,
+   "estimate": 0.24996,
+   "se": 0.00096819,
+   "z": 0.041,
+   "answer": 0.25,
+   "ok": true
+  },
+  "it-nhat-mot-ngay-tang": {
+   "n": 400000,
+   "estimate": 0.37957316,
+   "se": 0.0008589,
+   "z": 0.306,
+   "answer": 0.3793103448275862,
+   "ok": true
+  },
+  "kien-tren-khoi-lap-phuong": {
+   "n": 400000,
+   "estimate": 9.987895,
+   "se": 0.01249811,
+   "z": 0.969,
+   "answer": 10.0,
+   "ok": true
+  },
+  "ky-luc-moi-muoi-lam": {
+   "n": 400000,
+   "estimate": 3.3164025,
+   "se": 0.00207855,
+   "z": 0.879,
+   "answer": 3.3182289932289932,
+   "ok": true
+  },
+  "lai-sau-mot-nam": {
+   "n": 60000,
+   "estimate": 0.8427,
+   "se": 0.00148636,
+   "z": 0.912,
+   "answer": 0.8413447460685428,
+   "ok": true
+  },
+  "lenh-loi-theo-san": {
+   "n": 400000,
+   "estimate": 0.44787452,
+   "se": 0.00370205,
+   "z": 0.927,
+   "answer": 0.4444444444444444,
+   "ok": true
+  },
+  "lon-thu-hai-trong-nam": {
+   "n": 400000,
+   "estimate": 0.66692991,
+   "se": 0.00028158,
+   "z": 0.935,
+   "answer": 0.6666666666666666,
+   "ok": true
+  },
+  "luc-giac-toi-dinh-doi-dien": {
+   "n": 400000,
+   "estimate": 8.98779,
+   "se": 0.01093496,
+   "z": 1.117,
+   "answer": 9.0,
+   "ok": true
+  },
+  "luon-duong-trong-tam-phien": {
+   "n": 400000,
+   "estimate": 0.136845,
+   "se": 0.00054341,
+   "z": 0.232,
+   "answer": 0.13671875,
+   "ok": true
+  },
+  "martingale-q-tren-p": {
+   "n": 400000,
+   "estimate": 0.8354975,
+   "se": 0.00058618,
+   "z": 0.761,
+   "answer": 0.8350515463917526,
+   "ok": true
+  },
+  "max-bon-bien-mu": {
+   "n": 400000,
+   "estimate": 2.08520735,
+   "se": 0.00188864,
+   "z": 0.992,
+   "answer": 2.0833333333333335,
+   "ok": true
+  },
+  "max-hai-bien-chuan": {
+   "n": 400000,
+   "estimate": 0.56598978,
+   "se": 0.00130712,
+   "z": 1.377,
+   "answer": 0.5641895835477563,
+   "ok": true
+  },
+  "nam-canh-cua": {
+   "n": 400000,
+   "estimate": 0.7995075,
+   "se": 0.00063304,
+   "z": 0.778,
+   "answer": 0.8,
+   "ok": true
+  },
+  "nam-diem-trong-nua-doan": {
+   "n": 400000,
+   "estimate": 0.186995,
+   "se": 0.0006165,
+   "z": 0.819,
+   "answer": 0.1875,
+   "ok": true
+  },
+  "pha-san-co-thien-lech": {
+   "n": 400000,
+   "estimate": 0.2686075,
+   "se": 0.00070082,
+   "z": 0.464,
+   "answer": 0.2682825988187187,
+   "ok": true
+  },
+  "phan-bo-dung-ba-che-do": {
+   "n": 400000,
+   "estimate": 0.533825,
+   "se": 0.00078876,
+   "z": 2.395,
+   "answer": 0.5357142857142857,
+   "ok": true
+  },
+  "quan-a-dau-tien": {
+   "n": 200000,
+   "estimate": 10.566735,
+   "se": 0.01835341,
+   "z": 1.812,
+   "answer": 10.6,
+   "ok": true
+  },
+  "sau-the-hai-mat": {
+   "n": 400000,
+   "estimate": 0.79815615,
+   "se": 0.00098079,
+   "z": 1.88,
+   "answer": 0.8,
+   "ok": true
+  },
+  "so-doan-cung-mat": {
+   "n": 400000,
+   "estimate": 13.1786825,
+   "se": 0.00472849,
+   "z": 0.279,
+   "answer": 13.18,
+   "ok": true
+  },
+  "so-lan-doi-dau-loi-nhuan": {
+   "n": 400000,
+   "estimate": 9.499485,
+   "se": 0.00344939,
+   "z": 0.149,
+   "answer": 9.5,
+   "ok": true
+  },
+  "so-lan-tham-trang-thai-hai": {
+   "n": 400000,
+   "estimate": 1.2499175,
+   "se": 0.00244678,
+   "z": 0.034,
+   "answer": 1.25,
+   "ok": true
+  },
+  "so-lan-ve-goc-trong-hai-muoi": {
+   "n": 400000,
+   "estimate": 2.698625,
+   "se": 0.00339509,
+   "z": 0.446,
+   "answer": 2.7001380920410156,
+   "ok": true
+  },
+  "so-mat-khac-nhau": {
+   "n": 400000,
+   "estimate": 7.9383,
+   "se": 0.00156912,
+   "z": 1.777,
+   "answer": 7.941088679053509,
+   "ok": true
+  },
+  "suc-manh-sau-bonferroni": {
+   "n": 400000,
+   "estimate": 0.5772175,
+   "se": 0.00078108,
+   "z": 0.909,
+   "answer": 0.5765072961865918,
+   "ok": true
+  },
+  "thoi-gian-cham-trang-thai-cuoi": {
+   "n": 400000,
+   "estimate": 7.99762,
+   "se": 0.00998632,
+   "z": 0.238,
+   "answer": 8.0,
+   "ok": true
+  },
+  "thoi-gian-len-mot-bac": {
+   "n": 400000,
+   "estimate": 5.02516,
+   "se": 0.01759104,
+   "z": 1.43,
+   "answer": 5.0,
+   "ok": true
+  },
+  "thoi-gian-thoat-hai-bien": {
+   "n": 400000,
+   "estimate": 24.02195,
+   "se": 0.03168668,
+   "z": 0.693,
+   "answer": 24.0,
+   "ok": true
+  },
+  "thu-thap-tam-loai": {
+   "n": 400000,
+   "estimate": 21.75798,
+   "se": 0.01380272,
+   "z": 1.096,
+   "answer": 21.742857142857144,
+   "ok": true
+  },
+  "tin-hieu-mua-bayes": {
+   "n": 400000,
+   "estimate": 0.5787713,
+   "se": 0.00121332,
+   "z": 0.378,
+   "answer": 0.5783132530120482,
+   "ok": true
+  },
+  "tro-ve-goc-sau-muoi-buoc": {
+   "n": 400000,
+   "estimate": 0.2458525,
+   "se": 0.00068082,
+   "z": 0.354,
+   "answer": 0.24609375,
+   "ok": true
+  },
+  "trung-binh-chuan-bi-cat": {
+   "n": 2000000,
+   "estimate": 1.5262801,
+   "se": 0.00079236,
+   "z": 1.445,
+   "answer": 1.52513527616098,
+   "ok": true
+  },
+  "trung-vi-ba-lenh": {
+   "n": 400000,
+   "estimate": 0.1566925,
+   "se": 0.00057476,
+   "z": 0.77,
+   "answer": 0.15625,
+   "ok": true
+  },
+  "tung-xuc-xac-den-khi-ra-sau": {
+   "n": 400000,
+   "estimate": 1.50135388,
+   "se": 0.00273049,
+   "z": 0.496,
+   "answer": 1.5,
+   "ok": true
+  },
+  "ve-goc-tren-luoi-hai-chieu": {
+   "n": 400000,
+   "estimate": 0.1408425,
+   "se": 0.00055001,
+   "z": 0.395,
+   "answer": 0.140625,
+   "ok": true
+  },
+  "vo-no-trong-ba-ky": {
+   "n": 400000,
+   "estimate": 0.0752825,
+   "se": 0.00041718,
+   "z": 1.624,
+   "answer": 0.07596,
+   "ok": true
+  },
+  "xuc-xac-lech-hai-sau": {
+   "n": 400000,
+   "estimate": 0.89960705,
+   "se": 0.00127885,
+   "z": 0.307,
+   "answer": 0.9,
+   "ok": true
+  }
+ }
+}

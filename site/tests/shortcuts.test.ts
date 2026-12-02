@@ -10,6 +10,9 @@ test("phím tắt cơ bản", () => {
   assert.equal(a("s"), "save");
   assert.equal(a("/"), "search");
   assert.equal(a("?"), "help");
+  assert.equal(a("q"), "quant");
+  assert.equal(shortcutAction({ key: "q", targetTag: "INPUT" }), null, "đang gõ thì không chuyển trang");
+  assert.equal(shortcutAction({ key: "q", ctrlKey: true }), null);
   assert.equal(a("Escape"), "close");
   assert.equal(a("x"), null);
   assert.equal(a("Enter"), null); // giữ hành vi mặc định

@@ -3,11 +3,11 @@ import type { GetStaticPaths } from "astro";
 import Base from "../../layouts/Base.astro";
 import MermaidLoader from "../../components/MermaidLoader.astro";
 import { baseUrl, getLessons, type Lesson } from "../../lib/content";
-import { TRACKS, TRACK_LABEL } from "../../lib/schedule";
+import { ALL_TRACKS, TRACK_LABEL } from "../../lib/schedule";
 
 export const getStaticPaths = (async () => {
   const all = await getLessons();
-  return TRACKS.map((track) => ({
+  return ALL_TRACKS.map((track) => ({
     params: { track },
     props: { track, all, lessons: all.filter((l) => l.data.track === track) },
   }));
