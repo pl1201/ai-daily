@@ -40,13 +40,14 @@ flowchart LR
 | fetch | Mỗi adapter gọi nguồn, trả danh sách `Item`; lỗi một nguồn không dừng các nguồn khác. Đã làm: Hacker News, GitHub | [`crawler/adapters/`](../crawler/adapters/), [`crawler/runner.py`](../crawler/runner.py), [`crawler/http.py`](../crawler/http.py) |
 | norm | Mỗi adapter đưa dữ liệu thô về `Item` (id = sha1 URL chuẩn hóa, tóm tắt ≤ 2 câu) bằng các hàm dùng chung | [`crawler/util.py`](../crawler/util.py), [`crawler/models.py`](../crawler/models.py) |
 | dedupe | Gộp theo URL đã chuẩn hóa; bài HN trỏ tới repo GitHub gộp làm một (giữ item GitHub, ghi `also_on`). *Tiêu đề gần giống: Giai đoạn 2* | [`crawler/pipeline/dedupe.py`](../crawler/pipeline/dedupe.py) |
-| link | *(Giai đoạn 3)* Item có tag trùng bài học/thuật ngữ thì gắn `related_lessons`, `related_terms` | `crawler/pipeline/link.py` |
+| link | Item có tag cụ thể (bỏ thẻ quá chung như `llm`) hoặc tiêu đề trùng bài học/thuật ngữ thì gắn `related_lessons`, `related_terms` | [`crawler/pipeline/link.py`](../crawler/pipeline/link.py) |
 | rank | Giai đoạn 1: điểm log-chuẩn hóa theo chỉ số chính của nguồn, tối đa 15 item/mục. *Độ mới + từ khóa sở thích: Giai đoạn 2.* "Sao tăng nhanh": so sao với file ngày gần nhất trước đó | [`crawler/pipeline/rank.py`](../crawler/pipeline/rank.py), [`crawler/runner.py`](../crawler/runner.py) |
-| agent | *(Giai đoạn 5)* Chỉ chạy khi bật; output phải qua schema, sai thì bỏ qua | `crawler/agent/` |
+| agent | Chỉ chạy khi `AGENT_PROVIDER` khác `none` (local, Ollama); output phải qua schema và chốt chặn, sai thì bỏ qua; chạy lại cùng ngày giữ phần agent cũ | [`crawler/agent/`](../crawler/agent/), [agent.md](agent.md) |
 | json | Validate với JSON Schema **trước** khi ghi; sai schema thì không ghi gì và thoát mã 2; ghi nguyên tử (file tạm rồi đổi tên) | [`schema/`](../schema/), [`crawler/storage.py`](../crawler/storage.py) |
 | commit | Bot commit `data/` lên default branch (có rebase nếu nhánh vừa đổi) | `daily.yml` job `crawl` |
-| build/deploy | Astro đọc `data/`, deploy bằng `actions/deploy-pages`. *Pagefind: Giai đoạn 4* | [`site/`](../site/), `daily.yml` job `build`, `deploy` |
-| notify | *(Giai đoạn 4)* Gửi tin 1 lần/ngày; lỗi thì chỉ ghi log | `crawler/notify/telegram.py` |
+| archive | Ngày cũ hơn 90 ngày gộp vào `archive/YYYY-MM.json` trước khi commit | [`crawler/archive.py`](../crawler/archive.py) |
+| build/deploy | Astro đọc `data/` và `archive/`, Pagefind lập chỉ mục, deploy bằng `actions/deploy-pages` | [`site/`](../site/), `daily.yml` job `build`, `deploy` |
+| notify | Job `notify` gửi tin Telegram 1 lần/ngày khi có secret; lỗi chỉ ghi log, luôn thoát mã 0 | [`crawler/notify/telegram.py`](../crawler/notify/telegram.py) |
 
 ---
 
@@ -216,7 +217,7 @@ flowchart TD
 | Tình huống | Hành vi | Nơi kiểm tra |
 | --- | --- | --- |
 | Một nguồn lỗi | Retry tối đa 3 lần (tổng 4 lần gọi), backoff mũ có jitter, tôn trọng `Retry-After` (tối đa 60 giây); lỗi 4xx khác và lỗi chứng chỉ TLS không retry; hết thì bỏ qua; file ngày ghi `sources[x].status = "failed"` để `/status` hiển thị | [`tests/test_http.py`](../tests/test_http.py), [`tests/test_runner.py`](../tests/test_runner.py) |
-| Agent lỗi/rác | *(Giai đoạn 5)* Rơi về tóm tắt mặc định; vẫn ghi dữ liệu | `tests/test_agent_fallback.py` |
+| Agent lỗi/rác | Rơi về tóm tắt mặc định; vẫn ghi dữ liệu | [`tests/test_agent.py`](../tests/test_agent.py) |
 | Tất cả nguồn lỗi | `exit 1`, không ghi file | [`tests/test_runner.py`](../tests/test_runner.py) |
 | Sai schema | `exit 2`, không ghi file hỏng vào repo | [`tests/test_schema.py`](../tests/test_schema.py) |
 | Build lỗi | Job deploy không chạy → Pages giữ bản cũ | `daily.yml` (`needs: build`) |
@@ -256,7 +257,7 @@ flowchart LR
 
 | Bước | File (dự kiến) |
 | --- | --- |
-| Template adapter | `crawler/adapters/_template.py` |
+| Template adapter | [`crawler/adapters/hackernews.py`](../crawler/adapters/hackernews.py) (JSON), [`rss.py`](../crawler/adapters/rss.py) (feed) |
 | Đăng ký nguồn | `config/sources.yaml` |
 | Subagent / command | `.claude/agents/*.md`, `.claude/commands/*.md` |
-| Kiểm tra front-matter bài học | `crawler/lessons_lint.py`, chạy trong `ci.yml` |
+| Kiểm tra front-matter bài học | [`crawler/lessons.py`](../crawler/lessons.py), [`verify_sources.py`](../crawler/verify_sources.py), [`run_lesson_code.py`](../crawler/run_lesson_code.py); lint chạy trong `ci.yml`, verify trong `link-check.yml` |

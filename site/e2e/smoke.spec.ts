@@ -51,6 +51,7 @@ test.describe("Học: bài, quiz, ôn tập, streak", () => {
     );
     expect(years.length).toBeGreaterThan(1);
     expect([...years].sort().reverse()).toEqual(years);
+    await page.locator("pre.mermaid").first().scrollIntoViewIfNeeded(); // sơ đồ chỉ được vẽ khi gần vào màn hình
     await expect(page.locator("pre.mermaid svg")).toBeVisible({ timeout: 15_000 });
   });
 
@@ -207,6 +208,13 @@ test.describe("Tìm kiếm, lưu trữ, RSS", () => {
     await page.locator(".pagefind-ui__search-input").fill("speculative decoding");
     await expect(page.locator(".pagefind-ui__result-link").first()).toBeVisible({ timeout: 15_000 });
     await expect(page.locator(".pagefind-ui__results")).toContainText(/Speculative decoding/i);
+  });
+
+  test("tìm bằng tiếng Việt có dấu ra bài học tương ứng", async ({ page }) => {
+    await page.goto("search");
+    const input = page.locator(".pagefind-ui__search-input");
+    await input.fill("lượng tử hóa");
+    await expect(page.locator(".pagefind-ui__results")).toContainText(/Lượng tử hóa/, { timeout: 15_000 });
   });
 
   test("lưu trữ liệt kê các ngày và mở được từng ngày", async ({ page }) => {

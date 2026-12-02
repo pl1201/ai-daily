@@ -19,7 +19,7 @@ const rows = TRACKS.map((t) => ({
   {
     rows.map((r) => (
       <article class="card">
-        <h3><a href={baseUrl(`/tracks/${r.id}`)}>{r.label}</a></h3>
+        <h2><a href={baseUrl(`/tracks/${r.id}`)}>{r.label}</a></h2>
         <p class="meta">
           <span>{r.lessons.length} bài</span>
           <span>{r.lessons.reduce((n, l) => n + l.data.est_minutes, 0)} phút</span>

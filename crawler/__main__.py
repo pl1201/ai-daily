@@ -11,6 +11,8 @@ from pathlib import Path
 import yaml
 
 from crawler import http, storage
+from crawler.agent import editor as agent_editor
+from crawler.agent.providers import ProviderError, make_provider
 from crawler.pipeline.rank import load_interests
 from crawler.runner import AllSourcesFailed, load_content, run
 
@@ -36,9 +38,24 @@ def main(argv: list[str] | None = None) -> int:
     try:
         with client:
             interests = load_interests(Path(args.interests))
+            try:
+                provider = make_provider()
+            except ProviderError as exc:
+                logging.warning("Agent tắt do cấu hình lỗi: %s", exc)
+                provider = None
             day = run(
-                config, client, data_dir, interests, content=load_content(), trigger=args.trigger
+                config,
+                client,
+                data_dir,
+                interests,
+                content=load_content(),
+                agent=provider,
+                agent_max_calls=int(os.environ.get("AGENT_MAX_CALLS", "2")),
+                trigger=args.trigger,
             )
+            # Chạy lại cùng ngày (ví dụ cron trên Actions) không được xóa phần agent đã chạy local.
+            if agent_editor.carry_over(storage.load_day(data_dir, day.date), day):
+                logging.info("Giữ lại phần agent của lần chạy trước trong cùng ngày.")
         path = storage.write_day(data_dir, day)
     except AllSourcesFailed as exc:
         logging.error("Tất cả nguồn lỗi: %s", exc)

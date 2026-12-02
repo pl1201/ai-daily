@@ -1,0 +1,23 @@
+name: link-check
+
+# Mỗi tuần: kiểm tra link và paper arXiv trong `sources` của bài học và thuật ngữ.
+# Link chết (404/410) hoặc paper sai ID/tiêu đề/ngày -> workflow fail -> GitHub gửi email.
+# Lỗi 403/429/timeout chỉ là cảnh báo (nhiều site chặn bot).
+on:
+  schedule:
+    - cron: "41 2 * * 1"   # 09:41 giờ VN thứ Hai; lệch phút để tránh đầu giờ
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.0
+      - run: uv sync --locked
+      - name: Kiểm chứng nguồn
+        run: uv run python -m crawler.verify_sources

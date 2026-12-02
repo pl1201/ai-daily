@@ -14,13 +14,16 @@ Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
 | Lệnh | Việc |
 | --- | --- |
 | `make setup` | Cài Python (uv) và Node deps |
-| `make crawl` | Chạy crawler thật, ghi `data/<hôm nay>.json` (cần mạng; dùng `GITHUB_TOKEN` nếu có) |
+| `make crawl` | Chạy crawler thật, ghi `data/<hôm nay>.json` (cần mạng; dùng `GITHUB_TOKEN` và `AGENT_PROVIDER` nếu có) |
 | `make sample` | Sinh lại `tests/sample-data/` từ fixture (không mạng) |
 | `make dev` | Chạy site local với dữ liệu mẫu, không cần mạng |
-| `make build` | Build site (đọc `DATA_DIR`, mặc định `data/`) |
-| `make test` | pytest, không gọi mạng. *(Playwright: Giai đoạn 6)* |
-| `make lint` / `make fmt` | ruff |
+| `make build` | Build site + chỉ mục Pagefind (đọc `DATA_DIR`, mặc định `data/`) |
+| `make test` | pytest và `node --test` (không mạng). Trình duyệt: `cd site && npx playwright test` |
+| `make lint` / `make fmt` | ruff (cả mã Python trong Markdown) + lint bài học |
 | `make schema` | Sinh lại `schema/*.json` từ `crawler/models.py` |
+| `make lessons-lint` / `verify-sources` / `lessons-run` | cấu trúc bài học / link và paper arXiv / chạy mã trong bài và so kết quả |
+| `make papers Q="..."` | tìm paper mới nhất theo chủ đề (kèm abstract) |
+| `make agent-eval` / `agent-eval-score` | đánh giá agent trên 20 mục bạn chấm tay |
 
 Môi trường: Windows 11, Python 3.12, uv, Node 24, make, gh.
 
@@ -55,6 +58,8 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 
 ## Những việc KHÔNG được làm
 
+- Không khẳng định đã kiểm chứng điều chưa chạy thật (Docker, Kubernetes, Ollama, Telegram, thiết bị di động): ghi rõ là chưa.
+- Không đưa số liệu vào bài học mà không chạy mã hoặc đọc nguồn thật (`make lessons-run`, `make verify-sources`).
 - Không commit secret (`.env`, token). Thêm biến mới thì cập nhật `.env.example`. Repo là public.
 - Không thêm backend, database, đăng nhập, dịch vụ trả phí hoặc thứ gì cần thẻ.
 - Không gọi GitHub Models (đã ngừng, xem ADR-0002).
@@ -73,5 +78,6 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 
 ## Trạng thái hiện tại
 
-Giai đoạn 0 (thiết kế) và Giai đoạn 1 (khung chạy được, 2 nguồn) xong ở máy local; **chưa push lên GitHub**
-(chờ chủ dự án đồng ý tạo repo public). Xem [CHANGELOG.md](CHANGELOG.md).
+Giai đoạn 0-6 đã hiện thực và chạy trên GitHub (repo public `pl1201/ai-daily`). Xem [CHANGELOG.md](CHANGELOG.md).
+Việc còn lại của chủ dự án: duyệt 30 bài học nháp, (tùy chọn) bật Telegram và agent local, chạy `make agent-eval` với model của bạn.
+Chưa kiểm chứng: cron 3 sáng liên tiếp, gửi Telegram thật, agent với mô hình thật, cài PWA trên iOS/Android thật. Chi tiết ở [runbook](docs/runbook.md).

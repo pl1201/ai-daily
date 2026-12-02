@@ -1,6 +1,6 @@
 # Kiến trúc
 
-> Trạng thái: **thiết kế (Giai đoạn 0)**. Đường dẫn file là kế hoạch, sẽ được cập nhật khi code xong.
+> Trạng thái: **đã hiện thực** (Giai đoạn 0-6). Chi tiết từng luồng và file ở [flows.md](flows.md).
 
 ## Mục lục
 

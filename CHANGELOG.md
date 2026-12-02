@@ -2,6 +2,36 @@
 
 ## [Chưa phát hành]
 
+### Giai đoạn 6 – Hoàn thiện (2026-12-02)
+
+- Tài liệu: `docs/agent.md`, `docs/runbook.md`, `docs/learn-from-this-project.md`, ADR-0004 (offline/tìm kiếm/PWA), ADR-0005 (chính sách chất lượng bài học); cập nhật README, CLAUDE.md, flows, sources, data-schema.
+- CI: job Playwright (`e2e`) trên bản build thật; `link-check.yml` hằng tuần kiểm link và paper arXiv của bài học.
+- Playwright: 22 kịch bản x 2 dự án (desktop và Pixel 5; 44 lượt chạy, 2 bỏ qua vì phím tắt chỉ cho máy tính), gồm quiz, ôn tập, lưu, xuất/nhập, phím tắt, tìm kiếm tiếng Việt, RSS, PWA offline thật, không tràn ngang.
+- Lighthouse (di động mô phỏng, bản build chạy local): Hôm nay, bài học, lộ trình và ôn tập đều 100/100/100/100. Đo lần đầu cho thấy bài học 89 điểm hiệu năng (TBT 370 ms) và lỗi tương phản ở chế độ tối; đã sửa (tải Mermaid theo nhu cầu, theme mã tương phản cao, màu nhãn nháp theo chủ đề, thứ bậc tiêu đề).
+- Tổng: 135 test Python, 29 test Node, 44 lượt Playwright.
+
+### Giai đoạn 5 – Agent biên tập (2026-12-02)
+
+- `crawler/agent/`: provider `none`/`ollama` (Ollama dùng JSON schema làm `format`), prompt `editor_v1`, chốt chặn (schema, id/slug lạ, số và URL bịa, giới hạn lần gọi), rơi về tóm tắt mặc định, giữ phần agent khi chạy lại cùng ngày.
+- Bộ đánh giá 20 mục bạn chấm tay (`make agent-eval`, `make agent-eval-score`). **Chưa chạy với mô hình thật** vì máy phát triển không có Ollama.
+- 27 test cho agent và đánh giá.
+
+### Giai đoạn 4 – Dễ dùng (2026-12-01)
+
+- PWA (manifest, icon sinh bằng Python, service worker, offline), tìm kiếm Pagefind, `/archive` và script gộp dữ liệu cũ hơn 90 ngày, `/saved`, `/settings` (lộ trình ưu tiên, giao diện, xuất/nhập JSON), `/start`, `/rss.xml`, phím tắt `j k o s / ?`.
+- Telegram: `crawler/notify/telegram.py` và job `notify` (tùy chọn, cần secret); token không bao giờ ghi log.
+- Sửa sau khi xem ảnh chụp thật: đường viền quiz bị cắt, thanh điều hướng điện thoại, định dạng ngày giờ.
+
+### Giai đoạn 3 – Học (2026-12-01)
+
+- 30 bài nháp (6 lộ trình x 5), 43 thuật ngữ, quiz, ôn tập SM-2, streak, trang lộ trình với sơ đồ Mermaid, lịch học xoay vòng (Python và TypeScript khớp nhau bằng file golden).
+- Công cụ kiểm chứng: `verify-sources` (link và paper arXiv), `lessons-run` (chạy mã trong bài và so kết quả), `papers` (tìm paper mới nhất). Chúng bắt được một ngày paper ghi sai và một số liệu quy mô mô hình ghi sai.
+- Subagent `lesson-writer`, `lesson-reviewer`, `source-scout`, `code-reviewer` và lệnh `/add-source`, `/add-lesson`, `/review-lessons`, `/weekly-report`.
+
+### Giai đoạn 2 – Đủ nguồn (2026-12-01)
+
+- Thêm Lobsters, dev.to, arXiv, HF Daily Papers và 10 feed RSS; khử trùng lặp theo tiêu đề; xếp hạng theo sở thích; bộ lọc repo rác (34 xuống 16 repo trong lần chạy thật đầu tiên); không lặp lại tin hôm trước. Xem `docs/ranking.md`.
+
 ### Giai đoạn 1 – Khung chạy được (2026-12-01)
 
 - Crawler Python: `crawler/` với adapter Hacker News (Algolia) và GitHub Search, HTTP client có retry/backoff/`Retry-After`,

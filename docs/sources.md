@@ -46,8 +46,8 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 | GitHub Pages | Host site | Site ≤ 1 GB; băng thông mềm 100 GB/tháng; deploy timeout 10 phút; giới hạn 10 build/giờ **không áp dụng** khi deploy bằng workflow Actions. **Gói Free chỉ có Pages cho repo public** | Dùng, repo public | [doc] |
 | `schedule` của Actions | Chạy mỗi sáng | UTC; chỉ chạy trên default branch; chu kỳ tối thiểu 5 phút; **có thể trễ hoặc bị bỏ khi tải cao, đặc biệt đầu mỗi giờ**; **repo public bị tự tắt cron sau 60 ngày không có hoạt động** | Dùng; cron đặt `7 23 * * *` (06:07 giờ VN) để tránh đầu giờ; commit dữ liệu mỗi ngày là "hoạt động" nhưng chưa xác minh commit của bot có được tính (xem mục 5) | [doc] |
 | GitHub Models | Agent biên tập (spec 8.1) | **Đã ngừng hoàn toàn từ 2026-07-30**: playground, catalog, inference API và BYOK không còn | **BỎ.** Xem [ADR-0002](decisions/ADR-0002-agent-provider.md) | [doc] [live] trang chính thức ghi "GitHub Models has been retired" |
-| Ollama | Agent biên tập chạy local (`make crawl`) | Miễn phí, chạy trên máy 8 GB VRAM với model nhỏ (cỡ 3B–8B lượng tử hóa) | Dùng, tùy chọn | không cần kiểm tra mạng |
-| Telegram Bot API | Tin nhắn buổi sáng | Miễn phí ("at no cost"); 1 tin/giây/chat; nhóm ≤ 20 tin/phút; broadcast ≤ ~30 tin/giây; 429 khi vượt. Ta gửi 1 tin/ngày | Dùng, tùy chọn | [doc] giới hạn; [sum] độ dài tin tối đa 4096 ký tự, `parse_mode` MarkdownV2/HTML/Markdown(cũ) |
+| Ollama | Agent biên tập chạy local (`make crawl`) | Miễn phí, chạy trên máy 8 GB VRAM với model nhỏ (cỡ 3B–8B lượng tử hóa). API: `POST /api/generate` với `model`, `prompt`, `format` (`json` hoặc JSON schema), `stream`, `options`; kết quả ở `response` | Dùng, tùy chọn | [doc] đọc `docs/api.md` chính thức 2026-12-01. **Chưa chạy được trên máy phát triển (chưa cài Ollama)** |
+| Telegram Bot API | Tin nhắn buổi sáng | Miễn phí ("at no cost"); 1 tin/giây/chat; nhóm ≤ 20 tin/phút; broadcast ≤ ~30 tin/giây; 429 khi vượt. Ta gửi 1 tin/ngày | Dùng, tùy chọn | [doc] giới hạn; [doc] `sendMessage`: `text` bắt buộc 1-4096 ký tự sau khi phân tích thực thể, `parse_mode` tùy chọn, `chat_id` bắt buộc, xem trước link qua `link_preview_options` (đọc văn bản gốc 2026-12-01) |
 
 ## 3. Nguồn bị bỏ và lý do
 
@@ -82,8 +82,7 @@ endpoint không phải API công khai (RSS); chỉ lấy tiêu đề, link, ngà
 - **HF `daily_papers`:** không có tài liệu chính thức. Adapter phải chịu được việc trường đổi tên hoặc endpoint biến mất
   (nguồn lỗi thì bỏ qua, xem [flows.md](flows.md) luồng 4.5).
 - **Algolia HN:** trang tài liệu không trích xuất được, nên giới hạn request chưa có xác nhận chính thức; ta dùng rất ít.
-- **Telegram:** xác minh trực tiếp `chat_id` bắt buộc, độ dài tối đa 4096 và `parse_mode` khi làm Giai đoạn 4
-  (bản tóm tắt của công cụ đọc trang chưa đủ tin cậy cho các chi tiết này).
+- **Telegram:** đã đối chiếu `sendMessage` với văn bản gốc (xem bảng trên). Chưa gửi thử tin thật vì cần token và chat id của bạn (xem [runbook](runbook.md) mục 6).
 - **GitHub "repo mới theo sao" có nhiều repo rác:** lần chạy thật ngày 2026-12-01 có nhiều repo dạng `…-windows` / `…-webui`
   (nghi bơm sao hoặc phát tán mã độc). Đã thêm bộ lọc heuristic (34 → 16 repo), xem [ranking.md](ranking.md) mục 6.
   Có thể loại nhầm/bỏ sót. Site chỉ link ra GitHub, không tải hay chạy gì từ các repo đó.

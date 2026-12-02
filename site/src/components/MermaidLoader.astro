@@ -3,20 +3,45 @@
 ---
 
 <script>
+  // Mermaid nặng (hàng trăm KB): chỉ tải khi một sơ đồ sắp vào màn hình, để trang mở nhanh.
   const nodes = Array.from(document.querySelectorAll<HTMLElement>("pre.mermaid"));
   if (nodes.length > 0) {
     const root = document.documentElement;
     const dark =
       root.dataset.theme === "dark" ||
       (root.dataset.theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-    import("mermaid")
-      .then(async ({ default: mermaid }) => {
-        mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
-        await mermaid.run({ nodes });
-      })
-      .catch(() => {
-        // Không vẽ được (offline lần đầu): giữ nguyên mã nguồn sơ đồ để vẫn đọc được.
-        nodes.forEach((n) => n.classList.add("mermaid-failed"));
-      });
+    let started = false;
+    const render = () => {
+      if (started) return;
+      started = true;
+      import("mermaid")
+        .then(async ({ default: mermaid }) => {
+          mermaid.initialize({
+            startOnLoad: false,
+            theme: dark ? "dark" : "default",
+            securityLevel: "strict",
+            themeVariables: dark ? { edgeLabelBackground: "#1b1c1a" } : {},
+          });
+          await mermaid.run({ nodes });
+        })
+        .catch(() => {
+          // Không vẽ được (offline lần đầu): giữ nguyên mã nguồn sơ đồ để vẫn đọc được.
+          nodes.forEach((n) => n.classList.add("mermaid-failed"));
+        });
+    };
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            render();
+          }
+        },
+        { rootMargin: "300px" },
+      );
+      nodes.forEach((n) => io.observe(n));
+    } else {
+      render();
+    }
   }
 </script>

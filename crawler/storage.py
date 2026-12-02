@@ -83,6 +83,15 @@ def load_previous(data_dir: Path, before: date) -> DailyData | None:
     return None
 
 
+def load_day(data_dir: Path, day: date) -> DailyData | None:
+    """File ngày đã có (nếu đọc được), dùng để giữ lại phần agent khi chạy lại cùng ngày."""
+    path = data_dir / f"{day.isoformat()}.json"
+    try:
+        return DailyData.model_validate_json(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def all_items(day: DailyData) -> list[Item]:
     sections = day.sections
     return [*sections.dev_news, *sections.ai_news, *sections.repos, *sections.papers]

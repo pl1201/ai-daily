@@ -20,6 +20,8 @@ from crawler.adapters.hackernews import HackerNews
 from crawler.adapters.hf_papers import HfPapers
 from crawler.adapters.lobsters import Lobsters
 from crawler.adapters.rss import RssFeed
+from crawler.agent import editor as agent_editor
+from crawler.agent.providers import Provider
 from crawler.lessons import Lesson, LintError, Term, load_all, schedule
 from crawler.models import DailyData, Item, RunInfo, SourceStatus
 from crawler.pipeline.dedupe import dedupe
@@ -90,6 +92,8 @@ def run(
     interests: Interests,
     *,
     content: Content | None = None,
+    agent: Provider | None = None,
+    agent_max_calls: int = 2,
     adapters: list[Adapter] | None = None,
     now: datetime | None = None,
     trigger: str = "local",
@@ -143,7 +147,7 @@ def run(
                 rising.append(repo.model_copy(deep=True))
     rising.sort(key=lambda r: -r.metrics["stars_delta"])
 
-    return DailyData(
+    daily = DailyData(
         date=day,
         generated_at=now,
         run=RunInfo(
@@ -156,3 +160,22 @@ def run(
         sections=sections,
         rising_repos=rising[:10],
     )
+    if agent is not None and agent.name != "none":
+        result = agent_editor.edit(
+            daily,
+            agent,
+            {lsn.slug: lsn.meta.title for lsn in content.lessons} if content else {},
+            {term.slug: term.meta.term for term in content.terms} if content else {},
+            max_calls=agent_max_calls,
+        )
+        if result is None:
+            log.warning("agent không cho kết quả dùng được: dùng tóm tắt mặc định")
+        else:
+            agent_editor.apply(daily, result, agent)
+            log.info(
+                "agent: %d lần gọi, %d mục có 'vì sao đáng đọc', loại: %s",
+                result.calls,
+                len(result.why_read),
+                result.dropped or "không",
+            )
+    return daily

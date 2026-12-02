@@ -1,7 +1,7 @@
 # Học mỗi ngày. Chạy `make help` để xem lệnh.
 # Windows: dùng Git Bash (đi kèm Git for Windows) để chạy make.
 .DEFAULT_GOAL := help
-.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers
+.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score
 
 # uv trên một số máy Windows/proxy cần kho chứng chỉ hệ thống để tải gói.
 export UV_SYSTEM_CERTS ?= 1
@@ -53,3 +53,9 @@ verify-sources:  ## Kiểm chứng link và paper arXiv trong sources của bài
 
 papers:  ## Tìm paper mới nhất: make papers Q="speculative decoding"
 	$(PY) -m crawler.arxiv_search "$(Q)" --abstracts
+
+agent-eval:  ## Chạy agent trên 20 mục mẫu (cần AGENT_PROVIDER=ollama và OLLAMA_MODEL), tạo file nhãn để bạn chấm
+	$(PY) -m crawler.agent.evaluate run
+
+agent-eval-score:  ## In tỉ lệ đạt theo nhãn bạn đã chấm
+	$(PY) -m crawler.agent.evaluate score

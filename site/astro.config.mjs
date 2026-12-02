@@ -13,6 +13,6 @@ export default defineConfig({
   build: { format: "directory" },
   markdown: {
     remarkPlugins: [remarkMermaid, [remarkBaseLinks, { base }]],
-    shikiConfig: { themes: { light: "github-light", dark: "github-dark" }, wrap: true },
+    shikiConfig: { themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" }, wrap: true },
   },
 });

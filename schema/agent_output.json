@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent_output.json",
+  "title": "Đầu ra của agent biên tập (xem docs/agent.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["headline", "items"],
+  "properties": {
+    "headline": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    },
+    "items": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "why_read"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[0-9a-f]{12}$" },
+          "why_read": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "lessons": { "type": "array", "maxItems": 3, "items": { "type": "string" } },
+          "terms": { "type": "array", "maxItems": 3, "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

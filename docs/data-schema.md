@@ -2,7 +2,7 @@
 
 > Trạng thái: file ngày và `index.json` **đã hiện thực** (Giai đoạn 1). Model pydantic ở
 > [`crawler/models.py`](../crawler/models.py) là nguồn sự thật; `make schema` sinh [`schema/`](../schema/) từ đó và test
-> báo đỏ nếu hai bên lệch. Các mục 5–7 (agent, bài học, localStorage) vẫn là thiết kế cho giai đoạn sau.
+> báo đỏ nếu hai bên lệch. Mục 5 (agent) có [`schema/agent_output.json`](../schema/agent_output.json) viết tay; mục 6 (bài học/thuật ngữ) được kiểm bởi [`crawler/lessons.py`](../crawler/lessons.py) (pydantic); mục 7 (localStorage) hiện thực ở [`site/src/lib/state.ts`](../site/src/lib/state.ts).
 
 ## Mục lục
 
@@ -129,7 +129,7 @@ Bài học (`lessons/<track>/<slug>.md`):
 | `prerequisites` | string[] | slug bài tiên quyết; dựng sơ đồ lộ trình |
 | `est_minutes` | int | 8–12 |
 | `tags` | string[] | khớp với tag của `Item` để liên kết |
-| `sources` | object[] | **bắt buộc, ≥ 1**: `{title, url, kind: official \| paper \| other, published?}` |
+| `sources` | object[] | **bắt buộc, ≥ 1 nguồn `official`**: `{title, url, kind: official \| paper \| other, published?, note?}`; paper phải có `published` và xếp mới nhất trước |
 | `quiz` | object[3] | `{q, options[], answer (index), explain}` |
 | `status` | enum | `draft` / `reviewed` |
 | `last_verified` | date | ngày `lesson-reviewer` và bạn xác nhận lần cuối |

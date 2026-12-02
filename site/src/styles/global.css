@@ -8,6 +8,7 @@
   --ok: #1a7f37;
   --bad: #b3261e;
   --warn-bg: #fff4d6;
+  --draft-fg: #7a4e00;
   --radius: 10px;
   color-scheme: light;
 }
@@ -23,6 +24,7 @@
     --ok: #5dd27a;
     --bad: #ff8a80;
     --warn-bg: #3a3118;
+    --draft-fg: #f5c55a;
     color-scheme: dark;
   }
 }
@@ -37,6 +39,7 @@
   --ok: #5dd27a;
   --bad: #ff8a80;
   --warn-bg: #3a3118;
+  --draft-fg: #f5c55a;
   color-scheme: dark;
 }
 
@@ -85,7 +88,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 h1 { font-size: 1.7rem; line-height: 1.2; margin: 24px 0 4px; }
 h2 { font-size: 1.2rem; margin: 32px 0 12px; }
-h3 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 6px; }
+h3, .card h2 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 6px; }
 .sub, .muted { color: var(--muted); margin: 0; }
 .page-head { margin-bottom: 8px; }
 
@@ -96,8 +99,8 @@ h3 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 6px; }
   padding: 14px 16px;
   margin-bottom: 12px;
 }
-.card h3 a { color: var(--text); text-decoration-color: var(--border); text-underline-offset: 3px; }
-.card h3 a:hover { color: var(--accent); }
+.card h3 a, .card h2 a { color: var(--text); text-decoration-color: var(--border); text-underline-offset: 3px; }
+.card h3 a:hover, .card h2 a:hover { color: var(--accent); }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 6px; color: var(--muted); font-size: 0.85rem; }
 .badge { font-weight: 600; color: var(--text); }
 .summary { margin: 0 0 8px; font-size: 0.95rem; }
@@ -142,7 +145,7 @@ th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--bord
 
 .crumbs { margin: 16px 0 0; font-size: 0.85rem; color: var(--muted); }
 .eyebrow { margin: 0 0 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-.draft { font-size: 0.78rem; font-weight: 600; color: #8a5a00; background: var(--warn-bg); border-radius: 999px; padding: 1px 10px; }
+.draft { font-size: 0.78rem; font-weight: 600; color: var(--draft-fg); background: var(--warn-bg); border-radius: 999px; padding: 1px 10px; }
 .reviewed { font-size: 0.78rem; color: var(--ok); }
 .prereq { color: var(--muted); font-size: 0.9rem; }
 .learn-more { margin: 0 0 6px; font-size: 0.85rem; }

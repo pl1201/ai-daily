@@ -11,7 +11,7 @@ const d = lesson.data;
 
 <article class="card lesson-card" data-lesson-card>
   {heading && <p class="eyebrow">{heading}</p>}
-  <h3><a href={baseUrl(`/lesson/${lesson.id}`)} data-lesson-link>{d.title}</a></h3>
+  <h2><a href={baseUrl(`/lesson/${lesson.id}`)} data-lesson-link>{d.title}</a></h2>
   <p class="meta">
     <span class="badge">{TRACK_LABEL[d.track] ?? d.track}</span>
     <span>{d.est_minutes} phút</span>
