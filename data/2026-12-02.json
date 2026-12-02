@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T01:24:07.391339Z",
+  "generated_at": "2026-12-02T01:28:23.596858Z",
   "run": {
-    "run_id": "2bae59f92b1c",
+    "run_id": "c51a31ef62d2",
     "trigger": "manual",
-    "duration_s": 21.04,
+    "duration_s": 24.69,
     "agent": null
   },
   "sources": {
@@ -13,97 +13,97 @@
       "status": "ok",
       "count": 43,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "lobsters": {
       "status": "ok",
       "count": 4,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "devto": {
       "status": "ok",
       "count": 110,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "github": {
       "status": "ok",
       "count": 12,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "arxiv": {
-      "status": "failed",
-      "count": 0,
-      "error": "https://export.arxiv.org/api/query: HTTP 403",
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "status": "ok",
+      "count": 500,
+      "error": null,
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "hf_papers": {
       "status": "ok",
       "count": 50,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:openai": {
       "status": "ok",
       "count": 4,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:deepmind": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:google-research": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:google-ai": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:huggingface": {
       "status": "ok",
       "count": 9,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:pytorch": {
       "status": "ok",
       "count": 4,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:mistral": {
       "status": "ok",
       "count": 2,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:nvidia": {
       "status": "ok",
       "count": 6,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:meta-engineering": {
       "status": "ok",
       "count": 0,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     },
     "rss:aws-ml": {
       "status": "ok",
       "count": 1,
       "error": null,
-      "fetched_at": "2026-12-02T01:24:07.391339Z"
+      "fetched_at": "2026-12-02T01:28:23.596858Z"
     }
   },
   "headline": null,
@@ -165,7 +165,7 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T16:27:59Z",
-        "score": 83.1,
+        "score": 83.0,
         "metrics": {
           "points": 332,
           "comments": 143
@@ -188,7 +188,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T16:31:17Z",
-        "score": 80.0,
+        "score": 79.9,
         "metrics": {
           "reactions": 42,
           "comments": 6
@@ -210,7 +210,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T16:00:00Z",
-        "score": 77.7,
+        "score": 77.6,
         "metrics": {
           "reactions": 15,
           "comments": 5
@@ -259,7 +259,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T13:32:00Z",
-        "score": 73.3,
+        "score": 73.2,
         "metrics": {
           "reactions": 12,
           "comments": 0
@@ -286,15 +286,15 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T17:52:30Z",
-        "score": 71.2,
+        "score": 71.1,
         "metrics": {
-          "points": 933,
-          "comments": 391
+          "points": 942,
+          "comments": 395
         },
         "tags": [
           "hacker-news"
         ],
-        "summary": "933 điểm, 391 bình luận trên Hacker News.",
+        "summary": "942 điểm, 395 bình luận trên Hacker News.",
         "why_read": null,
         "related_lessons": [
           "mlops/llm-observability-tracing-and-cost"
@@ -309,17 +309,17 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T16:55:20Z",
-        "score": 69.7,
+        "score": 69.6,
         "metrics": {
-          "points": 425,
-          "comments": 106
+          "points": 429,
+          "comments": 107
         },
         "tags": [
           "hacker-news",
           "python",
           "release"
         ],
-        "summary": "425 điểm, 106 bình luận trên Hacker News.",
+        "summary": "429 điểm, 107 bình luận trên Hacker News.",
         "why_read": null,
         "related_lessons": [],
         "related_terms": [],
@@ -334,7 +334,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T15:14:07Z",
-        "score": 67.2,
+        "score": 67.1,
         "metrics": {
           "reactions": 6,
           "comments": 1
@@ -384,7 +384,7 @@
         "source": "devto",
         "category": "dev_news",
         "published_at": "2026-12-01T05:31:40Z",
-        "score": 65.5,
+        "score": 65.4,
         "metrics": {
           "reactions": 9,
           "comments": 14
@@ -439,7 +439,7 @@
         "source": "hackernews",
         "category": "dev_news",
         "published_at": "2026-12-01T02:30:07Z",
-        "score": 63.6,
+        "score": 63.5,
         "metrics": {
           "points": 59,
           "comments": 32
@@ -577,7 +577,7 @@
         "source": "rss:openai",
         "category": "ai_news",
         "published_at": "2026-12-01T16:30:00Z",
-        "score": 58.6,
+        "score": 58.5,
         "metrics": {},
         "tags": [
           "company"
@@ -694,7 +694,7 @@
         "source": "rss:openai",
         "category": "ai_news",
         "published_at": "2026-11-30T00:00:00Z",
-        "score": 42.2,
+        "score": 42.1,
         "metrics": {},
         "tags": [
           "company"
@@ -731,7 +731,7 @@
         "source": "rss:nvidia",
         "category": "ai_news",
         "published_at": "2026-12-01T19:00:00Z",
-        "score": 26.8,
+        "score": 26.7,
         "metrics": {},
         "tags": [
           "developer-tools-&-techniques",
@@ -753,7 +753,7 @@
         "source": "rss:deepmind",
         "category": "ai_news",
         "published_at": "2026-12-01T17:01:46Z",
-        "score": 26.3,
+        "score": 26.2,
         "metrics": {},
         "tags": [],
         "summary": "",
@@ -774,7 +774,7 @@
         "score": 80.3,
         "metrics": {
           "stars": 4598,
-          "forks": 715,
+          "forks": 716,
           "stars_delta": 145
         },
         "tags": [
@@ -1064,7 +1064,7 @@
         "source": "github",
         "category": "repo",
         "published_at": "2026-11-25T17:47:33Z",
-        "score": 55.8,
+        "score": 55.7,
         "metrics": {
           "stars": 41,
           "forks": 3,
@@ -1093,7 +1093,7 @@
         "source": "github",
         "category": "repo",
         "published_at": "2026-11-25T06:27:44Z",
-        "score": 55.8,
+        "score": 55.7,
         "metrics": {
           "stars": 46,
           "forks": 3,
@@ -1122,6 +1122,30 @@
     ],
     "papers": [
       {
+        "id": "1c86c7424e7a",
+        "title": "RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning",
+        "url": "https://arxiv.org/abs/2611.39795",
+        "source": "hf_papers",
+        "category": "paper",
+        "published_at": "2026-11-29T00:00:00Z",
+        "score": 72.9,
+        "metrics": {
+          "upvotes": 13
+        },
+        "tags": [
+          "hf-daily-papers",
+          "cs.lg",
+          "cs.cl"
+        ],
+        "summary": "LLMs are increasingly deployed across open-ended tasks, where high-quality outputs must satisfy multiple, task-specific criteria. Rubric-based evaluation makes these criteria explicit and is used to assess complex outputs in specialized, high-stakes domains.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": [
+          "arxiv"
+        ]
+      },
+      {
         "id": "67d69ebcd59f",
         "title": "Harness^2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
         "url": "https://arxiv.org/abs/2611.41846",
@@ -1142,196 +1166,243 @@
         "also_on": []
       },
       {
-        "id": "1c86c7424e7a",
-        "title": "RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning",
-        "url": "https://arxiv.org/abs/2611.39795",
-        "source": "hf_papers",
+        "id": "8167cd0ed45c",
+        "title": "A Data-Isolated Agent Harness for Analytical Workflows",
+        "url": "https://arxiv.org/abs/2611.39978",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-29T00:00:00Z",
-        "score": 68.4,
-        "metrics": {
-          "upvotes": 13
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers"
+          "cs.ai"
         ],
-        "summary": "LLMs are increasingly deployed across open-ended tasks, where high-quality outputs must satisfy multiple, task-specific criteria. Rubric-based evaluation makes these criteria explicit and is used to assess complex outputs in specialized, high-stakes domains.",
+        "summary": "Externally hosted language models can help develop analyses even when the data and results must remain local. We present an agent harness that separates the construction of an analytical procedure from its execution on private data.",
         "why_read": null,
-        "related_lessons": [],
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
         "related_terms": [],
         "also_on": []
       },
       {
-        "id": "e6bbe623052b",
-        "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
-        "url": "https://arxiv.org/abs/2611.39431",
-        "source": "hf_papers",
+        "id": "dd9577aab892",
+        "title": "A Shared Future-Attention Direction in Key Space for KV Cache Eviction",
+        "url": "https://arxiv.org/abs/2611.40486",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-29T00:00:00Z",
-        "score": 65.7,
-        "metrics": {
-          "upvotes": 10
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers",
-          "has-code"
+          "cs.cl"
         ],
-        "summary": "Foundation models are extending the scope of robotic intelligence beyond task execution to the development and improvement of robot code and capabilities. This emerging paradigm, termed agentic robotics, where coding agents write and refine code for robots, calls for a unified account of what agent…",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "e9c442fefb38",
-        "title": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
-        "url": "https://arxiv.org/abs/2611.39694",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-29T00:00:00Z",
-        "score": 64.6,
-        "metrics": {
-          "upvotes": 9
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code"
-        ],
-        "summary": "Looped Transformers scale computational depth at a fixed parameter count, yet their key--value (KV) cache grows linearly with recursion depth under standard attention. Because recursions process the same sequence, their KV representations may encode shared and recursion-specific information.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [
-          "kv-cache"
-        ],
-        "also_on": []
-      },
-      {
-        "id": "590e807c8fee",
-        "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
-        "url": "https://arxiv.org/abs/2611.38050",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-25T00:00:00Z",
-        "score": 62.7,
-        "metrics": {
-          "upvotes": 14
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code"
-        ],
-        "summary": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requirements. As these repositories grow to the size of a production library, benchmarks face two challenges: specifying req…",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "b5ed1344144a",
-        "title": "Will It Render? Learned Attention Steering for Object Presence in Text-to-Video",
-        "url": "https://arxiv.org/abs/2611.40949",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 62.5,
-        "metrics": {
-          "upvotes": 5
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code"
-        ],
-        "summary": "Text-to-video diffusion models generate increasingly realistic videos, yet often fail to render all objects requested by the prompt, particularly as the number of objects grows. Improving such fine-grained adherence through training requires substantial video supervision, motivating inference-time…",
+        "summary": "Long-context inference is increasingly constrained by the memory and computation of the key-value (KV) cache. We show that cumulative future attention can be accurately approximated by a single linear direction in key space.",
         "why_read": null,
         "related_lessons": [
           "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla",
           "inference-optimization/flash-attention-io-awareness",
           "inference-optimization/kv-cache-and-paged-attention"
         ],
-        "related_terms": [],
+        "related_terms": [
+          "kv-cache"
+        ],
         "also_on": []
       },
       {
-        "id": "36d72e67ddf7",
-        "title": "Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation",
-        "url": "https://arxiv.org/abs/2611.41909",
-        "source": "hf_papers",
+        "id": "83af4d3bde3c",
+        "title": "A Subgoal-driven RL Framework for Improving Long-Horizon Web Agents",
+        "url": "https://arxiv.org/abs/2611.39550",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 62.2,
-        "metrics": {
-          "upvotes": 53
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers",
-          "has-code"
+          "cs.ai"
         ],
-        "summary": "Streaming interactive video generation enables users to dynamically guide evolving video narratives through successive text instructions. However, existing causal video diffusion models often struggle with implausible cross-event transitions and repetitive within-event behaviors, lacking explicit s…",
+        "summary": "Large language model (LLM)-based agents have emerged as powerful autonomous controllers for digital environments, spanning mobile interfaces, operating systems, and web browsers. Web navigation, for example, demands handling dynamic content and long action sequences, making it a particularly comple…",
         "why_read": null,
         "related_lessons": [],
         "related_terms": [],
         "also_on": []
       },
       {
-        "id": "9b7f048743a0",
-        "title": "IdeaReward: Benchmarking and Training Reward Models for Research Idea Generation",
-        "url": "https://arxiv.org/abs/2611.36487",
-        "source": "hf_papers",
+        "id": "3610ea55223d",
+        "title": "A multi-domain physical AI agent for operating energy systems",
+        "url": "https://arxiv.org/abs/2611.39146",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-26T00:00:00Z",
-        "score": 61.1,
-        "metrics": {
-          "upvotes": 11
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers",
-          "has-code"
+          "cs.ai",
+          "cs.lg"
         ],
-        "summary": "Research idea generation aims to produce research ideas that can be developed into publication-worthy research projects. However, as large language model (LLM)-based systems generate research ideas at scale, the central bottleneck shifts from producing candidate ideas to reliably evaluating, select…",
+        "summary": "Energy infrastructure is operated to achieve human objectives, but each objective must be expressed through physical commands specific to each system, and the operating knowledge that determines those commands is built separately for each system. Here we investigate a language-model-based multi-dom…",
         "why_read": null,
         "related_lessons": [
-          "ai-ml-foundations/mixed-precision-and-numerics",
-          "ai-ml-foundations/training-memory-and-compute-budgeting"
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
         ],
         "related_terms": [],
         "also_on": []
       },
       {
-        "id": "692906c610db",
-        "title": "Adversarial Procedural Modeling: Learning Programs for Building Interiors",
-        "url": "https://arxiv.org/abs/2611.40922",
-        "source": "hf_papers",
+        "id": "1b0ff5561bed",
+        "title": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
+        "url": "https://arxiv.org/abs/2611.38800",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 60.3,
-        "metrics": {
-          "upvotes": 11
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers"
+          "cs.ai",
+          "cs.cv"
         ],
-        "summary": "We propose Adversarial Procedural Modeling (APM): a framework in which a Generator Agent uses a language-model backend to write and revise a reusable probabilistic program rather than construct each 3D scene through individual placement instructions. The generator runtime executes the probabilistic…",
+        "summary": "As Large Language Models (LLMs) advance in programming, complex game generation has emerged as a challenging testbed for spatial reasoning capability. However, evaluating generated games beyond runnability remains difficult: existing benchmarks rely mainly on programmatic checks or LLM-as-judges, o…",
         "why_read": null,
         "related_lessons": [],
         "related_terms": [],
         "also_on": []
       },
       {
-        "id": "f239d562b0ba",
-        "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark",
-        "url": "https://arxiv.org/abs/2611.38972",
-        "source": "hf_papers",
+        "id": "151ccc4f9fbc",
+        "title": "ACORN: AI CO-Scientist Reporting Norms",
+        "url": "https://arxiv.org/abs/2611.39484",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-28T00:00:00Z",
-        "score": 58.1,
-        "metrics": {
-          "upvotes": 6
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers",
-          "has-code"
+          "cs.ai",
+          "cs.hc"
         ],
-        "summary": "An agent auditing an expense claim can inspect several receipts together or repeatedly alternate between reading evidence and performing calculations. Both approaches may reach the correct decision while revealing different ways of organizing external work.",
+        "summary": "AI agents and coding tools such as Claude Code and ChatGPT Codex can now carry out chains of unsupervised actions and perform coding and analysis tasks at least on par with junior software developers or experienced research assistants. These developments have major implications for how empirical re…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "95896294c40b",
+        "title": "AGIBenchmark: Evaluating General-Purpose AI Agents in Dynamic Stateful Environments",
+        "url": "https://arxiv.org/abs/2611.40700",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
+        "tags": [
+          "cs.ai",
+          "cs.cl"
+        ],
+        "summary": "Stateful AI agents must complete tasks despite revised information and uncertain operation outcomes. AGIBenchmark evaluates these capabilities on twenty-four original synthetic task families in eight scenario groups spanning daily, enterprise, and technical requests.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "b3f475270851",
+        "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
+        "url": "https://arxiv.org/abs/2611.40667",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "Diffusion and flow-matching models generate images, video, audio, 3D content, world models, and text, but iterative inference is costly. Fewer model evaluations or sparser attention often yield smaller end-to-end gains than their computational savings suggest, and methods that work well in one task…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1eacb7f9f119",
+        "title": "AdaTree: Serving-Aware Adaptive Tree Construction for Speculative Decoding",
+        "url": "https://arxiv.org/abs/2611.38572",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
+        "tags": [
+          "cs.lg",
+          "cs.dc"
+        ],
+        "summary": "Speculative decoding accelerates generative inference of large language models (LLMs) by using a small draft model to propose multiple candidate tokens, which are then verified in parallel with the target model in a single decoding iteration. While the state-of-the-art method of tree-based speculat…",
+        "why_read": null,
+        "related_lessons": [
+          "inference-optimization/continuous-batching-and-throughput",
+          "inference-optimization/kv-cache-and-paged-attention",
+          "inference-optimization/speculative-decoding"
+        ],
+        "related_terms": [
+          "speculative-decoding"
+        ],
+        "also_on": []
+      },
+      {
+        "id": "fbc88f945e1e",
+        "title": "Adaptive Temporal Retrieval for Time-Sensitive Question Answering",
+        "url": "https://arxiv.org/abs/2611.39979",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
+        "tags": [
+          "cs.cl",
+          "cs.ir"
+        ],
+        "summary": "Answers to many questions change over time, yet standard retrieval-augmented generation (RAG) ranks passages by semantic similarity alone and makes no explicit decision about whether to retrieve or which dates the evidence should cover. TempoRAG adds a temporal policy on top of one dense index: a t…",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/hybrid-search-and-reranking",
+          "llm-engineering/rag-pipeline-design"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "78f8126c7d46",
+        "title": "Advantage Matching: A General Reinforcement Learning Framework for LLM Reasoning",
+        "url": "https://arxiv.org/abs/2611.38931",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "Reinforcement learning (RL) has emerged as a promising paradigm for improving reasoning in large language models (LLMs), enabling models to optimize full reasoning trajectories using task-level feedback. However, existing RL-based approaches suffer from several limitations, including reliance on su…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c7b8cea7b439",
+        "title": "Agent Skills Under Change: A Lifecycle Benchmark and Coordinate-Guided Updates",
+        "url": "https://arxiv.org/abs/2611.39662",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "As agents accumulate reusable Skills, their capabilities depend on artifacts that must evolve with changing facts, tools, and policies. Yet an update that fixes today's failure can silently break working behavior and propagate errors into future tasks.",
         "why_read": null,
         "related_lessons": [
           "evaluation-stats/eval-set-design-and-contamination",
@@ -1342,112 +1413,20 @@
         "also_on": []
       },
       {
-        "id": "5e7fbc67a78e",
-        "title": "From Knowing to Judging Temporal Relations in Video LLM-as-a-Judge via Self-Generated Comparisons",
-        "url": "https://arxiv.org/abs/2611.41711",
-        "source": "hf_papers",
+        "id": "663aff45a7fa",
+        "title": "AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly",
+        "url": "https://arxiv.org/abs/2611.40798",
+        "source": "arxiv",
         "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 57.9,
-        "metrics": {
-          "upvotes": 3
-        },
+        "published_at": "2026-12-01T05:00:00Z",
+        "score": 71.1,
+        "metrics": {},
         "tags": [
-          "hf-daily-papers"
+          "cs.ai"
         ],
-        "summary": "Video large language models (video LLMs) are increasingly used as automated judges for scalable assessment of video-grounded responses. Reliable judgment requires verifying both event content and temporal relations.",
+        "summary": "Articulated 3D assets, doors, drawers, faucets, appliances, are essential ingredients for physical simulation, embodied AI training, and interactive content, yet authoring them remains expensive, because every part must be placed at the right pose and scale and every joint must be given the right p…",
         "why_read": null,
         "related_lessons": [],
-        "related_terms": [
-          "llm-as-a-judge"
-        ],
-        "also_on": []
-      },
-      {
-        "id": "adc4884f4413",
-        "title": "SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation",
-        "url": "https://arxiv.org/abs/2611.41420",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 57.9,
-        "metrics": {
-          "upvotes": 3
-        },
-        "tags": [
-          "hf-daily-papers"
-        ],
-        "summary": "Integrating context compaction techniques into agentic reinforcement learning (RL) allows large-language-model (LLM)-based agents to overcome the limit of the context window and to explore and learn more thoroughly on long-horizon tasks. However, current compaction-integrated agentic RL supervises…",
-        "why_read": null,
-        "related_lessons": [
-          "llm-engineering/rag-pipeline-design"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "39fab10158b0",
-        "title": "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion",
-        "url": "https://arxiv.org/abs/2611.41506",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 57.4,
-        "metrics": {
-          "upvotes": 34
-        },
-        "tags": [
-          "hf-daily-papers"
-        ],
-        "summary": "Recent studies have demonstrated that pretrained visual encoders such as DINO can help to improve latent spaces for diffusion modeling. However, these approaches depend on an external representation model.",
-        "why_read": null,
-        "related_lessons": [
-          "ai-ml-foundations/mixed-precision-and-numerics",
-          "ai-ml-foundations/training-memory-and-compute-budgeting"
-        ],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "26cb613d03c2",
-        "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
-        "url": "https://arxiv.org/abs/2611.41862",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-30T00:00:00Z",
-        "score": 57.0,
-        "metrics": {
-          "upvotes": 13
-        },
-        "tags": [
-          "hf-daily-papers",
-          "has-code"
-        ],
-        "summary": "Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria.",
-        "why_read": null,
-        "related_lessons": [],
-        "related_terms": [],
-        "also_on": []
-      },
-      {
-        "id": "0fe97f888e28",
-        "title": "Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop",
-        "url": "https://arxiv.org/abs/2611.39968",
-        "source": "hf_papers",
-        "category": "paper",
-        "published_at": "2026-11-29T00:00:00Z",
-        "score": 56.8,
-        "metrics": {
-          "upvotes": 4
-        },
-        "tags": [
-          "hf-daily-papers"
-        ],
-        "summary": "Automated harness self-improvement modifies the prompts and code surrounding a frozen language model. However, reported improvements often overlook generalization, inference costs, and evaluation noise.",
-        "why_read": null,
-        "related_lessons": [
-          "ai-ml-foundations/training-memory-and-compute-budgeting"
-        ],
         "related_terms": [],
         "also_on": []
       }
@@ -1464,7 +1443,7 @@
       "score": 80.3,
       "metrics": {
         "stars": 4598,
-        "forks": 715,
+        "forks": 716,
         "stars_delta": 145
       },
       "tags": [
@@ -1608,7 +1587,7 @@
       "source": "github",
       "category": "repo",
       "published_at": "2026-11-25T06:27:44Z",
-      "score": 55.8,
+      "score": 55.7,
       "metrics": {
         "stars": 46,
         "forks": 3,
@@ -1641,7 +1620,7 @@
       "source": "github",
       "category": "repo",
       "published_at": "2026-11-25T17:47:33Z",
-      "score": 55.8,
+      "score": 55.7,
       "metrics": {
         "stars": 41,
         "forks": 3,

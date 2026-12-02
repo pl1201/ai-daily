@@ -5,9 +5,7 @@
     {
       "date": "2026-12-02",
       "items": 57,
-      "sources_failed": [
-        "arxiv"
-      ],
+      "sources_failed": [],
       "lesson": "devops-sre/docker-image-best-practices"
     },
     {
