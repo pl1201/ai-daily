@@ -58,6 +58,14 @@ test.describe("Quant: lộ trình", () => {
     }
   });
 
+  test("PWA: bài xác suất của ngày được đăng ký để lưu offline", async ({ page }) => {
+    await at(page, WED);
+    await page.goto("quant");
+    const href = await page.locator("#link-today").getAttribute("href");
+    const pre = await page.locator("#precache").getAttribute("data-precache");
+    expect(pre).toContain(new URL(href!, page.url()).href);
+  });
+
   test("checklist trống hướng dẫn nơi điền", async ({ page }) => {
     await at(page, WED);
     await page.goto("quant");

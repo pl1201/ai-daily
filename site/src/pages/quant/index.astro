@@ -175,6 +175,11 @@ const news = (loadLatest()?.sections.quant ?? []).slice(0, 6);
     const link = $<HTMLAnchorElement>("link-today");
     link.href = pod ? `${base}/quant/problem/${pod}` : `${base}/quant/problem`;
     link.textContent = pod ? `Bài hôm nay: ${titleOf(pod)}` : "Bài xác suất hôm nay";
+    // PWA: lưu sẵn bài xác suất của ngày để làm được khi offline (Base.astro đọc data-precache sau khi trang tải xong).
+    if (pod) {
+      const pre = $("precache");
+      pre.dataset.precache = `${pre.dataset.precache ?? ""} ${link.href}`.trim();
+    }
 
     const due = dueProblems(state, today).filter((s) => slugs.includes(s));
     $("due-card").hidden = due.length === 0;

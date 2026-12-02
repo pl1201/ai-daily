@@ -2,9 +2,16 @@
 
 ## [Chưa phát hành]
 
-### Giai đoạn 7 – Mục Quant (đang làm)
+### Giai đoạn 7 – Mục Quant (2026-12-02)
 
-- **Q0 (2026-12-02):** `QUANT.md`, `docs/quant.md`, hai luồng 4.7 và 4.8 trong `docs/flows.md`, ADR-0006 (8 quyết định). Chưa có code.
+- **Q0:** `QUANT.md`, `docs/quant.md`, hai luồng 4.7 và 4.8 trong `docs/flows.md`, ADR-0006.
+- **Q1:** `quant/plan.yaml` + `crawler/quant.py` + `site/src/lib/quant-plan.ts` đối chiếu bằng golden; trang `/quant`; thanh điều hướng có Quant ("Đã lưu" xuống chân trang); phím `q`.
+- **Q2-Q3:** khung bài xác suất (`quant_problems.py`), KaTeX, bộ mô phỏng Monte Carlo (`quant_sim.py`, `make verify-problems`, `_results.json`, seed cố định, ngưỡng 4 sai số chuẩn và kiểm độ chính xác), SM-2 quant tách biệt; **60 bài xác suất** (8 chủ đề) đều qua mô phỏng, đều `draft`.
+- **Q4-Q5:** thi thử (lấy mẫu có trọng số, chấm đáp án nhập, biểu đồ tuần); nhật ký alpha (quy tắc 3 biến thể, thống kê, luyện trình bày, export JSON/CSV, import). Dữ liệu chỉ ở localStorage `ai-daily:quant:v1`, `private/` đã gitignore.
+- **Q6:** 5 bài học quant (xác suất, thống kê, tài chính, BRAIN là khung trống, phỏng vấn), đều `draft`, ví dụ mã đã chạy; track `quant-*` không vào lịch bài học hằng ngày.
+- **Q7:** tin quant: `arxiv_quant` (feed dự phòng vì API 403), `github_quant`, 3 blog RSS; `sections.quant` tùy chọn; giới hạn 5 mục mỗi nguồn; ghi nguồn đã kiểm và nguồn bị bỏ vào `docs/sources.md`. Kiểm link bỏ qua WorldQuant.
+- **Q8:** subagent `quant-problem-writer`, `lesson-reviewer` biết kiểm bài xác suất, lệnh `/add-problem`, workflow `quant-evening` (Telegram 19:27), `make quant-report` cho `/weekly-report`, bước mô phỏng trong CI, PWA lưu bài của ngày, test Playwright (làm bài, thi thử, nhật ký, export/import).
+- **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening`, chạy `daily` với nguồn tin quant trên GitHub, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
 ### Giai đoạn 6 – Hoàn thiện (2026-12-02)
 

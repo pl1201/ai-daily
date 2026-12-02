@@ -24,6 +24,8 @@ Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
 | `make lessons-lint` / `verify-sources` / `lessons-run` | cấu trúc bài học / link và paper arXiv / chạy mã trong bài và so kết quả |
 | `make papers Q="..."` | tìm paper mới nhất theo chủ đề (kèm abstract) |
 | `make agent-eval` / `agent-eval-score` | đánh giá agent trên 20 mục bạn chấm tay |
+| `make verify-problems` / `quant-lint` | mô phỏng Monte Carlo của 60 bài xác suất (`ARGS=--write` ghi `_results.json`) / kiểm plan và front-matter |
+| `make quant-report` / `quant-evening` | số liệu Quant của tuần từ `private/` / xem trước tin Telegram 19:27 |
 
 Môi trường: Windows 11, Python 3.12, uv, Node 24, make, gh.
 
@@ -72,7 +74,8 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 
 - Dữ liệu cá nhân (tiến độ, điểm thi thử, **nhật ký alpha**) chỉ ở localStorage, **không bao giờ** vào repo (repo public); test dùng dữ liệu giả.
 - Không kết nối, không tự động hóa, không scrape, **không đọc tài liệu WorldQuant BRAIN**; nội dung BRAIN do chủ dự án nhập tay.
-- Mọi bài xác suất có script mô phỏng (hoặc lý do miễn); đề viết mới, không chép sách có bản quyền; luôn `draft`.
+- Mọi bài xác suất có script mô phỏng (hoặc lý do miễn); đề viết mới, không chép sách có bản quyền; luôn `draft`. Kiểm bằng `make verify-problems`; đổi đáp án thì ghi lại `_results.json`.
+- Bài học quant (`quant-*`) không vào lịch bài học hằng ngày; không đọc, không kiểm link tới worldquant.com (đã chặn trong `verify_sources`).
 
 ## Cách làm việc
 
@@ -84,6 +87,6 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 
 ## Trạng thái hiện tại
 
-Giai đoạn 0-6 đã hiện thực và chạy trên GitHub (repo public `pl1201/ai-daily`). Xem [CHANGELOG.md](CHANGELOG.md).
-Việc còn lại của chủ dự án: duyệt 30 bài học nháp, (tùy chọn) bật Telegram và agent local, chạy `make agent-eval` với model của bạn.
+Giai đoạn 0-7 đã hiện thực (repo public `pl1201/ai-daily`; giai đoạn 7 = mục Quant). Xem [CHANGELOG.md](CHANGELOG.md).
+Việc còn lại của chủ dự án: duyệt 35 bài học nháp (30 AI/Ops + 5 quant) và 60 bài xác suất nháp, điền ngày IQC và checklist tháng trong `quant/plan.yaml`, (tùy chọn) bật Telegram và agent local, chạy `make agent-eval` với model của bạn.
 Chưa kiểm chứng: cron 3 sáng liên tiếp, gửi Telegram thật, agent với mô hình thật, cài PWA trên iOS/Android thật. Chi tiết ở [runbook](docs/runbook.md).

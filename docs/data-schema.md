@@ -36,8 +36,8 @@ Mọi ngày dùng `YYYY-MM-DD` theo **giờ Việt Nam (UTC+7)**; mọi timestam
 | `id` | string | có | Ổn định giữa các ngày: `sha1(url_chuẩn_hóa)[:12]`. Dùng làm khóa cho "đã đọc/đã lưu" |
 | `title` | string | có | Giữ nguyên tiếng gốc (thường tiếng Anh) |
 | `url` | string (URL) | có | Link bài gốc, đã chuẩn hóa (bỏ `utm_*`, fragment, `www.`, dấu `/` thừa) |
-| `source` | enum | có | `hackernews`, `lobsters`, `devto`, `github`, `arxiv`, `hf_papers`, `rss:<tên>` |
-| `category` | enum | có | `dev_news`, `ai_news`, `repo`, `paper` |
+| `source` | enum | có | `hackernews`, `lobsters`, `devto`, `github`, `arxiv`, `hf_papers`, `arxiv_quant`, `github_quant`, `rss:<tên>` |
+| `category` | enum | có | `dev_news`, `ai_news`, `repo`, `paper`, `quant` |
 | `published_at` | datetime UTC | có | Thời điểm đăng; với repo là `created_at` |
 | `score` | number | có | Điểm xếp hạng cuối (0–100), xem `docs/ranking.md` (Giai đoạn 2) |
 | `metrics` | object | không | Số liệu thô của nguồn: `points`, `comments`, `stars`, `stars_delta`, `upvotes`... |
@@ -80,7 +80,7 @@ Ví dụ:
 | `sources` | object | Theo tên nguồn: `{status: "ok" \| "failed" \| "skipped", count, error?, fetched_at}`; nuôi trang `/status` |
 | `headline` | string[] \| null | 3 dòng "Sáng nay có gì" từ agent; `null` nếu không có |
 | `lesson_of_the_day` | string \| null | slug `<track>/<slug>` theo lịch xoay vòng; chọn bài `reviewed` trước, `draft` sau. **`null` cho tới Giai đoạn 3** (chưa có bài học) |
-| `sections` | object | `dev_news`, `ai_news`, `repos`, `papers`: mỗi mục là danh sách `Item` đã xếp hạng, tối đa 10–15 |
+| `sections` | object | `dev_news`, `ai_news`, `repos`, `papers`, `quant`: mỗi mục là danh sách `Item` đã xếp hạng, tối đa 10–15 (mục `quant`: tối đa 5 mục mỗi nguồn, xem `max_per_source` trong `config/interests.yaml`). `quant` là trường **tùy chọn**: file ngày cũ không có vẫn hợp lệ (ADR-0006) |
 | `rising_repos` | `Item[]` | Repo "tăng sao nhanh": so `stars` với file ngày trước; rỗng ở ngày đầu tiên |
 
 Quy tắc kiểm tra thêm ngoài schema:
@@ -153,6 +153,26 @@ Khóa `ai-daily:v1`, một đối tượng JSON; export/import chính là file n
 | `settings` | `{priority_tracks[], theme}` |
 
 Không có dữ liệu định danh cá nhân. Giới hạn dung lượng localStorage (~5 MB) là đủ cho vài nghìn thẻ.
+
+### Trạng thái Quant (localStorage, khóa `ai-daily:quant:v1`)
+
+Tách hẳn khỏi `ai-daily:v1` để thẻ ôn tập quant không lẫn với flashcard AI/Ops. **Không bao giờ vào repo** (repo public); file export đặt trong `private/` (đã gitignore). Nguồn sự thật: [`site/src/lib/quant-state.ts`](../site/src/lib/quant-state.ts).
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `version` | số nguyên |
+| `problems` | `{slug: [{date, correct, seconds, mode: practice\|mock}]}` mọi lần làm bài |
+| `cards` | `{"qp:<slug>": thẻ SM-2}`, cùng cấu trúc thẻ ở trên; bài sai vào đây, đến hạn ngày hôm sau |
+| `mocks` | `[{id, date, score, total, seconds, answers[]}]` lịch sử thi thử |
+| `journal` | nhật ký alpha: `{id, date, idea, expression, settings, data_category, sharpe, fitness, turnover, drawdown, max_corr, passed, why, next}` |
+| `checklist` | `{"<YYYY-MM>\|<nội dung mục>": true}` mục checklist tháng đã tick |
+| `last_export` | ISO, lần xuất JSON gần nhất (để nhắc sao lưu mỗi Chủ nhật, cảnh báo nếu quá 7 ngày) |
+
+File export là `{app: "ai-daily-quant", exported_at, state}`; nhập nhầm file của phần AI/Ops (`app: "ai-daily"`) bị từ chối.
+
+### `quant/problems/_results.json`
+
+Sinh bởi `make verify-problems ARGS=--write`: `{z_max, problems: {slug: {n, estimate, se, z, answer, ok}}}`. CI chạy lại mô phỏng và so (đáp án đổi mà chưa cập nhật file này là lỗi).
 
 ## 8. Quy tắc tương thích
 

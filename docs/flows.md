@@ -298,13 +298,16 @@ cùng ý tưởng?}
   E -->|có| Z[Nhắc xuất JSON]
 ```
 
-| Bước | File (sẽ có) |
+| Bước | File |
 | --- | --- |
-| Việc tối nay, giai đoạn, mốc | `quant/plan.yaml`, `site/src/lib/quant-plan.ts`, `site/src/pages/quant/index.astro` |
-| Bài xác suất và đồng hồ | `site/src/pages/quant/problem/[slug].astro`, `quant/problems/*.md` |
-| Mô phỏng | `quant/problems/*_sim.py`, `quant/problems/_results.json` |
-| SM-2 quant, tiến độ, checklist | `site/src/lib/quant-state.ts` (khóa `ai-daily:quant:v1`) |
-| Nhật ký alpha | `site/src/pages/quant/journal.astro` (chỉ localStorage) |
+| Việc tối nay, giai đoạn, mốc, đếm ngược | `quant/plan.yaml`, `crawler/quant.py`, `site/src/lib/quant-plan.ts` (đối chiếu bằng `tests/golden/quant_plan.json`), `site/src/pages/quant/index.astro` |
+| Bài xác suất, đồng hồ, gợi ý, lời giải | `site/src/pages/quant/problem/index.astro`, `site/src/pages/quant/problem/[slug].astro`, `site/plugins/rehype-problem-sections.mjs`, `quant/problems/*.md` |
+| Mô phỏng | `quant/problems/*_sim.py`, `quant/problems/_results.json`, `crawler/quant_sim.py` |
+| SM-2 quant, tiến độ, checklist, sao lưu | `site/src/lib/quant-state.ts` (khóa `ai-daily:quant:v1`, tách khỏi `ai-daily:v1`) |
+| Thi thử | `site/src/pages/quant/mock.astro`, `site/src/lib/quant-mock.ts`, mục `mock` của `quant/plan.yaml` |
+| Nhật ký alpha | `site/src/pages/quant/journal.astro` (chỉ localStorage; xuất JSON/CSV) |
+| Tin Telegram 19:30 | `.github/workflows/quant-evening.yml`, `crawler/notify/quant_evening.py` |
+| Tin quant (arXiv q-fin, GitHub, blog) | `config/sources.yaml`, `crawler/adapters/arxiv.py` (`ArxivQuant`), `crawler/adapters/github.py` (`GitHubQuant`), mục "Quant" ở `site/src/components/Today.astro` |
 
 ---
 
@@ -332,9 +335,9 @@ bỏ nhãn Bản nháp]
   ME -->|chưa| F
 ```
 
-| Bước | File (sẽ có) |
+| Bước | File |
 | --- | --- |
-| Định dạng bài, lint | `crawler/quant.py`, `quant/problems/_template.md` |
-| Chạy và so mô phỏng | `crawler/quant_sim.py`, `make verify-problems` |
-| Subagent, lệnh | `.claude/agents/quant-problem-writer.md`, `.claude/commands/add-problem.md` |
+| Định dạng bài, lint | `crawler/quant_problems.py` (`make quant-lint`) |
+| Chạy và so mô phỏng | `crawler/quant_sim.py`, `make verify-problems` (`ARGS=--write` để ghi `_results.json`), bước "Mô phỏng Monte Carlo" trong `.github/workflows/ci.yml` |
+| Subagent, lệnh | `.claude/agents/quant-problem-writer.md`, `.claude/agents/lesson-reviewer.md` (có phần bài xác suất), `.claude/commands/add-problem.md` |
 

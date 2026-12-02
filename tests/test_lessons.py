@@ -333,3 +333,30 @@ def test_link_ignores_generic_tags(dirs):
     )
     link([generic_only], ls, ts)
     assert generic_only.related_lessons == []
+
+
+def test_bai_quant_khong_bao_gio_vao_lich_hang_ngay():
+    """ADR-0006: track quant-* có bài học nhưng lịch xoay vòng chỉ dùng 7 track AI/vận hành."""
+    from crawler.lessons import ALL_TRACKS, QUANT_TRACKS, TRACKS
+
+    lessons, _ = load_all()
+    quant = [lsn for lsn in lessons if lsn.meta.track in QUANT_TRACKS]
+    assert {lsn.meta.track for lsn in quant} == set(QUANT_TRACKS), (
+        "mỗi track quant có ít nhất 1 bài"
+    )
+    assert all(lsn.meta.domain == "quant" for lsn in quant)
+    assert all(lsn.meta.status == "draft" for lsn in quant)
+    assert ALL_TRACKS == (*TRACKS, *QUANT_TRACKS)
+    start = date(2026, 1, 1)
+    picked = {schedule(lessons, start + timedelta(days=i)) for i in range(400)}
+    assert picked and not any(slug.startswith("quant-") for slug in picked)
+    # Dù người dùng ưu tiên một track quant, lịch cũng không chọn nó.
+    assert schedule(lessons, start, ["quant-probability"]) is None
+
+
+def test_bai_brain_khong_chua_noi_dung_dac_thu_cua_brain():
+    """Bài BRAIN là khung trống: nguồn đánh dấu chưa đọc và có các khung 'chưa điền'."""
+    lessons, _ = load_all()
+    brain = next(lsn for lsn in lessons if lsn.meta.track == "quant-brain")
+    assert "không đọc" in brain.body.lower() and brain.body.count("chưa điền") >= 3
+    assert all("worldquant" in s.url or s.kind != "official" for s in brain.meta.sources)

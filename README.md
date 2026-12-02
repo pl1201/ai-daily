@@ -50,7 +50,7 @@ Trên GitHub: workflow `daily` chạy lúc 06:07 giờ Việt Nam; chạy tay b�
 | [docs/data-schema.md](docs/data-schema.md) | Các trường dữ liệu |
 | [docs/sources.md](docs/sources.md) | Nguồn dữ liệu, giới hạn, điều khoản, ngày kiểm tra |
 | [docs/ranking.md](docs/ranking.md) | Công thức xếp hạng và ví dụ tính tay |
-| [docs/quant.md](docs/quant.md) | Mục Quant: ôn thi WorldQuant (đang xây theo bước Q0-Q8) |
+| [docs/quant.md](docs/quant.md) | Mục Quant: ôn thi WorldQuant (lộ trình, 60 bài xác suất có mô phỏng, thi thử, nhật ký alpha) |
 | [docs/agent.md](docs/agent.md) | Agent biên tập: prompt, schema, chốt chặn, đánh giá |
 | [docs/lessons-guide.md](docs/lessons-guide.md) | Template bài học, quy trình viết và review |
 | [docs/runbook.md](docs/runbook.md) | Workflow đỏ thì làm gì, bật Telegram, đổi token, thêm nguồn |

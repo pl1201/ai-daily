@@ -73,7 +73,17 @@ Repo public bị tắt cron nếu **60 ngày không có hoạt động** ([sourc
    ```
 5. Thử ngay: `gh workflow run daily`; tin đến sau khi deploy xong.
 
+Tin Quant buổi tối dùng **cùng hai secret** nhưng là workflow riêng `quant-evening` (cron `27 12 * * *` UTC = 19:27 giờ VN, thường trễ vài phút). Thử ngay: `gh workflow run quant-evening`; xem trước nội dung không cần token: `make quant-evening`. Tin chỉ có việc tối nay (từ `quant/plan.yaml`) và bài xác suất của ngày; không có tiến độ cá nhân vì Actions không thấy trình duyệt của bạn. **Chưa kiểm chứng việc gửi thật.**
+
 Đổi token: lặp lại `gh secret set TELEGRAM_BOT_TOKEN` (và thu hồi token cũ ở BotFather). Tắt: `gh secret delete TELEGRAM_BOT_TOKEN`; job `notify` tự bỏ qua khi thiếu secret. Token không bao giờ được ghi log (có test).
+
+### Việc thường làm cho mục Quant
+
+- **Điền ngày IQC 2027** khi có lịch: sửa mốc `date: null` thành `YYYY-MM-DD` trong [`quant/plan.yaml`](../quant/plan.yaml), `make quant-lint`, commit.
+- **Điền checklist tháng:** mục `months → checklist` trong `quant/plan.yaml` (công khai, đừng ghi gì riêng tư). Tick nằm trong trình duyệt.
+- **Sao lưu:** vào `/quant` bấm "Xuất JSON" mỗi Chủ nhật; trình duyệt (nhất là Safari trên iPhone) có thể xóa dữ liệu web. Muốn báo cáo tuần có số liệu cá nhân, đặt file xuất vào `private/` (đã gitignore, **không commit**) rồi chạy `make quant-report` hoặc `/weekly-report`.
+- **Thêm bài xác suất:** `/add-problem <chủ đề> <độ khó>`; kiểm: `make verify-problems`. CI đỏ ở bước "Mô phỏng Monte Carlo" nghĩa là một đáp án lệch quá 4 sai số chuẩn hoặc `_results.json` cũ: chạy `make verify-problems ARGS=--write` sau khi chắc đáp án đúng.
+- **Duyệt bài xác suất/bài học quant:** như mục 10; chỉ bạn đổi `draft` thành `reviewed` (kèm `last_verified`).
 
 ## 7. Thêm, tắt, sửa nguồn
 

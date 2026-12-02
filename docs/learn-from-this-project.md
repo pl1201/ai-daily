@@ -19,6 +19,8 @@ Mỗi mục: công nghệ là gì (ngắn), tài liệu gốc, và **đoạn cod
 13. [Telegram Bot API](#13-telegram-bot-api)
 14. [Công cụ phát triển: uv, ruff, truststore](#14-công-cụ-phát-triển-uv-ruff-truststore)
 15. [Dùng Claude Code: subagent và slash command](#15-dùng-claude-code-subagent-và-slash-command)
+16. [Mô phỏng Monte Carlo để kiểm chứng đáp án](#16-mô-phỏng-monte-carlo-để-kiểm-chứng-đáp-án)
+17. [Hai phiên bản của cùng một thuật toán](#17-hai-phiên-bản-của-cùng-một-thuật-toán)
 
 ## 1. GitHub Actions và cron
 
@@ -109,3 +111,15 @@ Mỗi mục: công nghệ là gì (ngắn), tài liệu gốc, và **đoạn cod
 **Là gì.** Subagent là trợ lý chuyên biệt với danh sách công cụ bị giới hạn (reviewer chỉ đọc); slash command là prompt dùng lại được.
 **Tài liệu:** [Subagents](https://code.claude.com/docs/en/sub-agents) · [Skills và commands](https://code.claude.com/docs/en/skills)
 **Đọc:** [`.claude/agents/`](../.claude/agents/), [`.claude/commands/`](../.claude/commands/), [lessons-guide.md](lessons-guide.md).
+
+## 16. Mô phỏng Monte Carlo để kiểm chứng đáp án
+
+**Là gì.** Thay vì tin vào phép tính tay, chạy thí nghiệm ngẫu nhiên đủ lớn rồi so với đáp án. Ước lượng $\hat p$ của một xác suất có sai số chuẩn $\sqrt{\hat p(1-\hat p)/n}$; đáp án đúng nằm trong vòng 4 sai số chuẩn gần như chắc chắn. Seed cố định theo tên bài nên kết quả tái lập được và CI không "chập chờn".
+**Điều cần nhớ.** Mô phỏng chỉ chứng minh *đáp án số*, không chứng minh lập luận; nó phải mô phỏng *đúng quá trình trong đề*, không chỉ tính lại công thức; và phải đủ chính xác (ở đây sai số chuẩn ≤ 2% đáp án) để bắt được đáp án sai vài phần trăm. Đã có test cố tình đổi đáp án 4% để chứng minh bộ kiểm tra bắt được.
+**Tài liệu:** [NumPy Generator](https://numpy.org/doc/stable/reference/random/generator.html) · bài [Giải nhanh xác suất phỏng vấn](../lessons/quant-probability/ky-thuat-giai-nhanh.md)
+**Đọc:** [`crawler/quant_sim.py`](../crawler/quant_sim.py), một cặp bài/script như [`quant/problems/hht-truoc-thh.md`](../quant/problems/hht-truoc-thh.md) và `hht-truoc-thh_sim.py`, [`tests/test_quant.py`](../tests/test_quant.py).
+
+## 17. Hai phiên bản của cùng một thuật toán
+
+**Là gì.** Lộ trình Quant (việc tối nay, mốc gần nhất, bài của ngày) được tính ở Python (tin Telegram) *và* TypeScript (trang web). Để hai bản không lệch nhau, một file golden `tests/golden/quant_plan.json` do Python sinh ra và test TypeScript đọc lại: ngày đầu, ngày cuối, ngày đúng mốc, ngày ngoài lộ trình đều được so.
+**Đọc:** [`crawler/quant.py`](../crawler/quant.py), [`site/src/lib/quant-plan.ts`](../site/src/lib/quant-plan.ts), [`site/tests/quant-plan.test.ts`](../site/tests/quant-plan.test.ts).

@@ -11,7 +11,7 @@ Chủ dự án ôn thi WorldQuant theo lộ trình 23/11/2026 - 23/5/2027, cần
 
 | # | Chủ đề | Quyết định | Lý do |
 | --- | --- | --- | --- |
-| 1 | Bài học quant và lịch AI/Ops | Thêm trường `domain` (`ai-ops` mặc định, `quant`). Bài `quant` **không** vào lịch xoay vòng `lesson_of_the_day`, chỉ hiện ở `/quant` và `/tracks` | giữ nhịp một bài AI/Ops mỗi ngày; nếu vào lịch, 5 track mới chiếm 5/12 lượt |
+| 1 | Bài học quant và lịch AI/Ops | Phân biệt bằng **track**: 5 track `quant-*` (`QUANT_TRACKS`) tách khỏi 7 track AI/vận hành (`TRACKS`); `domain` chỉ là thuộc tính suy ra từ track, không phải trường front-matter (không thể mâu thuẫn). Bài quant **không** vào lịch xoay vòng `lesson_of_the_day`, chỉ hiện ở `/tracks` và bài học trực tiếp | giữ nhịp một bài AI/Ops mỗi ngày; nếu vào lịch, 5 track mới chiếm 5/12 lượt |
 | 2 | Dữ liệu công khai | `quant/plan.yaml` và bài xác suất công khai. Tiến độ, thẻ ôn tập, điểm thi thử và nhật ký alpha **chỉ ở localStorage** (`ai-daily:quant:v1`) và không bao giờ vào repo | repo public; nhật ký alpha là tài sản trí tuệ cá nhân |
 | 3 | WorldQuant BRAIN | Không kết nối, không tự động hóa, không scrape. **Không đọc cả tài liệu của BRAIN**: track "Alpha trên BRAIN" là khung bài có sẵn mục và chỗ để chủ dự án tự dán nội dung kèm link và ngày kiểm tra | `QUANT.md`: "mọi thứ liên quan BRAIN đều nhập tay"; chưa có sự đồng ý rõ cho việc đọc |
 | 4 | Kết quả mô phỏng | Commit `quant/problems/_results.json` do `make verify-problems --write` sinh; CI chạy lại và so sánh. Seed cố định; mỗi script trả ước lượng và sai số chuẩn; fail nếu lệch quá 4 sai số chuẩn | mỗi lần build không phải chạy 60 mô phỏng; kết quả tái lập được |
@@ -22,8 +22,10 @@ Chủ dự án ôn thi WorldQuant theo lộ trình 23/11/2026 - 23/5/2027, cần
 
 ## Hệ quả
 
-- `crawler/lessons.py`, `site/src/lib/schedule.ts` và file golden phải đổi cùng lúc (có test bắt lệch).
+- `crawler/lessons.py` và `site/src/lib/schedule.ts` giữ `TRACKS` (lịch) và `ALL_TRACKS` (hiển thị) giống nhau; golden `schedule.json` không đổi vì lịch chỉ dùng `TRACKS`.
+- Thêm `tests/golden/quant_plan.json` để Python và TypeScript tính cùng việc tối nay, mốc và bài của ngày.
 - File ngày có thêm `sections.quant` (mặc định rỗng); `schema_version` giữ nguyên vì thay đổi cộng thêm.
-- Thêm `numpy` vào nhóm phụ thuộc `quant` của uv.
+- Thêm `numpy` vào nhóm phụ thuộc `quant` của uv (nằm trong `dev` nên CI và test dùng được).
+- Mục `mock` nằm trong `quant/plan.yaml` (một nguồn cấu hình). Tin quant dùng category `quant` và mục `sections.quant` tùy chọn; kiểm link bỏ qua WorldQuant (không kết nối kể cả để kiểm link).
 - Mô phỏng chỉ kiểm chứng được đáp án **số**; lời giải và gợi ý vẫn cần người duyệt, nên mọi bài mặc định `status: draft`.
 - Đề phải viết mới, không chép từ sách có bản quyền (xem [quant.md](../quant.md) mục Bản quyền).
