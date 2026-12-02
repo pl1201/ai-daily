@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import remarkBaseLinks from "./plugins/remark-base-links.mjs";
 import rehypeKatex from "rehype-katex";
 import remarkMath from "remark-math";
+import rehypeLessonStructure from "./plugins/rehype-lesson-structure.mjs";
 import rehypeProblemSections from "./plugins/rehype-problem-sections.mjs";
 import remarkMermaid from "./plugins/remark-mermaid.mjs";
 
@@ -16,7 +17,7 @@ export default defineConfig({
   build: { format: "directory" },
   markdown: {
     remarkPlugins: [remarkMath, remarkMermaid, [remarkBaseLinks, { base }]],
-    rehypePlugins: [[rehypeKatex, { strict: "ignore" }], rehypeProblemSections],
+    rehypePlugins: [[rehypeKatex, { strict: "ignore" }], rehypeProblemSections, rehypeLessonStructure],
     shikiConfig: { themes: { light: "github-light-high-contrast", dark: "github-dark-high-contrast" }, wrap: true },
   },
 });

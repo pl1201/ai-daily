@@ -362,3 +362,95 @@ test.describe("Quant: tin quant và bài học quant", () => {
     expect(href).not.toMatch(/quant-/);
   });
 });
+
+test.describe("Thư viện alpha", () => {
+  test("danh mục: 12 alpha, lọc theo họ, bảng dấu vân tay và tương quan", async ({ page }) => {
+    await page.goto("quant/alpha");
+    await expect(page.getByRole("heading", { level: 1, name: "Thư viện alpha" })).toBeVisible();
+    await expect(page.locator(".notice")).toContainText("không phải thư viện của WorldQuant BRAIN");
+    const rows = page.locator("#alpha-table tbody tr");
+    expect(await rows.count()).toBeGreaterThanOrEqual(12);
+    await page.getByRole("button", { name: "Động lượng" }).click();
+    const visible = await rows.evaluateAll((els) => els.filter((e) => !(e as HTMLElement).hidden).length);
+    expect(visible).toBe(3);
+    await page.getByRole("button", { name: "Tất cả" }).click();
+    expect(await rows.evaluateAll((els) => els.filter((e) => !(e as HTMLElement).hidden).length)).toBeGreaterThanOrEqual(12);
+    expect(await page.locator("table.heat tbody tr").count()).toBeGreaterThanOrEqual(12);
+    await expect(page.locator("#op-rank")).toBeVisible();
+  });
+
+  test("trang alpha: biểu thức đánh số, giải nghĩa, bảng toán tử, dấu vân tay, biến thể, tài liệu tham khảo", async ({ page }) => {
+    await page.goto("quant/alpha/dao-chieu-5-ngay");
+    await expect(page.locator("#expr")).toHaveText("-rank(delta(close, 5) / delay(close, 5))");
+    await expect(page.locator("section.abstract")).toContainText("Giả thuyết");
+    expect(await page.locator(".prose h2").allTextContents()).toEqual(["Ý tưởng kinh tế", "Giải nghĩa biểu thức", "Khi nào hỏng"]);
+    const sigs = await page.locator("td a code").allTextContents();
+    for (const op of ["rank(x)", "delta(x, d)", "delay(x, d)"]) expect(sigs).toContain(op);
+    await expect(page.getByRole("heading", { name: "Dấu vân tay trên dữ liệu giả" })).toBeVisible();
+    await expect(page.locator("ol li code.expr")).toHaveCount(3);
+    await expect(page.getByRole("heading", { name: "Tài liệu tham khảo" })).toBeVisible();
+    await expect(page.locator(".draft").first()).toHaveText("Bản nháp");
+  });
+
+  test("ghi chú BRAIN lưu trong khóa Quant, giữ sau khi tải lại và nằm trong file xuất", async ({ page }) => {
+    await page.goto("quant/alpha/dao-chieu-5-ngay");
+    await page.locator("#note").fill("BRAIN: ts_delta thay cho delta");
+    await expect(page.locator("#note-msg")).toContainText("Đã lưu");
+    await page.reload();
+    await expect(page.locator("#note")).toHaveValue("BRAIN: ts_delta thay cho delta");
+    const keys = await page.evaluate(() => Object.keys(localStorage));
+    expect(keys).toEqual(["ai-daily:quant:v1"]);
+    const state = await page.evaluate(() => JSON.parse(localStorage.getItem("ai-daily:quant:v1")!));
+    expect(state.alpha_notes["dao-chieu-5-ngay"]).toContain("ts_delta");
+  });
+
+  test("Ghi vào nhật ký điền sẵn ý tưởng và biểu thức", async ({ page }) => {
+    await page.goto("quant/alpha/dong-luong-12-1");
+    await page.getByRole("link", { name: "Ghi vào nhật ký alpha" }).click();
+    await expect(page).toHaveURL(/quant\/journal\?idea=/);
+    await expect(page.locator('input[name="idea"]')).toHaveValue("Động lượng 12-1 tháng");
+    await expect(page.locator('textarea[name="expression"]')).toHaveValue("rank(delay(close, 21) / delay(close, 252) - 1)");
+    await expect(page.locator("#form-msg")).toContainText("viết lại ý tưởng kinh tế");
+  });
+
+  test("không tràn ngang trên điện thoại", async ({ page }) => {
+    for (const path of ["quant/alpha", "quant/alpha/gan-dinh-52-tuan"]) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, path).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+test.describe("Giao diện học thuật", () => {
+  test("chữ có chân tự host, bài học có khối Tóm tắt và Tài liệu tham khảo đánh số", async ({ page }) => {
+    await page.goto("lesson/inference-optimization/kv-cache-and-paged-attention");
+    const font = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
+    expect(font).toMatch(/Source Serif 4/);
+    await expect(page.locator("section.abstract h2")).toHaveText("Vì sao cần biết");
+    await expect(page.locator(".keywords")).toContainText("Từ khóa");
+    await expect(page.getByRole("heading", { name: "Tài liệu tham khảo" })).toBeVisible();
+    const marker = await page.locator(".reading li").first().evaluate((e) => getComputedStyle(e, "::before").content);
+    expect(marker).toContain("counter(ref)"); // số thứ tự [1], [2]... do CSS counter sinh ra
+    const h2 = await page.locator(".prose > h2").nth(1).evaluate((e) => getComputedStyle(e, "::before").content);
+    expect(h2).toContain("counter(sec)"); // tiêu đề mục được đánh số bằng CSS counter
+  });
+
+  test("không gọi tài nguyên bên thứ ba (phông chữ, CDN)", async ({ page }) => {
+    const external: string[] = [];
+    page.on("request", (r) => {
+      const u = new URL(r.url());
+      if (u.hostname !== "127.0.0.1" && u.hostname !== "localhost") external.push(r.url());
+    });
+    for (const p of ["", "quant", "quant/alpha", "lesson/quant-probability/ky-thuat-giai-nhanh"]) await page.goto(p);
+    expect(external).toEqual([]);
+  });
+
+  test("chế độ tối vẫn đọc được: nền tối, chữ sáng", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("quant/alpha");
+    const [bg, fg] = await page.evaluate(() => [getComputedStyle(document.body).backgroundColor, getComputedStyle(document.body).color]);
+    const lum = (c: string) => c.match(/\d+/g)!.slice(0, 3).map(Number).reduce((a, b) => a + b, 0);
+    expect(lum(bg)).toBeLessThan(lum(fg));
+  });
+});

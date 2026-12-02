@@ -138,6 +138,7 @@ Trên dữ liệu không có tín hiệu, một biến thể có Sharpe trung b�
 
 ## Trong production
 
+- Đọc [thư viện alpha](/quant/alpha) để xem ý tưởng, giải nghĩa biểu thức và khi nào chúng hỏng; ghi cú pháp BRAIN tương ứng vào ô "Ghi chú BRAIN" của từng alpha.
 - Với mỗi alpha, ghi vào [nhật ký alpha](/quant/journal): ý tưởng, biểu thức, settings, các số đo, nhóm dữ liệu, qua hay trượt và vì sao.
 - Theo dõi số **nhóm dữ liệu** đã có alpha qua (mốc 17/1/2027 của lộ trình).
 - Đừng tối ưu tham số trên chính phần dữ liệu dùng để chấm.

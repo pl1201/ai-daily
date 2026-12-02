@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  setAlphaNote,
   addEntry, checkVariants, doneCount, dueProblems, emptyQuantState, exportQuantJson, exportReminder, importQuantJson,
   isTicked, journalCsv, journalStats, loadQuant, normalizeQuant, pickPresentation, QUANT_KEY, recordAttempt, recordMock,
   saveQuant, tick, variantCount, weeklyMockScores, wrongProblems, type AlphaEntry,
@@ -141,4 +142,17 @@ test("checklist tháng", () => {
   assert.equal(isTicked(s, "2027-01", "A"), false);
   s = tick(s, "2026-12", "A", false);
   assert.deepEqual(s.checklist, {});
+});
+
+test("ghi chú BRAIN theo alpha: lưu, xóa khi rỗng, giới hạn độ dài, nằm trong export và import", async () => {
+  const { setAlphaNote: set } = await import("../src/lib/quant-state.ts");
+  let s = set(emptyQuantState(), "dao-chieu-5-ngay", "Trong BRAIN: dùng ts_delta thay delta");
+  assert.equal(s.alpha_notes["dao-chieu-5-ngay"], "Trong BRAIN: dùng ts_delta thay delta");
+  assert.deepEqual(importQuantJson(exportQuantJson(s)).alpha_notes, s.alpha_notes);
+  assert.equal(set(s, "dao-chieu-5-ngay", "   ").alpha_notes["dao-chieu-5-ngay"], undefined);
+  assert.equal(set(emptyQuantState(), "x", "a".repeat(9000)).alpha_notes.x.length, 5000);
+  assert.deepEqual(normalizeQuant({ alpha_notes: { a: 5, b: "ok", c: "" } }).alpha_notes, { b: "ok" });
+  assert.deepEqual(emptyQuantState().alpha_notes, {});
+  s = set(s, "khac", "ghi chú khác");
+  assert.deepEqual(Object.keys(s.alpha_notes).sort(), ["dao-chieu-5-ngay", "khac"]);
 });

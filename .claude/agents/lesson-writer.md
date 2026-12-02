@@ -12,7 +12,7 @@ Người đọc: AI Engineer ở Hà Nội, đọc trên điện thoại 8-12 ph
 Quy trình bắt buộc:
 1. Xác định chủ đề, track, `order`, prerequisite. Chạy `uv run python -m crawler.lessons` để xem bài hiện có.
 2. Thu thập nguồn: ít nhất một tài liệu chính thức (`kind: official`). Tìm paper bằng `uv run python -m crawler.arxiv_search "từ khóa" --abstracts`. ĐỌC abstract thật; không suy từ tiêu đề.
-3. Viết đúng 7 mục `##`: Vì sao cần biết; Trực giác; Cơ chế chi tiết; Ví dụ chạy được; Trong production; Lỗi hay gặp; Câu hỏi phỏng vấn thường gặp. Mục "Đọc thêm" do site tự sinh từ `sources`.
+3. Viết đúng 7 mục `##`: Vì sao cần biết; Trực giác; Cơ chế chi tiết; Ví dụ chạy được; Trong production; Lỗi hay gặp; Câu hỏi phỏng vấn thường gặp. Mục "Tài liệu tham khảo" do site tự sinh từ `sources`.
 4. Front-matter đủ: title, track, order, level, prerequisites, est_minutes, tags, sources (paper xếp mới nhất trước, có `published`), quiz đúng 3 câu có giải thích, `status: draft`, `last_verified: null`.
 5. Ví dụ code phải chạy được trên CPU hoặc GPU 8 GB VRAM. CHẠY thử và dán kết quả thật; ghi ngày chạy. Không bịa số liệu.
 6. Chạy `uv run python -m crawler.lessons` (lint) rồi `uv run python -m crawler.verify_sources` (link và paper). Sửa đến khi sạch.

@@ -1,0 +1,323 @@
+{
+ "seed": 20261202,
+ "shape": [
+  1000,
+  200
+ ],
+ "alphas": {
+  "bien-dong-thap": {
+   "null": {
+    "sharpe": -0.6438,
+    "turnover": 0.0226,
+    "ic": 0.0002
+   },
+   "planted": {
+    "sharpe": -0.3437,
+    "turnover": 0.0227,
+    "ic": -0.0005
+   }
+  },
+  "dao-chieu-5-ngay": {
+   "null": {
+    "sharpe": -0.6154,
+    "turnover": 0.2825,
+    "ic": -0.0029
+   },
+   "planted": {
+    "sharpe": 3.6009,
+    "turnover": 0.2889,
+    "ic": 0.0176
+   }
+  },
+  "dao-chieu-khoi-luong-lon": {
+   "null": {
+    "sharpe": -0.3361,
+    "turnover": 0.6517,
+    "ic": -0.0008
+   },
+   "planted": {
+    "sharpe": 1.4199,
+    "turnover": 0.6553,
+    "ic": 0.0072
+   }
+  },
+  "dao-chieu-lam-muot": {
+   "null": {
+    "sharpe": -0.7135,
+    "turnover": 0.1758,
+    "ic": -0.0029
+   },
+   "planted": {
+    "sharpe": 3.0855,
+    "turnover": 0.181,
+    "ic": 0.0155
+   }
+  },
+  "dao-chieu-theo-nganh": {
+   "null": {
+    "sharpe": -0.5878,
+    "turnover": 0.2887,
+    "ic": -0.003
+   },
+   "planted": {
+    "sharpe": 3.5481,
+    "turnover": 0.2951,
+    "ic": 0.0175
+   }
+  },
+  "dong-luong-12-1": {
+   "null": {
+    "sharpe": 1.3269,
+    "turnover": 0.0434,
+    "ic": 0.0051
+   },
+   "planted": {
+    "sharpe": 0.7087,
+    "turnover": 0.0435,
+    "ic": 0.0029
+   }
+  },
+  "dong-luong-hieu-chinh-rui-ro": {
+   "null": {
+    "sharpe": 0.1964,
+    "turnover": 0.0843,
+    "ic": 0.0015
+   },
+   "planted": {
+    "sharpe": -1.3303,
+    "turnover": 0.0885,
+    "ic": -0.0077
+   }
+  },
+  "gan-dinh-52-tuan": {
+   "null": {
+    "sharpe": -0.0983,
+    "turnover": 0.0535,
+    "ic": 0.0004
+   },
+   "planted": {
+    "sharpe": -0.6683,
+    "turnover": 0.0546,
+    "ic": -0.0039
+   }
+  },
+  "khe-ho-qua-dem": {
+   "null": {
+    "sharpe": 0.0814,
+    "turnover": 0.6547,
+    "ic": -0.0003
+   },
+   "planted": {
+    "sharpe": 0.4279,
+    "turnover": 0.6565,
+    "ic": 0.0028
+   }
+  },
+  "thanh-khoan-kem": {
+   "null": {
+    "sharpe": 0.0796,
+    "turnover": 0.0247,
+    "ic": 0.0002
+   },
+   "planted": {
+    "sharpe": -0.9267,
+    "turnover": 0.0241,
+    "ic": -0.0051
+   }
+  },
+  "ti-le-bien-dong-ngan-dai": {
+   "null": {
+    "sharpe": 0.3602,
+    "turnover": 0.2852,
+    "ic": 0.0017
+   },
+   "planted": {
+    "sharpe": 0.3808,
+    "turnover": 0.2839,
+    "ic": 0.0012
+   }
+  },
+  "vi-tri-dong-cua-trong-bien-do": {
+   "null": {
+    "sharpe": 0.2728,
+    "turnover": 0.6664,
+    "ic": 0.0014
+   },
+   "planted": {
+    "sharpe": 1.5454,
+    "turnover": 0.6692,
+    "ic": 0.0073
+   }
+  }
+ },
+ "correlation": {
+  "bien-dong-thap": {
+   "bien-dong-thap": 1.0,
+   "dao-chieu-5-ngay": -0.004,
+   "dao-chieu-khoi-luong-lon": -0.086,
+   "dao-chieu-lam-muot": -0.005,
+   "dao-chieu-theo-nganh": -0.004,
+   "dong-luong-12-1": 0.047,
+   "dong-luong-hieu-chinh-rui-ro": -0.014,
+   "gan-dinh-52-tuan": 0.302,
+   "khe-ho-qua-dem": 0.003,
+   "thanh-khoan-kem": -0.476,
+   "ti-le-bien-dong-ngan-dai": 0.001,
+   "vi-tri-dong-cua-trong-bien-do": -0.001
+  },
+  "dao-chieu-5-ngay": {
+   "bien-dong-thap": -0.004,
+   "dao-chieu-5-ngay": 1.0,
+   "dao-chieu-khoi-luong-lon": 0.319,
+   "dao-chieu-lam-muot": 0.851,
+   "dao-chieu-theo-nganh": 0.978,
+   "dong-luong-12-1": -0.009,
+   "dong-luong-hieu-chinh-rui-ro": -0.27,
+   "gan-dinh-52-tuan": -0.228,
+   "khe-ho-qua-dem": 0.169,
+   "thanh-khoan-kem": 0.009,
+   "ti-le-bien-dong-ngan-dai": -0.006,
+   "vi-tri-dong-cua-trong-bien-do": 0.325
+  },
+  "dao-chieu-khoi-luong-lon": {
+   "bien-dong-thap": -0.086,
+   "dao-chieu-5-ngay": 0.319,
+   "dao-chieu-khoi-luong-lon": 1.0,
+   "dao-chieu-lam-muot": 0.126,
+   "dao-chieu-theo-nganh": 0.311,
+   "dong-luong-12-1": -0.007,
+   "dong-luong-hieu-chinh-rui-ro": -0.087,
+   "gan-dinh-52-tuan": -0.105,
+   "khe-ho-qua-dem": 0.286,
+   "thanh-khoan-kem": 0.046,
+   "ti-le-bien-dong-ngan-dai": 0.014,
+   "vi-tri-dong-cua-trong-bien-do": 0.551
+  },
+  "dao-chieu-lam-muot": {
+   "bien-dong-thap": -0.005,
+   "dao-chieu-5-ngay": 0.851,
+   "dao-chieu-khoi-luong-lon": 0.126,
+   "dao-chieu-lam-muot": 1.0,
+   "dao-chieu-theo-nganh": 0.832,
+   "dong-luong-12-1": -0.01,
+   "dong-luong-hieu-chinh-rui-ro": -0.318,
+   "gan-dinh-52-tuan": -0.261,
+   "khe-ho-qua-dem": 0.065,
+   "thanh-khoan-kem": 0.013,
+   "ti-le-bien-dong-ngan-dai": -0.003,
+   "vi-tri-dong-cua-trong-bien-do": 0.128
+  },
+  "dao-chieu-theo-nganh": {
+   "bien-dong-thap": -0.004,
+   "dao-chieu-5-ngay": 0.978,
+   "dao-chieu-khoi-luong-lon": 0.311,
+   "dao-chieu-lam-muot": 0.832,
+   "dao-chieu-theo-nganh": 1.0,
+   "dong-luong-12-1": -0.009,
+   "dong-luong-hieu-chinh-rui-ro": -0.265,
+   "gan-dinh-52-tuan": -0.223,
+   "khe-ho-qua-dem": 0.165,
+   "thanh-khoan-kem": 0.006,
+   "ti-le-bien-dong-ngan-dai": -0.007,
+   "vi-tri-dong-cua-trong-bien-do": 0.317
+  },
+  "dong-luong-12-1": {
+   "bien-dong-thap": 0.047,
+   "dao-chieu-5-ngay": -0.009,
+   "dao-chieu-khoi-luong-lon": -0.007,
+   "dao-chieu-lam-muot": -0.01,
+   "dao-chieu-theo-nganh": -0.009,
+   "dong-luong-12-1": 1.0,
+   "dong-luong-hieu-chinh-rui-ro": 0.331,
+   "gan-dinh-52-tuan": 0.697,
+   "khe-ho-qua-dem": -0.001,
+   "thanh-khoan-kem": -0.284,
+   "ti-le-bien-dong-ngan-dai": 0.003,
+   "vi-tri-dong-cua-trong-bien-do": -0.004
+  },
+  "dong-luong-hieu-chinh-rui-ro": {
+   "bien-dong-thap": -0.014,
+   "dao-chieu-5-ngay": -0.27,
+   "dao-chieu-khoi-luong-lon": -0.087,
+   "dao-chieu-lam-muot": -0.318,
+   "dao-chieu-theo-nganh": -0.265,
+   "dong-luong-12-1": 0.331,
+   "dong-luong-hieu-chinh-rui-ro": 1.0,
+   "gan-dinh-52-tuan": 0.633,
+   "khe-ho-qua-dem": -0.049,
+   "thanh-khoan-kem": -0.103,
+   "ti-le-bien-dong-ngan-dai": -0.005,
+   "vi-tri-dong-cua-trong-bien-do": -0.095
+  },
+  "gan-dinh-52-tuan": {
+   "bien-dong-thap": 0.302,
+   "dao-chieu-5-ngay": -0.228,
+   "dao-chieu-khoi-luong-lon": -0.105,
+   "dao-chieu-lam-muot": -0.261,
+   "dao-chieu-theo-nganh": -0.223,
+   "dong-luong-12-1": 0.697,
+   "dong-luong-hieu-chinh-rui-ro": 0.633,
+   "gan-dinh-52-tuan": 1.0,
+   "khe-ho-qua-dem": -0.04,
+   "thanh-khoan-kem": -0.344,
+   "ti-le-bien-dong-ngan-dai": -0.002,
+   "vi-tri-dong-cua-trong-bien-do": -0.082
+  },
+  "khe-ho-qua-dem": {
+   "bien-dong-thap": 0.003,
+   "dao-chieu-5-ngay": 0.169,
+   "dao-chieu-khoi-luong-lon": 0.286,
+   "dao-chieu-lam-muot": 0.065,
+   "dao-chieu-theo-nganh": 0.165,
+   "dong-luong-12-1": -0.001,
+   "dong-luong-hieu-chinh-rui-ro": -0.049,
+   "gan-dinh-52-tuan": -0.04,
+   "khe-ho-qua-dem": 1.0,
+   "thanh-khoan-kem": -0.002,
+   "ti-le-bien-dong-ngan-dai": 0.001,
+   "vi-tri-dong-cua-trong-bien-do": 0.0
+  },
+  "thanh-khoan-kem": {
+   "bien-dong-thap": -0.476,
+   "dao-chieu-5-ngay": 0.009,
+   "dao-chieu-khoi-luong-lon": 0.046,
+   "dao-chieu-lam-muot": 0.013,
+   "dao-chieu-theo-nganh": 0.006,
+   "dong-luong-12-1": -0.284,
+   "dong-luong-hieu-chinh-rui-ro": -0.103,
+   "gan-dinh-52-tuan": -0.344,
+   "khe-ho-qua-dem": -0.002,
+   "thanh-khoan-kem": 1.0,
+   "ti-le-bien-dong-ngan-dai": -0.039,
+   "vi-tri-dong-cua-trong-bien-do": -0.0
+  },
+  "ti-le-bien-dong-ngan-dai": {
+   "bien-dong-thap": 0.001,
+   "dao-chieu-5-ngay": -0.006,
+   "dao-chieu-khoi-luong-lon": 0.014,
+   "dao-chieu-lam-muot": -0.003,
+   "dao-chieu-theo-nganh": -0.007,
+   "dong-luong-12-1": 0.003,
+   "dong-luong-hieu-chinh-rui-ro": -0.005,
+   "gan-dinh-52-tuan": -0.002,
+   "khe-ho-qua-dem": 0.001,
+   "thanh-khoan-kem": -0.039,
+   "ti-le-bien-dong-ngan-dai": 1.0,
+   "vi-tri-dong-cua-trong-bien-do": 0.0
+  },
+  "vi-tri-dong-cua-trong-bien-do": {
+   "bien-dong-thap": -0.001,
+   "dao-chieu-5-ngay": 0.325,
+   "dao-chieu-khoi-luong-lon": 0.551,
+   "dao-chieu-lam-muot": 0.128,
+   "dao-chieu-theo-nganh": 0.317,
+   "dong-luong-12-1": -0.004,
+   "dong-luong-hieu-chinh-rui-ro": -0.095,
+   "gan-dinh-52-tuan": -0.082,
+   "khe-ho-qua-dem": 0.0,
+   "thanh-khoan-kem": -0.0,
+   "ti-le-bien-dong-ngan-dai": 0.0,
+   "vi-tri-dong-cua-trong-bien-do": 1.0
+  }
+ }
+}

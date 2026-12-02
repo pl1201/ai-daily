@@ -13,6 +13,7 @@
 - [4.6 Luồng thêm nội dung](#46-luồng-thêm-nội-dung)
 - [4.7 Luồng ôn Quant buổi tối](#47-luồng-ôn-quant-buổi-tối)
 - [4.8 Luồng thêm bài xác suất mới](#48-luồng-thêm-bài-xác-suất-mới)
+- [4.9 Luồng học một alpha từ thư viện](#49-luồng-học-một-alpha-từ-thư-viện)
 
 ---
 
@@ -341,3 +342,33 @@ bỏ nhãn Bản nháp]
 | Chạy và so mô phỏng | `crawler/quant_sim.py`, `make verify-problems` (`ARGS=--write` để ghi `_results.json`), bước "Mô phỏng Monte Carlo" trong `.github/workflows/ci.yml` |
 | Subagent, lệnh | `.claude/agents/quant-problem-writer.md`, `.claude/agents/lesson-reviewer.md` (có phần bài xác suất), `.claude/commands/add-problem.md` |
 
+---
+
+## 4.9 Luồng học một alpha từ thư viện
+
+```mermaid
+flowchart TD
+  A[/quant/alpha: chọn họ alpha/] --> D[Trang chi tiết:
+tóm tắt ý tưởng kinh tế]
+  D --> E[Đọc biểu thức đánh số
+và bảng giải nghĩa toán tử]
+  E --> F[Xem dấu vân tay:
+turnover, Sharpe dữ liệu ngẫu nhiên
+và dữ liệu có hiệu ứng, tương quan]
+  F --> G{Khi nào hỏng?
+Biến thể gợi ý tối đa 3}
+  G --> H[Tự đối chiếu với BRAIN
+ghi vào Ghi chú BRAIN
+localStorage]
+  H --> J[Ghi vào nhật ký alpha
+ý tưởng và biểu thức điền sẵn]
+  J --> K[Quy tắc 3 biến thể
+ở nhật ký]
+```
+
+| Bước | File |
+| --- | --- |
+| Định nghĩa toán tử, bộ đánh giá an toàn | `crawler/alpha_ops.py`, `crawler/alpha_lab.py`, `quant/alphas/operators.yaml` |
+| Alpha, lint, dấu vân tay | `quant/alphas/*.md`, `crawler/alphas.py`, `quant/alphas/_fingerprints.json` |
+| Trang | `site/src/pages/quant/alpha/index.astro`, `site/src/pages/quant/alpha/[slug].astro` |
+| Ghi chú BRAIN, điền sẵn nhật ký | `site/src/lib/quant-state.ts` (`alpha_notes`), `site/src/pages/quant/journal.astro` (`?idea=&expr=`) |

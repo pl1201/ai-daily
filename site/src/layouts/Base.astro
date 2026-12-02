@@ -2,6 +2,9 @@
 import "../styles/global.css";
 import "katex/dist/katex.min.css"; // công thức trong bài xác suất và bài học quant; font chỉ tải khi có công thức
 import "../styles/quant.css";
+import "@fontsource-variable/source-serif-4/index.css"; // chữ có chân, tự host, có bộ ký tự tiếng Việt
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import "../styles/academic.css"; // giao diện học thuật, nạp cuối để ghi đè (ADR-0007)
 interface Props {
   title: string;
   description?: string;

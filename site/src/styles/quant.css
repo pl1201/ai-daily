@@ -51,3 +51,7 @@ progress { width: 100%; height: 12px; accent-color: var(--accent); }
 .j-entry code { white-space: pre-wrap; display: block; padding: 6px 8px; }
 .j-entry .metrics { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.88rem; color: var(--muted); margin: 6px 0; }
 .present { font-size: 1.1rem; }
+
+.q-link-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid var(--accent); border-radius: var(--radius); color: var(--accent); text-decoration: none; font-family: var(--sans); font-weight: 600; font-size: 0.93rem; }
+.q-link-btn:hover { background: var(--accent); color: var(--bg); }
+h2.sec::before { content: none; }

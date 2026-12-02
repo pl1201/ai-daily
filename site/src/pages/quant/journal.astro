@@ -89,6 +89,13 @@ import { baseUrl } from "../../lib/content";
   const form = $<HTMLFormElement>("form");
   const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
   field("date").value = today;
+  // Điền sẵn từ thư viện alpha: /quant/journal?idea=...&expr=...
+  const q = new URLSearchParams(location.search);
+  if (q.get("idea") || q.get("expr")) {
+    field("idea").value = (q.get("idea") ?? "").slice(0, 300);
+    field("expression").value = (q.get("expr") ?? "").slice(0, 2000);
+    $("form-msg").textContent = "Đã điền sẵn từ thư viện alpha. Hãy viết lại ý tưởng kinh tế của riêng bạn trước khi ghi.";
+  }
   let acknowledged = false; // đã thấy cảnh báo biến thể thứ 4 và vẫn muốn ghi
 
   const numOrNull = (n: string) => {

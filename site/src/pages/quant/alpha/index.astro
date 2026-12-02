@@ -1,0 +1,164 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { baseUrl } from "../../../lib/content";
+import { getAlphas, loadFingerprints, loadOperators } from "../../../lib/quant-content";
+import { FAMILY_LABEL } from "../../../lib/quant-topics";
+
+const alphas = await getAlphas();
+const fp = loadFingerprints();
+const { operators, inputs } = loadOperators();
+const families = Object.keys(FAMILY_LABEL).filter((f) => alphas.some((a) => a.data.family === f));
+const fmt = (v: number, d = 2) => (v >= 0 ? "" : "−") + Math.abs(v).toFixed(d);
+const maxAbs = Math.max(1, ...alphas.flatMap((a) => [fp?.alphas[a.id]?.null.sharpe ?? 0, fp?.alphas[a.id]?.planted.sharpe ?? 0].map(Math.abs)));
+const bar = (v: number) => Math.round((Math.abs(v) / maxAbs) * 60);
+const slugs = alphas.map((a) => a.id);
+const shade = (c: number) => `color-mix(in srgb, var(${c >= 0 ? "--accent" : "--bad"}) ${Math.round(Math.min(1, Math.abs(c)) * 38)}%, transparent)`;
+---
+
+<Base title="Thư viện alpha">
+  <p class="crumbs"><a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span></p>
+  <header class="page-head">
+    <h1>Thư viện alpha</h1>
+    <p class="sub">{alphas.length} alpha kèm giải thích, biểu thức chạy được và dấu vân tay trên dữ liệu giả</p>
+  </header>
+
+  <section class="abstract" aria-label="Tóm tắt">
+    <h2>Tóm tắt</h2>
+    <p>
+      Mỗi alpha là một công thức biến dữ liệu giá-khối lượng thành điểm số cho từng mã mỗi ngày. Thư viện này gom các ý tưởng phổ biến,
+      giải thích <em>vì sao chúng có thể có tín hiệu</em>, <em>từng phần của biểu thức làm gì</em> và <em>khi nào chúng hỏng</em>.
+      Biểu thức đều được chạy thật trên hai bảng dữ liệu <strong>giả</strong>: một bảng ngẫu nhiên thuần (không có tín hiệu) và một bảng
+      cài sẵn hiệu ứng đảo chiều, để bạn thấy cả nhiễu lẫn tín hiệu trông như thế nào.
+    </p>
+  </section>
+
+  <p class="notice" role="note">
+    <strong>Đây không phải thư viện của WorldQuant BRAIN.</strong> Dự án không đọc, không kết nối và không sao chép từ BRAIN. Biểu thức
+    do dự án tự viết từ ý tưởng phổ biến; cú pháp và toán tử của BRAIN có thể khác, nên mỗi trang có ô <em>Ghi chú BRAIN</em> để bạn tự đối chiếu
+    (lưu riêng trong trình duyệt của bạn). Mọi alpha là <strong>bản nháp</strong> và không bảo đảm qua tiêu chí của bất kỳ nền tảng nào.
+  </p>
+
+  <h2>1. Danh mục</h2>
+  <div class="filters" role="group" aria-label="Lọc theo họ alpha">
+    <button type="button" class="chip" data-family="" aria-pressed="true">Tất cả</button>
+    {families.map((f) => <button type="button" class="chip" data-family={f} aria-pressed="false">{FAMILY_LABEL[f]}</button>)}
+  </div>
+  <div class="table-scroll">
+    <table id="alpha-table">
+      <thead>
+        <tr>
+          <th>Alpha</th>
+          <th>Họ</th>
+          <th class="num">Turnover</th>
+          <th>Sharpe, dữ liệu ngẫu nhiên</th>
+          <th>Sharpe, có hiệu ứng đảo chiều</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          alphas.map((a) => {
+            const s = fp?.alphas[a.id];
+            return (
+              <tr data-family={a.data.family}>
+                <td>
+                  <a href={baseUrl(`/quant/alpha/${a.id}`)}>{a.data.title}</a>
+                  <div class="expr muted">{a.data.expression}</div>
+                </td>
+                <td><span class="fam">{FAMILY_LABEL[a.data.family]}</span></td>
+                <td class="num">{s ? s.null.turnover.toFixed(2) : "—"}</td>
+                <td>{s && (<><span class={`num-bar ${s.null.sharpe < 0 ? "neg" : ""}`} style={`width:${bar(s.null.sharpe)}px`}></span>{fmt(s.null.sharpe)}</>)}</td>
+                <td>{s && (<><span class={`num-bar ${s.planted.sharpe < 0 ? "neg" : ""}`} style={`width:${bar(s.planted.sharpe)}px`}></span>{fmt(s.planted.sharpe)}</>)}</td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    <b>Bảng 1.</b> Dấu vân tay trên dữ liệu giả ({fp ? `${fp.shape[0]} ngày × ${fp.shape[1]} mã, hạt giống ${fp.seed}` : "chưa có"}).
+    Turnover = trung bình mỗi ngày của tổng |thay đổi trọng số| chia 2. Sharpe năm hóa, <em>gộp</em> (chưa trừ chi phí), mọi alpha chấm theo độ trễ
+    1 ngày. Cột "ngẫu nhiên": giá là bước đi ngẫu nhiên, nên mọi Sharpe ở đây là <strong>nhiễu</strong>; mức dao động quanh 0 cho bạn biết
+    một Sharpe đẹp có thể xuất hiện chỉ do may rủi. Cột "đảo chiều": bảng có kéo giá ngược lại một phần xu hướng 5 ngày, nên họ Đảo chiều
+    thắng còn họ Động lượng thua. Kết quả được CI chạy lại và so với bản đã commit.
+  </p>
+
+  <h2>2. Các alpha có giống nhau không?</h2>
+  <div class="table-scroll">
+    <table class="heat" aria-label="Tương quan giữa các alpha">
+      <thead>
+        <tr><th></th>{alphas.map((a, i) => <th title={a.data.title}>{i + 1}</th>)}</tr>
+      </thead>
+      <tbody>
+        {
+          alphas.map((a, i) => (
+            <tr>
+              <th scope="row" title={a.data.title}>{i + 1}</th>
+              {slugs.map((b) => {
+                const c = fp?.correlation[a.id]?.[b] ?? 0;
+                return <td style={`background:${shade(c)}`} title={`${a.data.title} và ${alphas.find((x) => x.id === b)?.data.title}: ${c.toFixed(2)}`}>{c.toFixed(2)}</td>;
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    <b>Bảng 2.</b> Trung bình theo ngày của tương quan hạng cắt ngang giữa từng cặp alpha (dữ liệu ngẫu nhiên). Số thứ tự theo bảng 1:
+    {alphas.map((a, i) => <span>{i > 0 ? "; " : " "}{i + 1} = {a.data.title}</span>)}. Hai alpha tương quan cao thì thêm cả hai vào danh mục không đa
+    dạng hóa; đó là lý do BRAIN và các nền tảng tương tự phạt alpha trùng ý.
+  </p>
+
+  <h2>3. Toán tử và đầu vào</h2>
+  <p>
+    Định nghĩa dưới đây do dự án tự viết (<code>crawler/alpha_ops.py</code>). Cửa sổ chưa đủ dữ liệu cho kết quả rỗng; không toán tử nào nhìn dữ liệu tương lai
+    (có test). <strong>Toán tử cùng tên trong BRAIN có thể khác</strong>: hãy tự đối chiếu rồi ghi chú.
+  </p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Toán tử</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        {
+          operators.map((o) => (
+            <tr id={`op-${o.name}`}>
+              <td><code>{o.signature}</code></td>
+              <td>{o.meaning}{o.example && <div class="muted"><code>{o.example}</code></div>}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="caption"><b>Bảng 3.</b> Toán tử của thư viện.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Đầu vào</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>{inputs.map((i) => <tr><td><code>{i.name}</code></td><td>{i.meaning}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p class="caption"><b>Bảng 4.</b> Dữ liệu đầu vào (đều là mảng ngày × mã; trong thư viện là dữ liệu giả).</p>
+
+  <h2>4. Nguồn, bản quyền và giới hạn</h2>
+  <ul>
+    <li>
+      Bài báo <a href="https://arxiv.org/abs/1601.00991" target="_blank" rel="noopener noreferrer">101 Formulaic Alphas</a> (Z. Kakushadze, arXiv:1601.00991, 2016)
+      công bố 101 công thức alpha và cho biết độ tương quan trung bình thấp. Phụ lục B của bài ghi rằng WorldQuant giữ bản quyền các công thức đó,
+      nên dự án <strong>không chép chúng</strong>; chỉ dẫn link để bạn tự đọc.
+    </li>
+    <li>Sharpe trong thư viện chỉ minh họa cơ chế trên dữ liệu giả, không phải kết quả đầu tư và không có chi phí giao dịch.</li>
+    <li>Quy tắc của nhật ký: mỗi ý tưởng tối đa 3 biến thể. Mỗi alpha ở đây liệt kê tối đa 3 biến thể gợi ý.</li>
+  </ul>
+</Base>
+
+<script>
+  // Lọc bảng theo họ alpha.
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filters .chip"));
+  const rows = Array.from(document.querySelectorAll<HTMLElement>("#alpha-table tbody tr"));
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
+      for (const r of rows) r.hidden = b.dataset.family !== "" && r.dataset.family !== b.dataset.family;
+    });
+  }
+</script>

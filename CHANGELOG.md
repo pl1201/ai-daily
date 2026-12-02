@@ -14,6 +14,13 @@
 - **Đã chạy thật trên GitHub (2026-12-02):** CI xanh, `daily` với nguồn tin quant (15 tin từ 5 nguồn), `quant-evening` (bỏ qua gửi vì thiếu secret).
 - **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening` nhiều ngày liên tiếp, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
+### Thư viện alpha và giao diện học thuật (2026-12-02)
+
+- **Thư viện alpha** (`/quant/alpha`, 12 alpha, 6 họ): ý tưởng kinh tế, giải nghĩa biểu thức, biểu thức chạy được bằng bộ đánh giá an toàn (duyệt AST) trên dữ liệu giả, dấu vân tay (turnover, Sharpe trên bảng ngẫu nhiên và bảng có hiệu ứng đảo chiều, ma trận tương quan) được CI chạy lại; ô **Ghi chú BRAIN** riêng tư (localStorage, `alpha_notes`); nút điền sẵn nhật ký. ADR-0007.
+- **Không chép 101 Formulaic Alphas:** đọc bài thấy WorldQuant giữ bản quyền công thức (Phụ lục B) nên chỉ dẫn link; alpha do dự án tự viết. Có test chặn trùng các công thức đã đọc.
+- **Giao diện học thuật toàn site:** chữ có chân tự host, nền giấy, đầu trang kiểu tạp chí, đường kẻ thay thẻ nổi, bảng booktabs, khối Tóm tắt, tiêu đề đánh số, biểu thức đánh số, Tài liệu tham khảo [n], in/PDF gọn.
+- Test: 239 pytest, 56 Node, 115 lượt Playwright.
+
 ### Giai đoạn 6 – Hoàn thiện (2026-12-02)
 
 - **Sự cố thật phát hiện khi chạy `daily` trên GitHub và đã sửa:** (1) `git add data archive` lỗi khi `archive/` chưa tồn tại; (2) API arXiv trả 403 từ runner GitHub (và cả từ máy phát triển) nên thêm đường dự phòng bằng feed chính thức `rss.arxiv.org` (có test); `verify-sources` coi API bị chặn là cảnh báo.

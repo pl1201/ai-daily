@@ -1,7 +1,7 @@
 # Học mỗi ngày. Chạy `make help` để xem lệnh.
 # Windows: dùng Git Bash (đi kèm Git for Windows) để chạy make.
 .DEFAULT_GOAL := help
-.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score verify-problems quant-lint quant-report quant-evening
+.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score verify-problems quant-lint quant-report quant-evening alpha-lab
 
 # uv trên một số máy Windows/proxy cần kho chứng chỉ hệ thống để tải gói.
 export UV_SYSTEM_CERTS ?= 1
@@ -36,6 +36,7 @@ lint:  ## ruff + kiểm tra bài học, lộ trình và bài xác suất
 	$(PY) -m crawler.lessons
 	$(PY) -m crawler.quant
 	$(PY) -m crawler.quant_problems
+	$(PY) -m crawler.alphas
 
 fmt:  ## Tự sửa format
 	uv run ruff check . --fix
@@ -68,9 +69,13 @@ verify-problems:  ## Chạy mô phỏng Monte Carlo của mọi bài xác suất
 quant-lint:  ## Kiểm tra quant/plan.yaml và front-matter các bài xác suất (không chạy mô phỏng)
 	$(PY) -m crawler.quant
 	$(PY) -m crawler.quant_problems
+	$(PY) -m crawler.alphas
 
 quant-report:  ## Số liệu Quant của tuần từ file export trong private/ (chỉ in số lượng)
 	$(PY) -m crawler.quant_report $(ARGS)
 
 quant-evening:  ## In tin Telegram "Quant tối nay" ra màn hình (không gửi)
 	$(PY) -m crawler.notify.quant_evening --print
+
+alpha-lab:  ## Lint thư viện alpha và so dấu vân tay trên dữ liệu giả; ARGS=--write để cập nhật _fingerprints.json
+	$(PY) -m crawler.alphas $(ARGS)

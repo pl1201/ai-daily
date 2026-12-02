@@ -1,0 +1,250 @@
+/* =====================================================================================================
+   Giao diện học thuật (ADR-0007). Nạp SAU global.css và quant.css nên ghi đè cùng độ ưu tiên.
+   Ý tưởng: trang như một bài báo: chữ có chân, nền giấy, đường kẻ mảnh thay cho thẻ nổi, tiêu đề đánh số,
+   khối "Tóm tắt", bảng kiểu booktabs, công thức đánh số, danh mục tài liệu tham khảo.
+   Chữ có chân (Source Serif 4) được tự host, có bộ ký tự tiếng Việt; không tải gì từ bên thứ ba.
+   ===================================================================================================== */
+
+:root {
+  --serif: "Source Serif 4 Variable", "Source Serif 4", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --bg: #fbfaf6;
+  --surface: #f4f1e8;
+  --text: #1b1a17;
+  --muted: #5a554b;
+  --border: #d8d2c2;
+  --rule: #1b1a17;
+  --accent: #1d3d6f;
+  --accent-soft: #e6ecf6;
+  --ok: #1d6b3b;
+  --bad: #a3261f;
+  --warn-bg: #f5eccb;
+  --draft-fg: #6e4600;
+  --radius: 3px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16171b;
+    --surface: #1e2025;
+    --text: #e9e5db;
+    --muted: #b1ada1;
+    --border: #3a3b42;
+    --rule: #e9e5db;
+    --accent: #92b6ee;
+    --accent-soft: #232b3b;
+    --ok: #6fd08c;
+    --bad: #ff8f86;
+    --warn-bg: #3a3317;
+    --draft-fg: #f2c660;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #16171b;
+  --surface: #1e2025;
+  --text: #e9e5db;
+  --muted: #b1ada1;
+  --border: #3a3b42;
+  --rule: #e9e5db;
+  --accent: #92b6ee;
+  --accent-soft: #232b3b;
+  --ok: #6fd08c;
+  --bad: #ff8f86;
+  --warn-bg: #3a3317;
+  --draft-fg: #f2c660;
+  color-scheme: dark;
+}
+
+/* ---------- nền, chữ ---------- */
+body {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.72;
+  font-optical-sizing: auto;
+  hyphens: manual;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 640px) { body { font-size: 18px; } }
+main, .site-header, .site-footer { max-width: 46rem; }
+::selection { background: var(--accent-soft); }
+
+h1, h2, h3, .brand { font-family: var(--serif); font-weight: 600; letter-spacing: -0.012em; }
+h1 { font-size: clamp(1.85rem, 4.6vw, 2.35rem); line-height: 1.14; margin: 26px 0 6px; font-weight: 650; }
+h2 { font-size: 1.4rem; line-height: 1.25; margin: 38px 0 10px; }
+h3, .card h2, .card h3 { font-size: 1.12rem; line-height: 1.32; font-weight: 600; }
+.page-head { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.sub { font-style: italic; }
+.muted { color: var(--muted); }
+a { text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px;
+}
+
+/* chrome giao diện (không phải nội dung đọc) dùng chữ không chân cho gọn */
+nav, .meta, .eyebrow, .badge, .draft, .reviewed, .pill, .kind, .chip, button, .file-btn, .jump, .q-links, .footer-links,
+.crumbs, .streak, label, .timer, input, select, textarea, kbd, th, .caption, .tags, .grades, .opt, .site-footer {
+  font-family: var(--sans);
+}
+.eyebrow { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- đầu trang kiểu tạp chí ---------- */
+.site-header { border-bottom: 3px double var(--rule); padding-block: 12px 4px; gap: 2px; }
+.site-header .top { align-items: baseline; }
+.brand { font-size: 1.4rem; font-style: italic; font-weight: 650; }
+.site-header nav { gap: 0; margin-inline: -4px; }
+.site-header nav a {
+  border-radius: 0; border: 0; border-bottom: 3px solid transparent; background: none !important;
+  padding: 6px 11px 4px; min-height: 44px; font-size: 0.9rem; font-weight: 500; color: var(--muted);
+}
+.site-header nav a:hover { color: var(--text); }
+.site-header nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 650; }
+.streak { font-size: 0.82rem; }
+@media (max-width: 480px) { .site-header nav a { padding: 6px 8px 4px; font-size: 0.86rem; } }
+
+/* ---------- khối nội dung: đường kẻ thay cho thẻ nổi ---------- */
+.card {
+  background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0;
+  padding: 16px 0 14px; margin: 0;
+}
+.card:first-child { border-top: 0; }
+.card.is-saved { border-left: 3px solid var(--accent); padding-left: 12px; }
+.card.is-current { outline: 2px solid var(--accent); outline-offset: 4px; }
+.card h3 a, .card h2 a { color: var(--text); text-decoration-color: var(--border); }
+.card h3 a:hover, .card h2 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.summary, .why { font-size: 0.97rem; }
+.meta { font-size: 0.8rem; gap: 2px 12px; margin-bottom: 4px; }
+.badge { font-weight: 650; color: var(--accent); }
+.tags li { border-radius: 2px; font-size: 0.72rem; }
+
+/* các ô tổng quan (bảng điều khiển, thi thử, ôn tập) vẫn có khung mảnh để dễ quét */
+.q-grid .card, .review-card, .lesson-card, .card.boxed, .sim.card, #grade-card, .headline, .j-entry, .mock-q, #due-card, .facts div {
+  border: 1px solid var(--border); background: var(--surface); padding: 14px 16px; margin-bottom: 12px; border-radius: var(--radius);
+}
+.lesson-card { border-top: 3px solid var(--accent); }
+.headline { border: 1px solid var(--border); }
+.notice { border-radius: 0; border-left: 4px solid var(--draft-fg); background: var(--warn-bg); padding: 10px 14px; font-size: 0.95rem; }
+.q-warn { border-radius: 0; border-left: 4px solid var(--draft-fg); }
+
+/* ---------- nút, chip, ô nhập ---------- */
+button, .file-btn { border-radius: var(--radius); font-weight: 600; font-size: 0.93rem; letter-spacing: 0.01em; padding: 8px 18px; }
+button.secondary, .grades button, .file-btn { background: transparent; color: var(--accent); }
+.chip, .jump a, .q-links a { border-radius: var(--radius); background: transparent; }
+.jump a, .q-links a { border-color: var(--border); font-size: 0.9rem; }
+.jump a:hover, .q-links a:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); }
+.draft { border-radius: 2px; border: 1px solid currentColor; background: transparent; font-size: 0.72rem; padding: 0 7px; letter-spacing: 0.02em; }
+.pill { border-radius: 2px; }
+kbd { border-radius: 2px; }
+dialog { border-radius: var(--radius); }
+.mock-q input[type="text"], .j-form input, .j-form textarea, .j-form select { border-radius: var(--radius); font-size: 0.95rem; }
+.opt { font-family: var(--serif); }
+
+/* ---------- bảng kiểu booktabs, chú thích ---------- */
+table { font-size: 0.93rem; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); margin: 6px 0 4px; }
+th { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; border-bottom: 1px solid var(--rule); color: var(--text); }
+td { border-bottom: 1px solid var(--border); }
+tbody tr:last-child td { border-bottom: 0; }
+.caption { font-size: 0.84rem; color: var(--muted); margin: 4px 0 22px; line-height: 1.45; }
+.caption b { color: var(--text); font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+
+/* ---------- bài đọc: tóm tắt, tiêu đề đánh số, tài liệu tham khảo ---------- */
+.lesson > h1, .problem-head h1 { margin-top: 10px; }
+.crumbs { font-size: 0.8rem; margin-top: 18px; }
+.byline { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin: 2px 0 14px; }
+.keywords { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin: 10px 0 0; }
+.keywords b { color: var(--text); }
+
+.prose { counter-reset: sec fig eq tab; }
+.prose p, .prose li { max-width: 41rem; }
+.prose h2 { border-top: 0; padding-top: 0; margin-top: 34px; font-size: 1.32rem; }
+.prose h2::before { counter-increment: sec; content: counter(sec) ".\2002"; color: var(--accent); font-feature-settings: "tnum"; }
+.prose > h2:first-of-type::before, .abstract h2::before { content: none; counter-increment: none; }
+.prose h3 { font-size: 1.05rem; font-style: italic; font-weight: 600; margin-top: 22px; }
+.prose blockquote { border-left: 3px solid var(--accent); color: var(--muted); font-style: italic; }
+.prose pre { border-radius: var(--radius); border: 1px solid var(--border); border-left: 3px solid var(--accent); font-family: var(--mono); font-size: 0.8rem; }
+.prose :not(pre) > code, code { font-family: var(--mono); border-radius: 2px; font-size: 0.86em; background: var(--surface); }
+.prose table { display: table; }
+@media (max-width: 640px) { .prose table { display: block; overflow-x: auto; } }
+.prose hr { border: 0; border-top: 1px solid var(--border); margin: 28px 0; }
+
+/* khối "Tóm tắt" do rehype-lesson-structure bọc quanh mục đầu tiên của bài học */
+.abstract {
+  margin: 18px 0 8px; padding: 12px 18px 6px; border-block: 1px solid var(--rule);
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) left / 4px 100% no-repeat; padding-left: 22px;
+  font-size: 0.96rem;
+}
+.abstract h2 {
+  font-family: var(--sans); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
+  margin: 0 0 4px; color: var(--accent);
+}
+.abstract h2::after { content: ""; }
+.abstract p, .abstract li { max-width: none; }
+
+.reading { counter-reset: ref; margin-top: 38px; border-top: 1px solid var(--border); }
+.reading h2 { margin-bottom: 4px; }
+.reading ul { counter-reset: ref; }
+.reading li { counter-increment: ref; padding-left: 2.4rem; text-indent: -2.4rem; margin: 12px 0; }
+.reading li::before { content: "[" counter(ref) "]"; display: inline-block; width: 2.4rem; text-indent: 0; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); font-feature-settings: "tnum"; }
+.reading .note { text-indent: 0; padding-left: 0; font-size: 0.88rem; }
+.kind { border-radius: 2px; }
+
+.quiz { border-top: 1px solid var(--rule); margin-top: 38px; }
+.quiz .q { border-radius: var(--radius); background: var(--surface); }
+.quiz .qtext { font-weight: 600; }
+.next { font-style: italic; }
+
+/* công thức/biểu thức đánh số và hình, bảng có chú thích */
+figure { margin: 18px 0; }
+figure.equation { counter-increment: eq; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 10px; }
+figure.equation pre { margin: 0; overflow-x: auto; padding: 10px 14px; background: var(--surface); border: 0; border-left: 3px solid var(--accent); border-radius: 0; font-family: var(--mono); font-size: 0.88rem; white-space: pre-wrap; word-break: break-word; }
+figure.equation figcaption::before { content: "(" counter(eq) ")"; font-family: var(--serif); }
+figure.equation figcaption { font-size: 0.95rem; color: var(--muted); }
+figure.figure img, figure.figure svg { max-width: 100%; height: auto; }
+figure.figure > figcaption { font-family: var(--sans); font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+
+/* ---------- Quant: bảng điều khiển, thanh tiến độ, đồng hồ ---------- */
+.q-big { font-family: var(--serif); font-weight: 650; }
+progress { height: 8px; border-radius: 0; accent-color: var(--accent); }
+.q-links a { font-family: var(--sans); }
+.timer { border-bottom: 1px solid var(--rule); }
+.timer .clock { font-family: var(--mono); font-size: 1.15rem; }
+.mark { border-radius: 2px; font-family: var(--sans); }
+.chart .bar { fill: var(--accent); }
+.chart text { font-family: var(--sans); }
+.problem-list li { border-bottom: 1px solid var(--border); }
+
+/* thư viện alpha */
+.fam { font-family: var(--sans); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.num-bar { display: inline-block; height: 8px; background: var(--accent); vertical-align: middle; margin-right: 6px; min-width: 1px; }
+.num-bar.neg { background: var(--bad); }
+.heat td { text-align: center; font-family: var(--sans); font-size: 0.7rem; padding: 4px 2px; min-width: 2.2rem; }
+.heat th { font-size: 0.68rem; padding: 4px 2px; }
+.expr { font-family: var(--mono); font-size: 0.82rem; word-break: break-word; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+
+/* ---------- chân trang ---------- */
+.site-footer { border-top: 3px double var(--rule); font-size: 0.82rem; }
+.footer-links a { font-weight: 500; }
+
+/* ---------- in ra giấy hoặc PDF: chỉ còn nội dung ---------- */
+@media print {
+  :root, :root[data-theme="dark"] { --bg: #fff; --surface: #fff; --text: #000; --muted: #333; --border: #999; --rule: #000; --accent: #000; --accent-soft: #fff; }
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.5; }
+  .site-header nav, .skip, .streak, #offline-banner, .quiz-actions, .item-actions, .kbd-hint, .q-links, .timer button, button, .file-btn, .jump { display: none !important; }
+  main, .site-header, .site-footer { max-width: none; padding-inline: 0; }
+  a { color: #000; text-decoration: none; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+  .card, .abstract, .quiz .q { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}
+
+/* chỉnh nhỏ sau khi xem thử */
+.site-header nav a[aria-current="page"] { border: 0; border-bottom: 3px solid var(--accent); }
+pre code, figure.equation code { border: 0; background: transparent; padding: 0; font-size: inherit; }
+.crumbs [aria-hidden="true"] { margin: 0 0.35em; }
+.heat td { color: var(--text); }

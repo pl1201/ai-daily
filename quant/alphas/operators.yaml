@@ -1,0 +1,28 @@
+# Toán tử của thư viện alpha. Định nghĩa do dự án tự viết (crawler/alpha_ops.py); KHÔNG phải định nghĩa của BRAIN.
+# Cú pháp và ngữ nghĩa trong BRAIN có thể khác: bạn tự đối chiếu rồi ghi vào "Ghi chú BRAIN" (lưu trong trình duyệt).
+operators:
+  - {name: rank, signature: "rank(x)", meaning: "Xếp hạng cắt ngang mỗi ngày giữa các mã, chuẩn hóa về [0, 1]: mã thấp nhất 0, cao nhất 1. Loại bỏ độ lớn, chỉ giữ thứ tự, nên bền với giá trị ngoại lai.", example: "rank(close) = 1 cho mã có giá đóng cửa cao nhất hôm nay"}
+  - {name: delay, signature: "delay(x, d)", meaning: "Giá trị của x cách đây d ngày (d nguyên dương). Không bao giờ nhìn dữ liệu tương lai.", example: "delay(close, 1) = giá đóng cửa hôm qua"}
+  - {name: delta, signature: "delta(x, d)", meaning: "Hôm nay trừ đi d ngày trước: x - delay(x, d).", example: "delta(close, 5) = chênh lệch giá so với 5 ngày trước"}
+  - {name: ts_sum, signature: "ts_sum(x, d)", meaning: "Tổng của x trong d ngày gần nhất (kể cả hôm nay), theo từng mã.", example: "ts_sum(returns, 5)"}
+  - {name: ts_mean, signature: "ts_mean(x, d)", meaning: "Trung bình của x trong d ngày gần nhất, theo từng mã.", example: "ts_mean(volume, 20) = khối lượng trung bình 20 ngày"}
+  - {name: stddev, signature: "stddev(x, d)", meaning: "Độ lệch chuẩn mẫu (chia d-1) của x trong d ngày gần nhất; d >= 2.", example: "stddev(returns, 60) = biến động 60 ngày"}
+  - {name: ts_max, signature: "ts_max(x, d)", meaning: "Giá trị lớn nhất của x trong d ngày gần nhất, theo từng mã.", example: "ts_max(close, 252) = đỉnh 52 tuần"}
+  - {name: ts_min, signature: "ts_min(x, d)", meaning: "Giá trị nhỏ nhất của x trong d ngày gần nhất, theo từng mã.", example: "ts_min(low, 20)"}
+  - {name: ts_rank, signature: "ts_rank(x, d)", meaning: "Vị trí của giá trị hôm nay trong d ngày gần nhất của chính mã đó, chuẩn hóa về [0, 1] (khác rank: so với quá khứ của chính nó, không so với mã khác).", example: "ts_rank(close, 10)"}
+  - {name: correlation, signature: "correlation(x, y, d)", meaning: "Hệ số tương quan Pearson của x và y trong d ngày gần nhất, theo từng mã; d >= 3.", example: "correlation(close, volume, 10)"}
+  - {name: decay_linear, signature: "decay_linear(x, d)", meaning: "Trung bình trượt d ngày với trọng số giảm tuyến tính d, d-1, ..., 1 (hôm nay nặng nhất), chuẩn hóa tổng bằng 1. Làm mượt tín hiệu để giảm turnover.", example: "decay_linear(-rank(returns), 5)"}
+  - {name: scale, signature: "scale(x)", meaning: "Chia để tổng |x| mỗi ngày bằng 1 (chuẩn hóa độ lớn danh mục).", example: "scale(rank(close))"}
+  - {name: where, signature: "where(cond, a, b)", meaning: "Chọn a khi điều kiện đúng, ngược lại chọn b (từng phần tử).", example: "where(volume > ts_mean(volume, 20), a, b)"}
+  - {name: sign, signature: "sign(x)", meaning: "Dấu của x: -1, 0 hoặc +1.", example: "sign(returns)"}
+  - {name: abs, signature: "abs(x)", meaning: "Giá trị tuyệt đối.", example: "abs(returns)"}
+  - {name: log, signature: "log(x)", meaning: "Logarit tự nhiên (x <= 0 cho NaN).", example: "log(volume)"}
+  - {name: industry_neutralize, signature: "industry_neutralize(x)", meaning: "Trừ trung bình của nhóm ngành mỗi ngày (cắt ngang): mỗi mã chỉ còn phần lệch so với ngành của nó, loại phơi nhiễm ngành.", example: "industry_neutralize(rank(returns))"}
+inputs:
+  - {name: open, meaning: "Giá mở cửa"}
+  - {name: high, meaning: "Giá cao nhất trong ngày"}
+  - {name: low, meaning: "Giá thấp nhất trong ngày"}
+  - {name: close, meaning: "Giá đóng cửa"}
+  - {name: volume, meaning: "Khối lượng giao dịch trong ngày"}
+  - {name: vwap, meaning: "Giá trung bình theo khối lượng (trong dữ liệu giả: xấp xỉ bằng trung bình của open, high, low, close)"}
+  - {name: returns, meaning: "Lợi nhuận đóng cửa-đóng cửa trong ngày: close / delay(close, 1) - 1"}

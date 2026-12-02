@@ -13,6 +13,8 @@
 6. [Thi thử](#6-thi-thử)
 7. [Nhật ký alpha](#7-nhật-ký-alpha)
 8. [Bài học quant, tin quant, thông báo, báo cáo tuần](#8-bài-học-quant-tin-quant-thông-báo-báo-cáo-tuần)
+   - [Thư viện alpha](#thư-viện-alpha-adr-0007)
+   - [Giao diện học thuật](#giao-diện-học-thuật-adr-0007)
 9. [Bản quyền](#9-bản-quyền)
 10. [Trạng thái và điều chưa kiểm chứng](#10-trạng-thái-và-điều-chưa-kiểm-chứng)
 11. [Để sau](#11-để-sau)
@@ -26,7 +28,8 @@ Một khu riêng ở `/quant` cho lộ trình 6 tháng (23/11/2026 - 23/5/2027),
 | `/quant` | việc tối nay theo tuần mẫu, giai đoạn hiện tại, đếm ngược tới mốc gần nhất, tiến độ so với mốc, bài đến hạn ôn, checklist tháng, tin quant mới, sao lưu |
 | `/quant/problem` và `/quant/problem/<slug>` | kho 60 bài và bài của ngày: đề, đồng hồ, gợi ý, lời giải, "xem mô phỏng", tự chấm |
 | `/quant/mock` | thi thử 45 phút, 10 câu, chấm tự động theo đáp án nhập, lịch sử và biểu đồ điểm theo tuần |
-| `/quant/journal` | nhật ký alpha, quy tắc 3 biến thể, thống kê, luyện trình bày 2 phút, export JSON/CSV, import |
+| `/quant/alpha` và `/quant/alpha/<slug>` | **thư viện alpha** (12 alpha): ý tưởng kinh tế, giải nghĩa biểu thức, dấu vân tay trên dữ liệu giả, biến thể gợi ý, ô Ghi chú BRAIN của bạn |
+| `/quant/journal` | nhật ký alpha, quy tắc 3 biến thể, thống kê, luyện trình bày 2 phút, export JSON/CSV, import (nhận điền sẵn từ thư viện alpha) |
 | `/tracks`, `/lesson/quant-...` | 5 track bài học quant (mỗi track 1 bài), không vào bài học hằng ngày |
 | Hôm nay → mục **Quant** | tin quant: arXiv q-fin, repo GitHub, blog (tối đa 5 mục mỗi nguồn) |
 
@@ -134,6 +137,19 @@ Form nhập tay sau mỗi buổi BRAIN: ý tưởng kinh tế (**bắt buộc đ
 - **Báo cáo tuần:** `/weekly-report` gọi `make quant-report` (đọc file export mới nhất trong `private/`): số bài làm trong tuần, điểm thi thử, số alpha đã ghi/đã qua; chỉ in số lượng, không in nội dung alpha.
 - **PWA:** bài xác suất của ngày được đăng ký để lưu offline.
 
+### Thư viện alpha (ADR-0007)
+
+12 alpha thuộc 6 họ (đảo chiều, động lượng, biến động, khe hở và trong ngày, khối lượng, thanh khoản), mỗi alpha một file `quant/alphas/<slug>.md`: front-matter (biểu thức, chân trời, tối đa 3 biến thể gợi ý, tài liệu tham khảo) và 3 mục **Ý tưởng kinh tế**, **Giải nghĩa biểu thức**, **Khi nào hỏng**.
+
+- **Nguồn:** alpha do dự án **tự viết** từ ý tưởng phổ biến. **Không chép 101 công thức của bài *101 Formulaic Alphas*** (arXiv:1601.00991): Phụ lục B của bài ghi WorldQuant giữ bản quyền các công thức. Bài đó chỉ được dẫn link. Không đọc, không scrape BRAIN; toán tử do dự án tự định nghĩa (`crawler/alpha_ops.py`, giải thích ở `quant/alphas/operators.yaml`), cú pháp BRAIN có thể khác nên mỗi trang có ô **Ghi chú BRAIN** để bạn tự đối chiếu (localStorage, nằm trong file export, không lên repo).
+- **Biểu thức chạy thật:** `crawler/alpha_lab.py` duyệt cây cú pháp (chỉ cho phép số, đầu vào, toán tử đã đăng ký, `+ - * / **` và so sánh; không gọi hàm lạ, không truy cập thuộc tính) rồi tính trên dữ liệu giả. Có test: biểu thức nguy hiểm bị từ chối, không rò rỉ dữ liệu tương lai (đổi dữ liệu sau ngày t không đổi alpha tại t), mọi toán tử đều có giải thích.
+- **Dấu vân tay** (`make alpha-lab`, `ARGS=--write` để ghi `quant/alphas/_fingerprints.json`; CI chạy lại và so): trên hai bảng **giả** (1000 ngày × 200 mã): một bước đi ngẫu nhiên thuần (Sharpe ở đây là nhiễu) và một bảng cài sẵn hiệu ứng đảo chiều (họ Đảo chiều thắng, họ Động lượng thua). Đo turnover, Sharpe năm hóa gộp (trễ 1 ngày), IC và ma trận tương quan giữa các alpha. Chỉ minh họa cơ chế, không phải kết quả đầu tư.
+- **Quy tắc 3 biến thể** áp dụng ngay trong lint; mọi alpha `draft`.
+
+### Giao diện học thuật (ADR-0007)
+
+Toàn site đổi diện mạo bằng token CSS ở `site/src/styles/academic.css` (nạp cuối): chữ có chân Source Serif 4 tự host (có bộ ký tự tiếng Việt, không gọi bên thứ ba), nền giấy, đầu trang kiểu tạp chí (đường kẻ đôi, điều hướng gạch chân), đường kẻ mảnh thay cho thẻ nổi, bảng kiểu booktabs có chú thích "Bảng n.", khối **Tóm tắt** ở đầu bài học và alpha (plugin `rehype-lesson-structure.mjs`), tiêu đề mục tự đánh số, biểu thức đánh số (n), danh mục **Tài liệu tham khảo** đánh số [n] (trước đây là "Đọc thêm"), từ khóa, chế độ tối, và định dạng in/PDF chỉ giữ nội dung (link hiện URL). Không đổi URL hay dữ liệu.
+
 ## 9. Bản quyền
 
 - Đề phải **viết mới**: đặt tham số và bối cảnh riêng, không dùng lại câu chữ của nguồn nào. Các khái niệm kinh điển (Bayes, người chơi phá sản, order statistics, Pólya...) là kiến thức chung, nhưng câu hỏi, số liệu và lời giải là của dự án.
@@ -163,4 +179,5 @@ Form nhập tay sau mỗi buổi BRAIN: ý tưởng kinh tế (**bắt buộc đ
 - Tin Telegram không có tiến độ cá nhân (Actions không thấy localStorage).
 - Chưa có bài `reviewed` nào; chưa có `similar_to` nào.
 - Chưa có thêm bài học quant ngoài 1 bài mỗi track.
+- Thư viện alpha chỉ có 12 alpha giá-khối lượng trên dữ liệu giả; chưa có alpha cơ bản (fundamental) hay dữ liệu thị trường thật (dự án không có nguồn dữ liệu giá miễn phí đã kiểm chứng cho việc này).
 - Đồng bộ dữ liệu giữa các thiết bị: chỉ qua export/import thủ công (không backend, theo ADR-0001).

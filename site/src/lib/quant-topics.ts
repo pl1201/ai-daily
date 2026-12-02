@@ -10,6 +10,15 @@ export const TOPIC_LABEL: Record<string, string> = {
   statistics: "Thống kê",
 };
 
+export const FAMILY_LABEL: Record<string, string> = {
+  reversal: "Đảo chiều",
+  momentum: "Động lượng",
+  volatility: "Biến động",
+  "gap-intraday": "Khe hở và trong ngày",
+  volume: "Khối lượng",
+  liquidity: "Thanh khoản",
+};
+
 export const WEEKDAY_LABEL: Record<string, string> = {
   mon: "Thứ Hai",
   tue: "Thứ Ba",

@@ -39,7 +39,7 @@ test.describe("Hôm nay", () => {
 });
 
 test.describe("Học: bài, quiz, ôn tập, streak", () => {
-  test("bài học có đủ 7 mục, Đọc thêm sắp paper mới nhất trước, sơ đồ vẽ được", async ({ page }) => {
+  test("bài học có đủ 7 mục, Tài liệu tham khảo sắp paper mới nhất trước, sơ đồ vẽ được", async ({ page }) => {
     await page.goto(LESSON);
     const headings = await page.locator(".prose h2").allTextContents();
     expect(headings).toEqual([

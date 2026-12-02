@@ -13,7 +13,7 @@ Cho mỗi bài được giao:
 3. Kiểm tra code: đọc kỹ; chạy nếu chạy được (CPU) và so kết quả in trong bài.
 4. Kiểm tra quiz: đáp án đúng duy nhất, đáp án nhiễu không vô lý, phần giải thích khớp bài.
 5. Kiểm tra theo template: đủ 7 mục, không quá cơ bản, sát ứng dụng, nêu đánh đổi, có lỗi hay gặp thật sự.
-6. Kiểm tra "Đọc thêm": tài liệu chính thức trước, paper mới nhất trước; có paper mới hơn đáng thêm không (dùng `uv run python -m crawler.arxiv_search`).
+6. Kiểm tra "Tài liệu tham khảo": tài liệu chính thức trước, paper mới nhất trước; có paper mới hơn đáng thêm không (dùng `uv run python -m crawler.arxiv_search`).
 
 Báo cáo theo mẫu, mức nghiêm trọng giảm dần:
 - **SAI** (khẳng định sai so với nguồn)

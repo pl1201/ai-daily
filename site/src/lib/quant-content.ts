@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { getCollection, type CollectionEntry } from "astro:content";
+import { parse } from "yaml";
 import type { ProblemMeta } from "./quant-mock.ts";
 
 export type Problem = CollectionEntry<"problems">;
@@ -42,4 +43,51 @@ export function simInfo(slug: string): { source: string | null; result: SimResul
     }
   }
   return { source: existsSync(file) ? readFileSync(file, "utf-8") : null, result };
+}
+
+// ---- Thư viện alpha ----
+export type Alpha = CollectionEntry<"alphas">;
+const alphaDir = resolve(process.env.QUANT_ALPHAS ?? "../quant/alphas");
+
+export async function getAlphas(): Promise<Alpha[]> {
+  return (await getCollection("alphas")).sort((a, b) => a.data.family.localeCompare(b.data.family) || a.id.localeCompare(b.id));
+}
+
+export interface Stats {
+  sharpe: number;
+  turnover: number;
+  ic: number;
+}
+export interface Fingerprints {
+  seed: number;
+  shape: [number, number];
+  alphas: Record<string, { null: Stats; planted: Stats }>;
+  correlation: Record<string, Record<string, number>>;
+}
+export function loadFingerprints(): Fingerprints | null {
+  const file = resolve(alphaDir, "_fingerprints.json");
+  return existsSync(file) ? (JSON.parse(readFileSync(file, "utf-8")) as Fingerprints) : null;
+}
+
+export interface OperatorDoc {
+  name: string;
+  signature: string;
+  meaning: string;
+  example?: string;
+}
+export function loadOperators(): { operators: OperatorDoc[]; inputs: { name: string; meaning: string }[] } {
+  return parse(readFileSync(resolve(alphaDir, "operators.yaml"), "utf-8"));
+}
+
+/** Toán tử xuất hiện trong biểu thức, theo thứ tự lần đầu gặp. */
+export function operatorsIn(expression: string, known: Set<string>): string[] {
+  const out: string[] = [];
+  for (const m of expression.matchAll(/([a-z_]+)\s*\(/g)) if (known.has(m[1]) && !out.includes(m[1])) out.push(m[1]);
+  return out;
+}
+
+export function inputsIn(expression: string, known: Set<string>): string[] {
+  const out: string[] = [];
+  for (const m of expression.matchAll(/[a-z_]+/g)) if (known.has(m[0]) && !out.includes(m[0])) out.push(m[0]);
+  return out;
 }

@@ -6,7 +6,7 @@ const PORT = 4321;
 
 export default defineConfig({
   testDir: "./e2e",
-  timeout: 30_000,
+  timeout: 45_000, // có test duyệt 11 trang; máy chậm vẫn đủ thời gian
   expect: { timeout: 7_000 },
   fullyParallel: false, // dùng chung một máy chủ; trạng thái nằm trong từng context nên song song vẫn an toàn, nhưng giữ đơn giản
   retries: process.env.CI ? 1 : 0,

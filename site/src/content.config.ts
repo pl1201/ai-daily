@@ -78,4 +78,22 @@ const problems = defineCollection({
   }),
 });
 
-export const collections = { lessons, glossary, problems };
+// Thư viện alpha (quant/alphas/, ADR-0007). Quy tắc đầy đủ do crawler/alphas.py kiểm (make alpha-lab).
+export const FAMILIES = ["reversal", "momentum", "volatility", "gap-intraday", "volume", "liquidity"] as const;
+
+const alphas = defineCollection({
+  loader: glob({ pattern: "[!_]*.md", base: "../quant/alphas" }),
+  schema: z.object({
+    title: z.string(),
+    family: z.enum(FAMILIES),
+    expression: z.string(),
+    horizon: z.string(),
+    data_category: z.string(),
+    status: z.enum(["draft", "reviewed"]),
+    last_verified: z.string().nullable().optional(),
+    variants: z.array(z.object({ expression: z.string(), note: z.string() })).max(3),
+    references: z.array(z.object({ title: z.string(), note: z.string(), url: z.string().url().optional() })),
+  }),
+});
+
+export const collections = { lessons, glossary, problems, alphas };

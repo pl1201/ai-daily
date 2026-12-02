@@ -7,6 +7,7 @@ import { weekStart } from "./quant-plan.ts";
 export const QUANT_KEY = "ai-daily:quant:v1";
 export const QUANT_VERSION = 1;
 export const MAX_VARIANTS = 3;
+export const MAX_NOTE = 5000;
 
 export interface Attempt {
   date: string;
@@ -46,6 +47,7 @@ export interface QuantState {
   journal: AlphaEntry[];
   checklist: Record<string, boolean>; // "<YYYY-MM>|<nội dung mục>" -> đã tick
   last_export: string | null; // ISO
+  alpha_notes: Record<string, string>; // ghi chú BRAIN riêng của bạn cho từng alpha trong thư viện (slug -> văn bản)
 }
 
 export const emptyQuantState = (): QuantState => ({
@@ -56,6 +58,7 @@ export const emptyQuantState = (): QuantState => ({
   journal: [],
   checklist: {},
   last_export: null,
+  alpha_notes: {},
 });
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -124,6 +127,8 @@ export function normalizeQuant(raw: unknown): QuantState {
     }));
   const checklist: Record<string, boolean> = {};
   for (const [k, v] of Object.entries(obj(r.checklist))) if (v === true) checklist[k] = true;
+  const alpha_notes: Record<string, string> = {};
+  for (const [k, v] of Object.entries(obj(r.alpha_notes))) if (typeof v === "string" && v.trim() !== "") alpha_notes[k] = v.slice(0, MAX_NOTE);
   return {
     version: QUANT_VERSION,
     problems,
@@ -132,6 +137,7 @@ export function normalizeQuant(raw: unknown): QuantState {
     journal,
     checklist,
     last_export: typeof r.last_export === "string" ? r.last_export : null,
+    alpha_notes,
   };
 }
 
@@ -351,3 +357,11 @@ export function tick(state: QuantState, month: string, text: string, on: boolean
   return { ...state, checklist };
 }
 export const isTicked = (state: QuantState, month: string, text: string) => state.checklist[`${month}|${text}`] === true;
+
+// ---- Ghi chú BRAIN cho từng alpha của thư viện (riêng tư, nằm trong file export) ----
+export function setAlphaNote(state: QuantState, slug: string, text: string): QuantState {
+  const alpha_notes = { ...state.alpha_notes };
+  if (text.trim() === "") delete alpha_notes[slug];
+  else alpha_notes[slug] = text.slice(0, MAX_NOTE);
+  return { ...state, alpha_notes };
+}

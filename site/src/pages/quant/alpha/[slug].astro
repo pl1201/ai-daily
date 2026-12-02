@@ -1,0 +1,178 @@
+---
+import { render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import { baseUrl } from "../../../lib/content";
+import { getAlphas, inputsIn, loadFingerprints, loadOperators, operatorsIn, type Alpha } from "../../../lib/quant-content";
+import { FAMILY_LABEL } from "../../../lib/quant-topics";
+
+export const getStaticPaths = (async () => {
+  const all = await getAlphas();
+  return all.map((alpha, i) => ({ params: { slug: alpha.id }, props: { alpha, prev: all[i - 1]?.id ?? null, next: all[i + 1]?.id ?? null } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  alpha: Alpha;
+  prev: string | null;
+  next: string | null;
+}
+const { alpha, prev, next } = Astro.props;
+const d = alpha.data;
+const { Content } = await render(alpha);
+const fp = loadFingerprints();
+const mine = fp?.alphas[alpha.id];
+const { operators, inputs } = loadOperators();
+const known = new Set(operators.map((o) => o.name));
+const used = operatorsIn(d.expression, known).map((n) => operators.find((o) => o.name === n)!);
+const usedInputs = inputsIn(d.expression, new Set(inputs.map((i) => i.name))).map((n) => inputs.find((i) => i.name === n)!);
+const all = await getAlphas();
+const similar = fp
+  ? Object.entries(fp.correlation[alpha.id] ?? {})
+      .filter(([k]) => k !== alpha.id)
+      .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+      .slice(0, 3)
+      .map(([k, c]) => ({ slug: k, c, title: all.find((x) => x.id === k)?.data.title ?? k }))
+  : [];
+const fmt = (v: number, n = 2) => (v >= 0 ? "" : "−") + Math.abs(v).toFixed(n);
+const journalHref = `${baseUrl("/quant/journal")}?idea=${encodeURIComponent(d.title)}&expr=${encodeURIComponent(d.expression)}`;
+---
+
+<Base title={d.title} description={`Alpha ${FAMILY_LABEL[d.family]}: ${d.title}`}>
+  <p class="crumbs">
+    <a href={baseUrl("/quant")}>Quant</a> <span aria-hidden="true">›</span>
+    <a href={baseUrl("/quant/alpha")}>Thư viện alpha</a>
+  </p>
+  <article class="lesson alpha" data-slug={alpha.id}>
+    <p class="eyebrow">{FAMILY_LABEL[d.family]}</p>
+    <h1>{d.title}</h1>
+    <p class="meta byline">
+      <span>Chân trời: {d.horizon}</span>
+      <span>Dữ liệu: {d.data_category}</span>
+      <span>Độ trễ 1 ngày</span>
+      {d.status === "draft" ? <span class="draft" title="Chưa được chủ dự án duyệt">Bản nháp</span> : <span class="reviewed">Đã duyệt</span>}
+    </p>
+
+    <figure class="equation" aria-label="Biểu thức của alpha">
+      <pre><code id="expr" set:text={d.expression} /></pre>
+      <figcaption></figcaption>
+    </figure>
+    <p class="muted" style="margin-top:-6px;font-size:.88rem">
+      Biểu thức do dự án tự viết và đã chạy trên dữ liệu giả. Cú pháp BRAIN có thể khác: xem ô <a href="#brain-note">Ghi chú BRAIN</a>.
+    </p>
+
+    <div class="prose"><Content /></div>
+
+    <section aria-labelledby="h-parts">
+      <h2 id="h-parts" class="sec">Toán tử và đầu vào được dùng</h2>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Thành phần</th><th>Ý nghĩa</th></tr></thead>
+          <tbody>
+            {used.map((o) => <tr><td><a href={`${baseUrl("/quant/alpha")}#op-${o.name}`}><code>{o.signature}</code></a></td><td>{o.meaning}</td></tr>)}
+            {usedInputs.map((i) => <tr><td><code>{i.name}</code></td><td>{i.meaning}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="caption"><b>Bảng A.</b> Các thành phần xuất hiện trong biểu thức, lấy từ định nghĩa chung của thư viện.</p>
+    </section>
+
+    {
+      mine && (
+        <section aria-labelledby="h-fp">
+          <h2 id="h-fp" class="sec">Dấu vân tay trên dữ liệu giả</h2>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Bảng dữ liệu</th><th class="num">Sharpe</th><th class="num">Turnover</th><th class="num">IC trung bình</th></tr></thead>
+              <tbody>
+                <tr><td>Ngẫu nhiên thuần (không có tín hiệu)</td><td class="num">{fmt(mine.null.sharpe)}</td><td class="num">{mine.null.turnover.toFixed(2)}</td><td class="num">{fmt(mine.null.ic, 3)}</td></tr>
+                <tr><td>Có hiệu ứng đảo chiều cài sẵn</td><td class="num">{fmt(mine.planted.sharpe)}</td><td class="num">{mine.planted.turnover.toFixed(2)}</td><td class="num">{fmt(mine.planted.ic, 3)}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="caption">
+            <b>Bảng B.</b> {fp!.shape[0]} ngày × {fp!.shape[1]} mã; Sharpe năm hóa, gộp (chưa trừ chi phí), độ trễ 1 ngày. Dòng đầu là nhiễu: nếu nó
+            khác 0 đáng kể thì đó chính là ví dụ về Sharpe đẹp do may rủi. Dòng hai cho thấy alpha có "ăn" được hiệu ứng đảo chiều hay không.
+            IC = tương quan hạng giữa tín hiệu và lợi nhuận ngày kế tiếp. Chỉ minh họa cơ chế, không phải kết quả đầu tư.
+          </p>
+          {
+            similar.length > 0 && (
+              <p>
+                Gần nhất về tín hiệu (tương quan trên dữ liệu ngẫu nhiên):{" "}
+                {similar.map((s, i) => (
+                  <span>{i > 0 && "; "}<a href={baseUrl(`/quant/alpha/${s.slug}`)}>{s.title}</a> ({fmt(s.c)})</span>
+                ))}.
+              </p>
+            )
+          }
+        </section>
+      )
+    }
+
+    {
+      d.variants.length > 0 && (
+        <section aria-labelledby="h-var">
+          <h2 id="h-var" class="sec">Biến thể gợi ý (tối đa 3)</h2>
+          <ol>
+            {d.variants.map((v) => <li><code class="expr">{v.expression}</code><div class="muted">{v.note}</div></li>)}
+          </ol>
+          <p class="muted">
+            Quy tắc nhật ký: mỗi ý tưởng tối đa 3 biến thể. Thử nhiều hơn là chạy theo nhiễu (xem bài <a href={baseUrl("/lesson/quant-statistics/sharpe-va-da-kiem-dinh")}>Sai số chuẩn của Sharpe và đa kiểm định</a>).
+          </p>
+        </section>
+      )
+    }
+
+    <section aria-labelledby="brain-note" class="boxed card">
+      <h2 id="brain-note" class="sec">Ghi chú BRAIN của bạn</h2>
+      <p class="muted">
+        Tự ghi cú pháp tương ứng trong BRAIN, khác biệt về toán tử, kết quả bạn thử. <strong>Lưu riêng trong trình duyệt này</strong>
+        (nằm trong file xuất JSON), không lên repo.
+      </p>
+      <label class="visually-hidden" for="note">Ghi chú BRAIN</label>
+      <textarea id="note" rows="5" style="width:100%" placeholder="Ví dụ: trong BRAIN, delta(close, 5) viết là ts_delta(close, 5)..." maxlength="5000"></textarea>
+      <p role="status" id="note-msg" class="muted" aria-live="polite"></p>
+      <p><a class="q-link-btn" id="to-journal" href={journalHref}>Ghi vào nhật ký alpha</a></p>
+    </section>
+
+    {
+      d.references.length > 0 && (
+        <section class="reading" aria-labelledby="h-ref">
+          <h2 id="h-ref">Tài liệu tham khảo</h2>
+          <ul>
+            {
+              d.references.map((r) => (
+                <li>
+                  {r.url ? <a href={r.url} target="_blank" rel="noopener noreferrer">{r.title}</a> : r.title}
+                  <div class="note muted">{r.note}</div>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      )
+    }
+
+    <nav class="q-links" aria-label="Chuyển alpha">
+      {prev && <a href={baseUrl(`/quant/alpha/${prev}`)}>← Alpha trước</a>}
+      <a href={baseUrl("/quant/alpha")}>Thư viện</a>
+      {next && <a href={baseUrl(`/quant/alpha/${next}`)}>Alpha sau →</a>}
+    </nav>
+  </article>
+</Base>
+
+<script>
+  import { loadQuant, saveQuant, setAlphaNote } from "../../../lib/quant-state.ts";
+
+  const slug = document.querySelector<HTMLElement>("article.alpha")!.dataset.slug!;
+  const box = document.getElementById("note") as HTMLTextAreaElement;
+  const msg = document.getElementById("note-msg")!;
+  box.value = loadQuant().alpha_notes[slug] ?? "";
+  let timer = 0;
+  box.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      const ok = saveQuant(setAlphaNote(loadQuant(), slug, box.value));
+      msg.textContent = ok ? "Đã lưu trong trình duyệt." : "Không lưu được: trình duyệt đang chặn lưu trữ.";
+    }, 400);
+  });
+</script>

@@ -36,7 +36,7 @@ const next = siblings[idx + 1];
       <a href={baseUrl(`/tracks/${d.track}`)}>{TRACK_LABEL[d.track] ?? d.track}</a>
     </p>
     <h1>{d.title}</h1>
-    <p class="meta">
+    <p class="meta byline">
       <span>{d.est_minutes} phút đọc</span>
       <span>{d.level === "advanced" ? "Nâng cao" : "Trung cấp"}</span>
       {
@@ -51,7 +51,7 @@ const next = siblings[idx + 1];
       d.status === "draft" && (
         <p class="notice" role="note">
           Bài này đang ở trạng thái <strong>bản nháp</strong>: nội dung được viết kèm nguồn nhưng chưa được duyệt.
-          Hãy đối chiếu các khẳng định quan trọng với phần "Đọc thêm" trước khi dùng.
+          Hãy đối chiếu các khẳng định quan trọng với phần "Tài liệu tham khảo" trước khi dùng.
         </p>
       )
     }
@@ -68,6 +68,8 @@ const next = siblings[idx + 1];
         </p>
       )
     }
+
+    <p class="keywords"><b>Từ khóa:</b> {d.tags.join(", ")}</p>
 
     <div class="prose"><Content /></div>
 

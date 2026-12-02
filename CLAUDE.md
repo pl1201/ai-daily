@@ -25,6 +25,7 @@ Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
 | `make papers Q="..."` | tìm paper mới nhất theo chủ đề (kèm abstract) |
 | `make agent-eval` / `agent-eval-score` | đánh giá agent trên 20 mục bạn chấm tay |
 | `make verify-problems` / `quant-lint` | mô phỏng Monte Carlo của 60 bài xác suất (`ARGS=--write` ghi `_results.json`) / kiểm plan và front-matter |
+| `make alpha-lab` | lint thư viện alpha và so dấu vân tay trên dữ liệu giả (`ARGS=--write` để cập nhật) |
 | `make quant-report` / `quant-evening` | số liệu Quant của tuần từ `private/` / xem trước tin Telegram 19:27 |
 
 Môi trường: Windows 11, Python 3.12, uv, Node 24, make, gh.
@@ -55,7 +56,7 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 - Không tự bịa. Không chắc thì ghi "chưa rõ", đừng đoán.
 - Template 8 mục ở SPEC mục 9; đọc 8–12 phút; bỏ qua kiến thức quá cơ bản, đi vào ứng dụng và bản chất.
 - Ví dụ code phải chạy được trên CPU hoặc GPU ≤ 8 GB VRAM.
-- "Đọc thêm": tài liệu chính thức trước, rồi paper **mới nhất xếp trước**.
+- "Tài liệu tham khảo": tài liệu chính thức trước, rồi paper **mới nhất xếp trước**.
 - `lesson-writer` luôn để `status: draft`. Chỉ chủ dự án chuyển sang `reviewed`.
 
 ## Những việc KHÔNG được làm
@@ -75,6 +76,7 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 - Dữ liệu cá nhân (tiến độ, điểm thi thử, **nhật ký alpha**) chỉ ở localStorage, **không bao giờ** vào repo (repo public); test dùng dữ liệu giả.
 - Không kết nối, không tự động hóa, không scrape, **không đọc tài liệu WorldQuant BRAIN**; nội dung BRAIN do chủ dự án nhập tay.
 - Mọi bài xác suất có script mô phỏng (hoặc lý do miễn); đề viết mới, không chép sách có bản quyền; luôn `draft`. Kiểm bằng `make verify-problems`; đổi đáp án thì ghi lại `_results.json`.
+- Thư viện alpha (`quant/alphas/`, ADR-0007): alpha tự viết từ ý tưởng phổ biến; **không chép công thức từ bài 101 Formulaic Alphas** (WorldQuant giữ bản quyền) hay từ BRAIN; `make alpha-lab` phải xanh (`ARGS=--write` khi đổi biểu thức). Giao diện học thuật ở `site/src/styles/academic.css`.
 - Bài học quant (`quant-*`) không vào lịch bài học hằng ngày; không đọc, không kiểm link tới worldquant.com (đã chặn trong `verify_sources`).
 
 ## Cách làm việc

@@ -35,7 +35,7 @@ Thân bài có đúng 7 mục `##`, theo thứ tự (lint từ chối nếu sai)
 | 5 | Trong production | Cách dùng thật, đánh đổi, chi phí |
 | 6 | Lỗi hay gặp | Lỗi thật, không phải lời khuyên chung chung |
 | 7 | Câu hỏi phỏng vấn thường gặp | 2-3 câu, có gợi ý trả lời |
-| 8 | Đọc thêm | **Site tự sinh từ `sources`**: tài liệu chính thức trước, rồi paper mới nhất trước |
+| 8 | Tài liệu tham khảo (trước đây "Đọc thêm") | **Site tự sinh từ `sources`**: tài liệu chính thức trước, rồi paper mới nhất trước |
 
 Liên kết nội bộ viết dạng `/glossary/kv-cache` hoặc `/lesson/<track>/<slug>`; site tự thêm tiền tố `base`. Lint kiểm tra link tới thuật ngữ có tồn tại.
 
