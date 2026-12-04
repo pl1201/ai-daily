@@ -27,6 +27,7 @@ Repo: `pl1201/ai-daily` (**public**, xem ADR-0001).
 | `make verify-problems` / `quant-lint` | mô phỏng Monte Carlo của 60 bài xác suất (`ARGS=--write` ghi `_results.json`) / kiểm plan và front-matter |
 | `make health` | kiểm sức khỏe: dữ liệu, ngày lỗi liên tiếp, lần chạy theo lịch, secret (cần `gh`) |
 | `make approve ARGS="lesson:t/n problem:s alpha:s"` | **chỉ chủ dự án chạy**: đổi `draft` thành `reviewed` cho từng mục được liệt kê |
+| `make deepdive-lint` | kiểm gói Đào sâu (`deepdives/`) và chạy lời giải mẫu (ADR-0009) |
 | `make alpha-lab` | lint thư viện alpha và so dấu vân tay trên dữ liệu giả (`ARGS=--write` để cập nhật) |
 | `make quant-report` / `quant-evening` | số liệu Quant của tuần từ `private/` / xem trước tin Telegram 19:27 |
 
@@ -79,6 +80,7 @@ nếu không có lý do (CI chạy Linux, máy chủ dự án chạy Windows →
 - Không kết nối, không tự động hóa, không scrape, **không đọc tài liệu WorldQuant BRAIN**; nội dung BRAIN do chủ dự án nhập tay.
 - Mọi bài xác suất có script mô phỏng (hoặc lý do miễn); đề viết mới, không chép sách có bản quyền; luôn `draft`. Kiểm bằng `make verify-problems`; đổi đáp án thì ghi lại `_results.json`.
 - Thư viện alpha (`quant/alphas/`, ADR-0007): alpha tự viết từ ý tưởng phổ biến; **không chép công thức từ bài 101 Formulaic Alphas** (WorldQuant giữ bản quyền) hay từ BRAIN; `make alpha-lab` phải xanh (`ARGS=--write` khi đổi biểu thức). Giao diện học thuật ở `site/src/styles/academic.css`.
+- Đào sâu (`deepdives/`, ADR-0009): site không gọi API AI; gia sư là prompt sao chép. Paper phải kiểm chứng trước, link mã ghim commit 40 ký tự, lời giải mẫu tự kiểm bằng assert, luôn `draft`.
 - Bài học quant (`quant-*`) không vào lịch bài học hằng ngày; không đọc, không kiểm link tới worldquant.com (đã chặn trong `verify_sources`).
 
 ## Cách làm việc

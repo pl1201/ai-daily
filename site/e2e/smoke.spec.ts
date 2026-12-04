@@ -83,7 +83,7 @@ test.describe("Học: bài, quiz, ôn tập, streak", () => {
   test("thanh điều hướng thấy đủ các mục chính trên điện thoại (cuộn ngang được)", async ({ page }) => {
     await page.goto("");
     const names = await page.locator("header nav a").allTextContents();
-    expect(names).toEqual(["Hôm nay", "Bài học", "Ôn tập", "Quant", "Lộ trình", "Tìm"]);
+    expect(names).toEqual(["Hôm nay", "Bài học", "Ôn tập", "Quant", "Đào sâu", "Lộ trình", "Tìm"]);
   });
 
   test("thiếu câu trả lời thì không chấm", async ({ page }) => {

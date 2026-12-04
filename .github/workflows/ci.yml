@@ -20,6 +20,8 @@ jobs:
       - run: uv run python -m crawler.lessons
       - run: uv run python -m crawler.quant
       - run: uv run python -m crawler.quant_problems
+      - name: Gói Đào sâu - lint và chạy lời giải mẫu
+        run: uv run python -m crawler.deepdives
       - name: Thư viện alpha - lint và dấu vân tay còn mới
         run: uv run python -m crawler.alphas
       - name: Mô phỏng Monte Carlo khớp đáp án và _results.json còn mới

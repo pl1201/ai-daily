@@ -1,0 +1,109 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { baseUrl } from "../../lib/content";
+import { loadRecentPapers, sourceLabel } from "../../lib/data";
+
+const dives = (await getCollection("deepdives")).sort((a, b) => a.data.domain.localeCompare(b.data.domain) || a.id.localeCompare(b.id));
+const papers = loadRecentPapers(7).slice(0, 8);
+const packs = dives.map((d) => ({ slug: d.id, title: d.data.title, domain: d.data.domain, weeks: d.data.weeks }));
+---
+
+<Base title="Đào sâu">
+  <header class="page-head">
+    <h1>Đào sâu</h1>
+    <p class="sub">Học một chủ đề tới mức tự giải thích và tự cài lại được. Mỗi gói 2-3 tuần, kết thúc bằng một bài phân tích của bạn.</p>
+  </header>
+
+  <section class="abstract" aria-label="Cách học">
+    <h2>Cách học</h2>
+    <p>
+      Năm chặng: <strong>bản đồ</strong> (paper và kiến thức cần trước) → <strong>hỏi gia sư AI</strong> theo 5 bậc câu hỏi, bằng prompt sao chép
+      sang chatbot bạn đang dùng → <strong>đọc mã nguồn</strong> thật → <strong>tự cài lại</strong> bản nhỏ chạy trên CPU →
+      <strong>viết bài phân tích</strong> và tự đăng. Gia sư AI giúp đi nhanh hơn nhưng có thể sai: luôn đối chiếu với paper và ghi lại chỗ sai.
+    </p>
+  </section>
+
+  <section class="card boxed" id="active-card" aria-labelledby="h-active" hidden>
+    <p class="eyebrow">Đang học</p>
+    <h2 id="h-active" class="sec"><a id="active-link"></a></h2>
+    <progress id="active-bar" max="5" value="0" aria-labelledby="h-active"></progress>
+    <p class="muted" id="active-meta"></p>
+  </section>
+
+  <p class="muted" id="deep-stats"></p>
+
+  <h2>Gói của dự án</h2>
+  <div class="filters" role="group" aria-label="Lọc theo lĩnh vực">
+    <button type="button" class="chip" data-domain="" aria-pressed="true">Tất cả</button>
+    <button type="button" class="chip" data-domain="ai" aria-pressed="false">AI/ML</button>
+    <button type="button" class="chip" data-domain="quant" aria-pressed="false">Quant</button>
+  </div>
+  <ul class="problem-list" id="pack-list">
+    {
+      dives.map((d) => (
+        <li data-domain={d.data.domain} data-slug={d.id}>
+          <a href={baseUrl(`/dao-sau/${d.id}`)}>{d.data.title}</a>
+          <span class="muted">{d.data.domain === "quant" ? "Quant" : "AI/ML"} · {d.data.weeks} tuần</span>
+          {d.data.status === "draft" && <span class="draft">Bản nháp</span>}
+          <span class="mark" data-progress hidden></span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h2>Đào sâu một paper gần đây</h2>
+  <p class="muted">Từ bản tin 7 ngày qua. Bấm để tạo một gói với thang câu hỏi chung (chỉ dùng tiêu đề, tóm tắt và link của paper).</p>
+  <ul class="problem-list" id="paper-list">
+    {
+      papers.map((p) => (
+        <li>
+          <a href={baseUrl(`/dao-sau/tu-paper?id=${p.id}`)}>{p.title}</a>
+          <span class="muted">{sourceLabel(p.source)} · {p.date}</span>
+        </li>
+      ))
+    }
+    {papers.length === 0 && <li class="muted">Chưa có paper nào trong dữ liệu.</li>}
+  </ul>
+  <script type="application/json" id="deep-index" set:html={JSON.stringify({ packs, base: baseUrl("") })} />
+</Base>
+
+<script>
+  import { deepStats, loadDeep, percent } from "../../lib/deep-state.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  const { packs, base } = JSON.parse(document.getElementById("deep-index")!.textContent || "{}") as { packs: { slug: string; title: string }[]; base: string };
+  const state = loadDeep();
+  const s = deepStats(state, todayVN());
+  document.getElementById("deep-stats")!.textContent =
+    `${s.finished} gói đã xong · ${s.writeups} bài phân tích · ${s.aiWrong} lần bắt được gia sư AI sai · ${s.minutes} phút · chuỗi ${s.streak} ngày`;
+  if (state.active) {
+    const known = packs.find((p) => p.slug === state.active);
+    const custom = state.active.startsWith("paper-") ? state.custom[state.active.slice(6)] : null;
+    const title = known?.title ?? custom?.title;
+    if (title) {
+      const link = document.getElementById("active-link") as HTMLAnchorElement;
+      link.textContent = title;
+      link.href = known ? `${base}/dao-sau/${known.slug}` : `${base}/dao-sau/tu-paper?id=${state.active.slice(6)}`;
+      (document.getElementById("active-bar") as HTMLProgressElement).value = state.packs[state.active]?.stages.length ?? 0;
+      document.getElementById("active-meta")!.textContent = `${percent(state.packs[state.active])}% · bắt đầu ${state.packs[state.active]?.started ?? ""}`;
+      document.getElementById("active-card")!.hidden = false;
+    }
+  }
+  document.querySelectorAll<HTMLElement>("#pack-list li").forEach((li) => {
+    const p = state.packs[li.dataset.slug!];
+    const mark = li.querySelector<HTMLElement>("[data-progress]")!;
+    if (p) {
+      mark.textContent = p.finished ? "đã xong" : `${percent(p)}%`;
+      mark.classList.add(p.finished ? "done" : "due");
+      mark.hidden = false;
+    }
+  });
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filters .chip"));
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      for (const x of buttons) x.setAttribute("aria-pressed", String(x === b));
+      document.querySelectorAll<HTMLElement>("#pack-list li").forEach((li) => (li.hidden = !!b.dataset.domain && li.dataset.domain !== b.dataset.domain));
+    });
+  }
+</script>

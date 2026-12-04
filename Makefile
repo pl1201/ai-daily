@@ -1,7 +1,7 @@
 # Học mỗi ngày. Chạy `make help` để xem lệnh.
 # Windows: dùng Git Bash (đi kèm Git for Windows) để chạy make.
 .DEFAULT_GOAL := help
-.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score verify-problems quant-lint quant-report quant-evening alpha-lab health approve
+.PHONY: help setup crawl sample dev build test lint fmt schema lessons-lint lessons-run verify-sources papers agent-eval agent-eval-score verify-problems quant-lint quant-report quant-evening alpha-lab health approve deepdive-lint
 
 # uv trên một số máy Windows/proxy cần kho chứng chỉ hệ thống để tải gói.
 export UV_SYSTEM_CERTS ?= 1
@@ -37,6 +37,7 @@ lint:  ## ruff + kiểm tra bài học, lộ trình và bài xác suất
 	$(PY) -m crawler.quant
 	$(PY) -m crawler.quant_problems
 	$(PY) -m crawler.alphas
+	$(PY) -m crawler.deepdives --no-run
 
 fmt:  ## Tự sửa format
 	uv run ruff check . --fix
@@ -85,3 +86,6 @@ health:  ## Kiểm tra sức khỏe: dữ liệu, lần chạy theo lịch, secr
 
 approve:  ## CHỈ chủ dự án chạy: make approve ARGS="lesson:track/ten problem:slug alpha:slug" (thêm --dry-run để xem trước)
 	$(PY) -m crawler.approve $(ARGS)
+
+deepdive-lint:  ## Kiểm gói Đào sâu và chạy lời giải mẫu (ADR-0009)
+	$(PY) -m crawler.deepdives

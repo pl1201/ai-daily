@@ -1,6 +1,8 @@
 # Đề xuất thiết kế: mục "Đào sâu" (học AI bằng AI)
 
-> **Trạng thái: đề xuất, chờ chủ dự án duyệt. Chưa có code.** Ngày 2026-12-04.
+> **Trạng thái: đã hiện thực 2026-12-04** (ADR-0009): cả AI/ML lẫn Quant, gia sư là prompt sao chép, một gói mỗi 2-3 tuần.
+> Đã có: trang `/dao-sau`, trang gói 5 chặng, prompt sao chép theo 5 bậc, nhật ký (có mục "gia sư AI sai ở đâu"), bài phân tích + rubric + xuất .md, nút "Đào sâu" trên mọi thẻ paper, bước tùy chọn trong buổi học tối, đồng bộ Gist, `make deepdive-lint` trong CI. Hai gói: **Linear attention và delta rule** (AI/ML, 3 tuần) và **IR sau chi phí giao dịch** (Quant, 2 tuần).
+> **Để sau:** biến câu tự giải thích được thành thẻ SM-2; thêm gói (dùng `deepdive-lint` để kiểm).
 > Cảm hứng: câu chuyện một học sinh tự học Machine Learning bằng cách dùng chatbot làm gia sư 1-1, đọc paper, đào mã nguồn, viết bài phân tích kỹ thuật, rồi được giới nghiên cứu chú ý. Các chi tiết của câu chuyện (tên, ngày, công trình, lời khen) **chưa được kiểm chứng** nên **không** đưa vào site; chỉ dùng **phương pháp**.
 
 ## 1. Ý tưởng cốt lõi

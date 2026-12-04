@@ -146,6 +146,16 @@ def collect() -> tuple[dict[str, list[Source]], dict[str, list[str]]]:
         per_place[lesson.slug] = list(lesson.meta.sources)
     for term in terms:
         per_place[f"glossary/{term.slug}"] = list(term.meta.sources)
+    # Gói đào sâu (ADR-0009): paper chính, paper liên quan và link mã nguồn đã ghim commit.
+    from crawler.deepdives import load_all_deepdives
+
+    for dive in load_all_deepdives():
+        m = dive.meta
+        per_place[f"deepdives/{dive.slug}"] = [
+            Source(title=m.paper.title, url=m.paper.url, kind="paper", published=m.paper.published),
+            *m.related,
+            *[Source(title=c.title, url=c.url, kind="other") for c in m.code],
+        ]
     urls: dict[str, list[str]] = {}
     for where, srcs in per_place.items():
         for s in srcs:

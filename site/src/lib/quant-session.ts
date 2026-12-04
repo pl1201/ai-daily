@@ -32,7 +32,16 @@ function attemptsOn(state: QuantState, today: string) {
   return Object.entries(state.problems).flatMap(([slug, list]) => list.filter((a) => a.date === today).map((a) => ({ slug, ...a })));
 }
 
-export function buildSession(o: { plan: Plan; state: QuantState; today: string; base: string; problems: ProblemRef[]; podSlug: string | null }): Session {
+export function buildSession(o: {
+  plan: Plan;
+  state: QuantState;
+  today: string;
+  base: string;
+  problems: ProblemRef[];
+  podSlug: string | null;
+  /** Gói Đào sâu đang học (ADR-0009): thêm bước tùy chọn 45 phút; `done` khi đã ghi nhật ký đào sâu hôm nay. */
+  deep?: { title: string; href: string; done: boolean } | null;
+}): Session {
   const { plan, state, today, base, problems, podSlug } = o;
   const wk = weekdayKey(today);
   const st = planState(plan, today);
@@ -93,6 +102,9 @@ export function buildSession(o: { plan: Plan; state: QuantState; today: string; 
     add({ id: "reread", title: "Đọc lại nhật ký alpha của tuần", detail: "Tìm mẫu chung của alpha trượt.", href: url("/quant/journal"), auto: false, done: manual("reread") });
     add({ id: "backup", title: "Xuất JSON sao lưu", detail: "Hoặc đồng bộ qua Gist ở Cài đặt.", href: url("/quant"), auto: true, done: daysSinceExport(state, today) === 0 });
     add({ id: "checklist", title: "Tick checklist tháng", detail: "Mở trang Quant, mục Checklist tháng.", href: url("/quant"), auto: false, done: manual("checklist"), optional: true });
+  }
+  if (o.deep) {
+    add({ id: "deep", title: `Đào sâu 45 phút: ${o.deep.title}`, detail: "Một bậc câu hỏi, một đoạn mã, hoặc một đoạn bài viết; nhớ ghi nhật ký.", href: o.deep.href, auto: true, done: o.deep.done, optional: true });
   }
   const nm = nextMilestone(plan, today);
   const ph = currentPhase(plan, today);

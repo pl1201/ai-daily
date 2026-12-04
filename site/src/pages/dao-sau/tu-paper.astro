@@ -1,0 +1,66 @@
+---
+import Base from "../../layouts/Base.astro";
+import DeepPackShell from "../../components/DeepPackShell.astro";
+import { baseUrl } from "../../lib/content";
+import { loadRecentPapers } from "../../lib/data";
+
+const papers = loadRecentPapers(7);
+---
+
+<Base title="Đào sâu một paper" search={false}>
+  <p class="crumbs"><a href={baseUrl("/dao-sau")}>Đào sâu</a> <span aria-hidden="true">›</span></p>
+  <article class="lesson deep" id="custom-root" hidden>
+    <p class="eyebrow" id="cp-eyebrow">Gói tự tạo từ paper</p>
+    <h1 id="cp-title"></h1>
+    <section class="abstract" aria-label="Tóm tắt từ nguồn">
+      <h2>Tóm tắt từ nguồn</h2>
+      <p id="cp-summary"></p>
+      <p><a id="cp-link" target="_blank" rel="noopener noreferrer">Mở paper gốc</a></p>
+    </section>
+    <p class="notice" role="note">
+      Gói này được tạo tự động chỉ từ tiêu đề, tóm tắt và link của paper (không dùng AI để sinh nội dung). Thang câu hỏi là thang chung;
+      bạn tự tìm mã nguồn chính thức (thường có link trong paper) cho chặng Đọc mã.
+    </p>
+    <DeepPackShell />
+  </article>
+  <section id="not-found" hidden>
+    <h1>Không tìm thấy paper</h1>
+    <p class="muted">Paper này không còn trong 7 ngày tin gần nhất và chưa được lưu. Chọn một paper khác ở <a href={baseUrl("/dao-sau")}>Đào sâu</a>.</p>
+  </section>
+  <script type="application/json" id="papers-data" set:html={JSON.stringify(papers)} />
+</Base>
+
+<script>
+  import { genericLadder, slugOfPaper, type PackInfo } from "../../lib/deepdive.ts";
+  import { addCustom, loadDeep, saveDeep } from "../../lib/deep-state.ts";
+  import { mountPack } from "../../lib/deep-ui.ts";
+  import { todayVN } from "../../lib/schedule.ts";
+
+  interface PaperRef { id: string; title: string; url: string; summary: string; domain: "ai" | "quant" }
+  const papers: PaperRef[] = JSON.parse(document.getElementById("papers-data")!.textContent || "[]");
+  const id = new URLSearchParams(location.search).get("id") ?? "";
+  const state = loadDeep();
+  const found = papers.find((p) => p.id === id) ?? (state.custom[id] ? { ...state.custom[id] } : null);
+  if (!found) {
+    document.getElementById("not-found")!.hidden = false;
+  } else {
+    // Lưu lại để gói vẫn mở được khi paper đã trôi khỏi tin 7 ngày.
+    saveDeep(addCustom(state, { id: found.id ?? id, title: found.title, url: found.url, summary: found.summary, domain: found.domain }, todayVN()));
+    const pack: PackInfo = {
+      slug: slugOfPaper(id),
+      title: found.title,
+      domain: found.domain,
+      outcome: "Tự giải thích được paper này, tự cài lại một phần nhỏ và viết bài phân tích.",
+      paper: { title: found.title, url: found.url },
+      ladder: genericLadder(),
+      custom: true,
+    };
+    document.getElementById("custom-root")!.hidden = false;
+    document.getElementById("cp-title")!.textContent = found.title;
+    document.getElementById("cp-summary")!.textContent = found.summary || "Nguồn không có tóm tắt.";
+    (document.getElementById("cp-link") as HTMLAnchorElement).href = found.url;
+    document.getElementById("cp-eyebrow")!.textContent = `Gói tự tạo từ paper · ${found.domain === "quant" ? "Quant" : "AI/ML"}`;
+    document.title = `${found.title} · Đào sâu`;
+    mountPack(pack, ["Đọc tóm tắt và paper gốc.", "Đi hết 5 bậc câu hỏi.", "Tự tìm repo chính thức (link trong paper) và đọc phần cốt lõi.", "Cài lại một phần nhỏ chạy được trên CPU.", "Viết bài phân tích và xuất .md."]);
+  }
+</script>

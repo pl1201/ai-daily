@@ -14,6 +14,14 @@
 - **Đã chạy thật trên GitHub (2026-12-02):** CI xanh, `daily` với nguồn tin quant (15 tin từ 5 nguồn), `quant-evening` (bỏ qua gửi vì thiếu secret).
 - **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening` nhiều ngày liên tiếp, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
+### Đào sâu: học AI bằng AI (2026-12-04)
+
+- Mục mới `/dao-sau` (ADR-0009, thiết kế ở `docs/dao-sau.md`): mỗi gói 2-3 tuần, 5 chặng (bản đồ, hỏi gia sư, đọc mã, tự cài lại, viết và chia sẻ). Gia sư là **prompt sao chép** sang chatbot bạn dùng; prompt bắt chỉ ra chỗ trong paper và nói "không chắc" khi không chắc. Site không gọi API AI nào.
+- Nhật ký đào sâu có mục "gia sư AI sai ở đâu"; bài phân tích viết ngay trên trang, tự chấm 6 tiêu chí, xuất .md. Dữ liệu ở localStorage `ai-daily:deep:v1`, đi kèm đồng bộ Gist mã hóa.
+- Hai gói nháp: **Linear attention và delta rule** (paper DeltaNet arXiv:2406.06484, Transformers are RNNs, Gated DeltaNet; mã `fla-org/flash-linear-attention` ghim commit 39f2d40) và **IR sau chi phí giao dịch** (arXiv:2105.10306). Lời giải mẫu tự kiểm bằng assert; phần 3 của gói AI tự kiểm được dạng song song theo khối của delta rule (sai khác 1e-15).
+- Mọi thẻ paper (AI và arXiv q-fin) có nút "Đào sâu"; buổi học tối có bước tùy chọn "Đào sâu 45 phút" khi đang học một gói. `make deepdive-lint` và bước CI.
+- Nguồn kiểm chứng 2026-12-04: ba trang arXiv (tiêu đề, tác giả, ngày v1), repo fla-org (giấy phép MIT, đường dẫn file tồn tại ở commit được ghim).
+
 ### Bảo đảm cập nhật 7h sáng (2026-12-03)
 
 - Phát hiện: 3 mốc lịch đầu tiên (06:07 và 19:27 ngày 2/12, 07:07 ngày 3/12) đều không chạy dù cấu hình đúng; sau đó lịch chạy nhưng trễ (19:27 → 22:11 ngày 3/12; 07:07 → 07:47 ngày 4/12). Tài liệu GitHub nói lịch có thể trễ hoặc bị bỏ khi tải cao.

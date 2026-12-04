@@ -18,6 +18,7 @@
 - [4.11 Luồng buổi học tối dẫn đường](#411-luồng-buổi-học-tối-dẫn-đường)
 - [4.12 Luồng duyệt nội dung nháp](#412-luồng-duyệt-nội-dung-nháp)
 - [4.13 Luồng theo dõi sức khỏe](#413-luồng-theo-dõi-sức-khỏe)
+- [4.14 Luồng đào sâu một chủ đề](#414-luồng-đào-sâu-một-chủ-đề)
 
 ---
 
@@ -470,3 +471,37 @@ secret] --> REP[Báo cáo]
 | Tuổi dữ liệu, thanh cảnh báo | `site/src/lib/update-schedule.ts`, `site/src/components/Today.astro` |
 | Đếm ngày lỗi liên tiếp | `crawler/health.py`, `site/src/lib/health.ts` (đối chiếu bằng `tests/golden/failure_streaks.json`) |
 | Kiểm tra chủ động | `make health` |
+
+---
+
+## 4.14 Luồng đào sâu một chủ đề
+
+```mermaid
+flowchart LR
+  P[/dao-sau: chọn gói
+hoặc Đào sâu paper hôm nay/] --> M[1 Bản đồ:
+paper đã kiểm chứng,
+bài học cần trước]
+  M --> T[2 Hỏi gia sư:
+5 bậc câu hỏi,
+prompt sao chép]
+  T --> C[3 Đọc mã:
+file và dòng
+ở commit cố định]
+  C --> R[4 Tự cài lại:
+script nhỏ chạy CPU,
+so với lời giải mẫu]
+  R --> W[5 Viết bài phân tích,
+tự chấm rubric,
+xuất .md]
+  T -.-> J[Nhật ký: hiểu gì,
+vướng gì,
+gia sư AI sai ở đâu]
+  C -.-> J
+```
+
+| Bước | File |
+| --- | --- |
+| Gói, lint, chạy lời giải mẫu | `deepdives/*.md`, `deepdives/*_solution.py`, `crawler/deepdives.py` (`make deepdive-lint`) |
+| Prompt gia sư, trạng thái, xuất .md | `site/src/lib/deepdive.ts`, `site/src/lib/deep-state.ts` |
+| Trang | `site/src/pages/dao-sau/index.astro`, `site/src/pages/dao-sau/[slug].astro`, `site/src/pages/dao-sau/tu-paper.astro` |

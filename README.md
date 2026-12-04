@@ -50,6 +50,7 @@ Trên GitHub: workflow `daily` chạy lúc 07:07 giờ Việt Nam mỗi ngày (s
 | [docs/data-schema.md](docs/data-schema.md) | Các trường dữ liệu |
 | [docs/sources.md](docs/sources.md) | Nguồn dữ liệu, giới hạn, điều khoản, ngày kiểm tra |
 | [docs/ranking.md](docs/ranking.md) | Công thức xếp hạng và ví dụ tính tay |
+| [docs/dao-sau.md](docs/dao-sau.md) | Đào sâu: học một chủ đề AI/ML hoặc Quant tới mức tự cài lại được, gia sư AI bằng prompt sao chép |
 | [docs/quant.md](docs/quant.md) | Mục Quant: ôn thi WorldQuant (lộ trình, 60 bài xác suất có mô phỏng, thi thử, nhật ký alpha, thư viện alpha) |
 | [docs/agent.md](docs/agent.md) | Agent biên tập: prompt, schema, chốt chặn, đánh giá |
 | [docs/lessons-guide.md](docs/lessons-guide.md) | Template bài học, quy trình viết và review |

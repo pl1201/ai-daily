@@ -17,6 +17,8 @@ if (m.upvotes !== undefined) facts.push(`▲ ${m.upvotes}`);
 if (m.stars !== undefined) facts.push(`★ ${m.stars}`);
 if (showDelta && m.stars_delta) facts.push(`+${m.stars_delta} sao so với hôm qua`);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Paper AI và paper arXiv q-fin có thể mở thành một gói Đào sâu (ADR-0009).
+const deepable = item.category === "paper" || item.source === "arxiv_quant";
 ---
 
 <article
@@ -61,5 +63,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <div class="item-actions" role="group" aria-label="Thao tác">
     <button type="button" class="chip" data-act="save" aria-pressed="false">Lưu</button>
     <button type="button" class="chip" data-act="read" aria-pressed="false">Đã đọc</button>
+    {deepable && <a class="chip deep-link" href={`${base}/dao-sau/tu-paper?id=${item.id}`}>Đào sâu</a>}
   </div>
 </article>

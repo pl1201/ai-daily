@@ -96,4 +96,24 @@ const alphas = defineCollection({
   }),
 });
 
-export const collections = { lessons, glossary, problems, alphas };
+// Gói Đào sâu (deepdives/, ADR-0009). Quy tắc đầy đủ do crawler/deepdives.py kiểm (make deepdive-lint).
+const rung = z.object({ level: z.number().int().min(1).max(5), question: z.string(), done_when: z.string() });
+const deepdives = defineCollection({
+  loader: glob({ pattern: "[!_]*.md", base: "../deepdives" }),
+  schema: z.object({
+    title: z.string(),
+    domain: z.enum(["ai", "quant"]),
+    level: z.enum(["intermediate", "advanced"]),
+    weeks: z.number().int(),
+    status: z.enum(["draft", "reviewed"]),
+    last_verified: z.coerce.date().nullable().optional(),
+    outcome: z.string(),
+    prerequisites: z.array(z.string()).default([]),
+    paper: z.object({ title: z.string(), url: z.string().url(), published: z.coerce.date(), authors: z.string() }),
+    related: z.array(source).default([]),
+    code: z.array(z.object({ title: z.string(), url: z.string().url(), note: z.string(), questions: z.array(z.string()) })),
+    ladder: z.array(rung).length(5),
+  }),
+});
+
+export const collections = { lessons, glossary, problems, alphas, deepdives };

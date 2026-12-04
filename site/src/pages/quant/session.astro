@@ -43,6 +43,7 @@ const data = { plan, problems, base: baseUrl("") };
   import { loadQuant, saveQuant, tick } from "../../lib/quant-state.ts";
   import { WEEKDAY_LABEL, fmtDay } from "../../lib/quant-topics.ts";
   import { todayVN } from "../../lib/schedule.ts";
+  import { journaledToday, loadDeep } from "../../lib/deep-state.ts";
 
   const data = JSON.parse($("quant-data").textContent || "{}") as { plan: Plan; problems: ProblemRef[]; base: string };
   const today = todayVN();
@@ -59,7 +60,16 @@ const data = { plan, problems, base: baseUrl("") };
 
   function render() {
     const state = loadQuant();
-    const s = buildSession({ plan: data.plan, state, today, base: data.base, problems: data.problems, podSlug: pod });
+    const deepState = loadDeep();
+    const active = deepState.active;
+    const deep = active
+      ? {
+          title: active.startsWith("paper-") ? (deepState.custom[active.slice(6)]?.title ?? "gói đang học") : active.replaceAll("-", " "),
+          href: active.startsWith("paper-") ? `${data.base}/dao-sau/tu-paper?id=${active.slice(6)}` : `${data.base}/dao-sau/${active}`,
+          done: journaledToday(deepState, today),
+        }
+      : null;
+    const s = buildSession({ plan: data.plan, state, today, base: data.base, problems: data.problems, podSlug: pod, deep });
     $("session-sub").textContent = `${WEEKDAY_LABEL[s.weekday]} ${fmtDay(today)} · ${s.focus}`;
     $("session-minutes").textContent = String(s.minutes);
     $("session-phase").textContent = s.phase ? `giai đoạn ${s.phase}` : "";

@@ -94,6 +94,36 @@ export function loadRecentStatuses(n = 14): Record<string, string>[] {
   return out;
 }
 
+export interface PaperRef {
+  id: string;
+  title: string;
+  url: string;
+  summary: string;
+  source: string;
+  date: string;
+  domain: "ai" | "quant";
+}
+
+/** Paper của `n` ngày gần nhất (paper AI và arXiv q-fin), mới nhất trước, không trùng. Dùng cho "Đào sâu paper này". */
+export function loadRecentPapers(n = 7): PaperRef[] {
+  const out: PaperRef[] = [];
+  const seen = new Set<string>();
+  for (const d of loadIndex().days.slice(0, n)) {
+    const day = loadDay(d.date);
+    if (!day) continue;
+    const items = [
+      ...day.sections.papers.map((i) => ({ i, domain: "ai" as const })),
+      ...(day.sections.quant ?? []).filter((i) => i.source === "arxiv_quant").map((i) => ({ i, domain: "quant" as const })),
+    ];
+    for (const { i, domain } of items) {
+      if (seen.has(i.id)) continue;
+      seen.add(i.id);
+      out.push({ id: i.id, title: i.title, url: i.url, summary: i.summary, source: i.source, date: day.date, domain });
+    }
+  }
+  return out;
+}
+
 export const SOURCE_LABEL: Record<string, string> = {
   hackernews: "Hacker News",
   lobsters: "Lobsters",

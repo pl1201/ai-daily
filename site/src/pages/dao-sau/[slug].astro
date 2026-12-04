@@ -1,0 +1,122 @@
+---
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import DeepPackShell from "../../components/DeepPackShell.astro";
+import { baseUrl, getLessons, readingList } from "../../lib/content";
+
+export const getStaticPaths = (async () => {
+  const all = await getCollection("deepdives");
+  return all.map((dive) => ({ params: { slug: dive.id }, props: { dive } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  dive: CollectionEntry<"deepdives">;
+}
+const { dive } = Astro.props;
+const d = dive.data;
+const { Content } = await render(dive);
+const lessons = await getLessons();
+const prereqs = d.prerequisites.map((s) => lessons.find((l) => l.id === s)).filter(Boolean) as typeof lessons;
+const pack = {
+  slug: dive.id,
+  title: d.title,
+  domain: d.domain,
+  outcome: d.outcome,
+  paper: { title: d.paper.title, url: d.paper.url },
+  ladder: d.ladder,
+};
+const stageNotes = [
+  "Đọc paper chính và các bài học cần trước.",
+  "Đi hết 5 bậc câu hỏi với gia sư AI.",
+  "Đọc đúng file, đúng dòng bên dưới, trả lời các câu hỏi khi đọc.",
+  "Tự cài lại theo khung trong mục Tự cài lại, so với lời giải mẫu.",
+  "Viết bài phân tích, tự chấm rubric, xuất .md và đăng.",
+];
+const fmt = (x: Date) => x.toISOString().slice(0, 10);
+const solution = readFileSync(resolve(process.env.DEEPDIVES_DIR ?? "../deepdives", `${dive.id}_solution.py`), "utf-8");
+---
+
+<Base title={d.title} description={`Đào sâu: ${d.title}`}>
+  <p class="crumbs"><a href={baseUrl("/dao-sau")}>Đào sâu</a> <span aria-hidden="true">›</span></p>
+  <article class="lesson deep" data-slug={dive.id}>
+    <p class="eyebrow">{d.domain === "quant" ? "Quant" : "AI/ML"} · {d.weeks} tuần</p>
+    <h1>{d.title}</h1>
+    <p class="meta byline">
+      <span>{d.level === "advanced" ? "Nâng cao" : "Trung cấp"}</span>
+      {d.status === "draft" ? <span class="draft" title="Chưa được chủ dự án duyệt">Bản nháp</span> : <span class="reviewed">Đã duyệt</span>}
+    </p>
+    <section class="abstract" aria-label="Mục tiêu">
+      <h2>Sau gói này</h2>
+      <p>{d.outcome}</p>
+    </section>
+
+    <section aria-labelledby="h-paper">
+      <h2 id="h-paper" class="sec">Paper chính</h2>
+      <p>
+        <a href={d.paper.url} target="_blank" rel="noopener noreferrer">{d.paper.title}</a>
+        <span class="muted"> · {d.paper.authors} · {fmt(d.paper.published)}</span>
+      </p>
+      {
+        prereqs.length > 0 && (
+          <p class="prereq">
+            Đọc trước:{" "}
+            {prereqs.map((l, i) => (
+              <>
+                {i > 0 && "; "}
+                <a href={baseUrl(`/lesson/${l.id}`)}>{l.data.title}</a>
+              </>
+            ))}
+          </p>
+        )
+      }
+    </section>
+
+    <DeepPackShell>
+      <section aria-labelledby="h-code">
+        <h2 id="h-code" class="sec">Đọc mã nguồn</h2>
+        {
+          d.code.map((c) => (
+            <div class="card boxed code-ref">
+              <h3><a href={c.url} target="_blank" rel="noopener noreferrer">{c.title}</a></h3>
+              <p class="muted">{c.note}</p>
+              <ol>{c.questions.map((q) => <li>{q}</li>)}</ol>
+            </div>
+          ))
+        }
+      </section>
+      <div class="prose"><Content /></div>
+      <details class="sim card boxed">
+        <summary><strong>Xem lời giải mẫu</strong> (thử tự làm trước)</summary>
+        <pre><code set:text={solution} /></pre>
+      </details>
+    </DeepPackShell>
+
+    {
+      d.related.length > 0 && (
+        <section class="reading" aria-labelledby="h-ref">
+          <h2 id="h-ref">Tài liệu tham khảo</h2>
+          <ul>
+            <li><a href={d.paper.url} target="_blank" rel="noopener noreferrer">{d.paper.title}</a> <span class="muted">· {fmt(d.paper.published)}</span></li>
+            {readingList(d.related).map((s) => (
+              <li>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a>
+                {s.published && <span class="muted"> · {fmt(s.published)}</span>}
+                {s.note && <div class="note muted">{s.note}</div>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+  <script type="application/json" id="pack-data" set:html={JSON.stringify({ pack, stageNotes })} />
+</Base>
+
+<script>
+  import { mountPack } from "../../lib/deep-ui.ts";
+  const { pack, stageNotes } = JSON.parse(document.getElementById("pack-data")!.textContent || "{}");
+  mountPack(pack, stageNotes);
+</script>

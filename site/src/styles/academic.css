@@ -267,3 +267,12 @@ pre code, figure.equation code { border: 0; background: transparent; padding: 0;
 .sync-grid { display: grid; gap: 10px; }
 .sync-grid input[type="password"], .sync-grid input[type="text"] { font: inherit; font-family: var(--mono); min-height: 44px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); width: 100%; }
 #steps { min-height: 22rem; } #session-progress { min-height: 1.6em; }
+
+/* Đào sâu */
+.ladder { list-style: none; padding: 0; }
+.rung { border-top: 1px solid var(--border); padding: 12px 0; }
+.rung-q { font-weight: 600; margin: 0 0 4px; }
+.rung pre.prompt { white-space: pre-wrap; font-family: var(--mono); font-size: 0.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; }
+.writeup { min-height: 18rem; }
+.deep-link { text-decoration: none; display: inline-flex; align-items: center; }
+.code-ref ol { margin: 6px 0 0; padding-left: 1.3rem; font-size: 0.95rem; }

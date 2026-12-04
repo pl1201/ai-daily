@@ -1,0 +1,53 @@
+---
+// Khung tương tác dùng chung cho trang một gói Đào sâu: tiến độ, thang câu hỏi, nhật ký, bài phân tích.
+interface Props {
+  showCodeStage?: boolean;
+}
+---
+
+<section class="card boxed" aria-labelledby="h-progress">
+  <h2 id="h-progress" class="sec">Tiến độ</h2>
+  <p id="deep-status" class="muted" role="status">Đang tải…</p>
+  <progress id="deep-bar" max="5" value="0" aria-labelledby="h-progress"></progress>
+  <p class="q-actions">
+    <button type="button" id="deep-start">Bắt đầu gói này</button>
+    <button type="button" class="secondary" id="deep-finish" hidden>Đánh dấu đã xong</button>
+  </p>
+  <ol class="steps" id="stages" aria-label="5 chặng"></ol>
+</section>
+
+<section aria-labelledby="h-ladder">
+  <h2 id="h-ladder" class="sec">Hỏi gia sư AI: 5 bậc câu hỏi</h2>
+  <p class="muted">
+    Sao chép prompt sang chatbot bạn đang dùng (Gemini, Claude, ChatGPT…). Prompt yêu cầu gia sư hỏi ngược bạn trước và chỉ ra chỗ trong paper
+    cho mỗi khẳng định. Gia sư AI có thể sai: đối chiếu với paper, và ghi lại chỗ sai vào nhật ký.
+  </p>
+  <ol class="ladder" id="ladder"></ol>
+</section>
+
+<slot />
+
+<section aria-labelledby="h-journal">
+  <h2 id="h-journal" class="sec">Nhật ký đào sâu</h2>
+  <form id="journal-form" class="j-form" autocomplete="off">
+    <label class="wide">Hôm nay hiểu được <textarea name="understood"></textarea></label>
+    <label class="wide">Còn vướng <textarea name="stuck"></textarea></label>
+    <label class="wide">Gia sư AI sai ở đâu (bắt được lỗi của AI là một kỹ năng) <textarea name="ai_wrong"></textarea></label>
+    <label>Số phút <input type="number" name="minutes" min="0" max="600" inputmode="numeric" /></label>
+    <p class="wide"><button type="submit">Ghi nhật ký</button> <span role="status" id="journal-msg" class="muted"></span></p>
+  </form>
+  <div id="journal-list"></div>
+</section>
+
+<section aria-labelledby="h-writeup">
+  <h2 id="h-writeup" class="sec">Bài phân tích của bạn</h2>
+  <p class="muted">Viết ở đây (lưu trong trình duyệt), tự chấm theo rubric, rồi xuất file .md để đăng ở nơi bạn chọn. Site không đăng thay bạn.</p>
+  <div id="rubric"></div>
+  <label class="visually-hidden" for="writeup">Bài phân tích</label>
+  <textarea id="writeup" class="cmd writeup" rows="14" spellcheck="false"></textarea>
+  <p class="q-actions">
+    <button type="button" class="secondary" id="writeup-template">Dùng khung bài</button>
+    <button type="button" id="writeup-export">Xuất .md</button>
+    <span role="status" id="writeup-msg" class="muted" aria-live="polite"></span>
+  </p>
+</section>

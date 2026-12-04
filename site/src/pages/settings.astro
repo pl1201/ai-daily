@@ -91,6 +91,7 @@ import { TRACKS, TRACK_LABEL } from "../lib/schedule";
 <script>
   import { emptyState, exportJson, importJson, load, save, safeStorage, type AppState } from "../lib/state.ts";
   import { loadQuant, saveQuant } from "../lib/quant-state.ts";
+  import { loadDeep, saveDeep } from "../lib/deep-state.ts";
   import { forgetSecrets, githubGist, loadSyncConfig, saveSyncConfig, SyncError, syncNow } from "../lib/sync.ts";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -195,7 +196,8 @@ import { TRACKS, TRACK_LABEL } from "../lib/schedule";
     run.disabled = true;
     syncMsg.textContent = "Đang đồng bộ…";
     try {
-      const result = await syncNow({ api: githubGist(token), gistId, passphrase, local: { app: state, quant: loadQuant() } });
+      const result = await syncNow({ api: githubGist(token), gistId, passphrase, local: { app: state, quant: loadQuant(), deep: loadDeep() } });
+      saveDeep(result.deep);
       state = result.app;
       const okApp = save(state);
       const okQuant = saveQuant(result.quant);

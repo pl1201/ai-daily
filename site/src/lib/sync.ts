@@ -4,6 +4,7 @@ import { decrypt, encrypt, DecryptError } from "./sync-crypto.ts";
 import { normalize, type AppState } from "./state.ts";
 import { normalizeQuant, type AlphaEntry, type Attempt, type MockResult, type QuantState } from "./quant-state.ts";
 import type { Card } from "./sm2.ts";
+import { emptyDeepState, mergeDeep, normalizeDeep, type DeepState } from "./deep-state.ts";
 
 export const GIST_FILE = "ai-daily-backup.json";
 export const API_VERSION = "2026-03-10"; // phiên bản REST API GitHub được tài liệu gợi ý (docs.github.com/rest/gists)
@@ -14,6 +15,7 @@ export interface Snapshot {
   saved_at: string;
   app_state: AppState;
   quant_state: QuantState;
+  deep_state?: DeepState; // mục Đào sâu (ADR-0009); bản sao lưu cũ không có
 }
 
 // ---------------------------------------------------------------- gộp
@@ -89,8 +91,8 @@ export function mergeQuant(a: QuantState, b: QuantState): QuantState {
   };
 }
 
-export function snapshotOf(app: AppState, quant: QuantState, now: Date = new Date()): Snapshot {
-  return { app: "ai-daily-sync", version: 1, saved_at: now.toISOString(), app_state: app, quant_state: quant };
+export function snapshotOf(app: AppState, quant: QuantState, now: Date = new Date(), deep: DeepState = emptyDeepState()): Snapshot {
+  return { app: "ai-daily-sync", version: 1, saved_at: now.toISOString(), app_state: app, quant_state: quant, deep_state: deep };
 }
 
 export function parseSnapshot(text: string): Snapshot {
@@ -101,7 +103,7 @@ export function parseSnapshot(text: string): Snapshot {
     throw new SyncError("format", "Bản sao lưu không đọc được.");
   }
   if (raw?.app !== "ai-daily-sync" || raw.version !== 1) throw new SyncError("format", "Bản sao lưu không đúng định dạng hoặc từ phiên bản mới hơn.");
-  return { ...raw, app_state: normalize(raw.app_state), quant_state: normalizeQuant(raw.quant_state) };
+  return { ...raw, app_state: normalize(raw.app_state), quant_state: normalizeQuant(raw.quant_state), deep_state: normalizeDeep(raw.deep_state) };
 }
 
 /** Đếm những gì bản từ Gist đem lại cho máy này, để báo cho người dùng. */
@@ -177,6 +179,7 @@ export interface SyncResult {
   gistId: string;
   app: AppState;
   quant: QuantState;
+  deep: DeepState;
   created: boolean;
   added: ReturnType<typeof countNew> | null;
 }
@@ -186,13 +189,14 @@ export async function syncNow(opts: {
   api: GistApi;
   gistId: string | null;
   passphrase: string;
-  local: { app: AppState; quant: QuantState };
+  local: { app: AppState; quant: QuantState; deep?: DeepState };
   now?: Date;
   iterations?: number;
 }): Promise<SyncResult> {
   const { api, passphrase, local } = opts;
   let app = local.app;
   let quant = local.quant;
+  let deep = local.deep ?? emptyDeepState();
   let added: SyncResult["added"] = null;
   if (opts.gistId) {
     const remoteText = await api.get(opts.gistId);
@@ -207,13 +211,14 @@ export async function syncNow(opts: {
     added = countNew(local, { app: remote.app_state, quant: remote.quant_state });
     app = mergeApp(local.app, remote.app_state);
     quant = mergeQuant(local.quant, remote.quant_state);
+    deep = mergeDeep(deep, remote.deep_state ?? emptyDeepState());
   }
-  const content = await encrypt(JSON.stringify(snapshotOf(app, quant, opts.now)), passphrase, opts.iterations);
+  const content = await encrypt(JSON.stringify(snapshotOf(app, quant, opts.now, deep)), passphrase, opts.iterations);
   let gistId = opts.gistId;
   const created = !gistId;
   if (gistId) await api.update(gistId, content);
   else gistId = await api.create(content);
-  return { gistId, app, quant, created, added };
+  return { gistId, app, quant, deep, created, added };
 }
 
 // ---------------------------------------------------------------- lưu cấu hình (không bao giờ đi vào file export)
