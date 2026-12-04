@@ -43,7 +43,7 @@ flowchart LR
 
 | Bước | Làm gì | File |
 | --- | --- | --- |
-| cron | Kích hoạt lúc `7 0 * * *` UTC (07:07 giờ VN; giao diện hiện "cập nhật mỗi ngày lúc 7h sáng" từ `site/src/lib/update-schedule.ts`, có test khớp với dòng cron). `workflow_dispatch` chạy tay lại **lần của hôm nay** (ghi đè file ngày). Không backfill được ngày cũ: các nguồn chỉ trả "24 giờ qua / 7 ngày qua" tính từ lúc gọi | [`.github/workflows/daily.yml`](../.github/workflows/daily.yml) |
+| cron | Kích hoạt lúc `7 0 * * *`, `37 0 * * *`, `17 2 * * *` UTC (07:07, 07:37, 09:17 giờ VN); job `gate` (`crawler/should_run.py`) bỏ qua lượt theo lịch nếu đã có dữ liệu hôm nay (lịch GitHub có thể trễ hoặc bị bỏ; giao diện hiện "cập nhật mỗi ngày lúc 7h sáng" từ `site/src/lib/update-schedule.ts`, có test khớp với dòng cron). `workflow_dispatch` chạy tay lại **lần của hôm nay** (ghi đè file ngày). Không backfill được ngày cũ: các nguồn chỉ trả "24 giờ qua / 7 ngày qua" tính từ lúc gọi | [`.github/workflows/daily.yml`](../.github/workflows/daily.yml) |
 | fetch | Mỗi adapter gọi nguồn, trả danh sách `Item`; lỗi một nguồn không dừng các nguồn khác. Đã làm: Hacker News, GitHub | [`crawler/adapters/`](../crawler/adapters/), [`crawler/runner.py`](../crawler/runner.py), [`crawler/http.py`](../crawler/http.py) |
 | norm | Mỗi adapter đưa dữ liệu thô về `Item` (id = sha1 URL chuẩn hóa, tóm tắt ≤ 2 câu) bằng các hàm dùng chung | [`crawler/util.py`](../crawler/util.py), [`crawler/models.py`](../crawler/models.py) |
 | dedupe | Gộp theo URL đã chuẩn hóa; bài HN trỏ tới repo GitHub gộp làm một (giữ item GitHub, ghi `also_on`). *Tiêu đề gần giống: Giai đoạn 2* | [`crawler/pipeline/dedupe.py`](../crawler/pipeline/dedupe.py) |

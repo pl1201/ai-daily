@@ -287,24 +287,33 @@ test.describe("Giao diện điện thoại", () => {
 });
 
 test.describe("Trạng thái cập nhật tin", () => {
+  // Dữ liệu mẫu mới nhất là ngày 03/12/2026.
   test("Hôm nay và /status ghi cập nhật mỗi ngày lúc 7h sáng kèm lần kế tiếp", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-03T10:00:00+07:00"));
     await page.goto("");
     const s = page.locator("#update-status");
     await expect(s).toContainText("cập nhật thêm mỗi ngày lúc 7h sáng");
-    await expect(s).toContainText("giờ Việt Nam");
-    await expect(page.locator("#next-update")).toHaveText(/^Lần kế tiếp: 07:07 ngày \d{2}\/\d{2}\/\d{4}\.$/);
+    await expect(s).toContainText("07:37 và 09:17");
+    await expect(page.locator("#next-update")).toHaveText("Lần kế tiếp: 07:07 ngày 04/12/2026.");
+    await expect(page.locator("#missed-update")).toBeHidden();
     await page.goto("status");
     await expect(page.locator(".update-status")).toContainText("7h sáng");
     await expect(page.locator(".site-footer")).toContainText("mỗi ngày lúc 7h sáng");
   });
 
-  test("lần kế tiếp tính theo giờ Việt Nam: 06:30 sáng thì là hôm nay, 08:00 thì là ngày mai", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-12-02T06:30:00+07:00"));
+  test("sáng nay chưa có bản tin: lần kế tiếp là lượt còn lại, và ghi rõ đang hiện tin cũ", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-04T06:30:00+07:00"));
     await page.goto("");
-    await expect(page.locator("#next-update")).toContainText("07:07 ngày 02/12/2026");
-    await page.clock.setFixedTime(new Date("2026-12-02T08:00:00+07:00"));
+    await expect(page.locator("#next-update")).toContainText("07:07 ngày 04/12/2026");
+    await expect(page.locator("#missed-update")).toBeHidden();
+    await page.clock.setFixedTime(new Date("2026-12-04T08:00:00+07:00"));
     await page.goto("");
-    await expect(page.locator("#next-update")).toContainText("07:07 ngày 03/12/2026");
+    await expect(page.locator("#next-update")).toContainText("09:17 ngày 04/12/2026");
+    await expect(page.locator("#missed-update")).toBeVisible();
+    await expect(page.locator("#missed-update")).toContainText("Bản tin sáng nay (04/12/2026) chưa có");
+    await page.clock.setFixedTime(new Date("2026-12-04T15:00:00+07:00"));
+    await page.goto("status");
+    await expect(page.locator("#next-update")).toContainText("07:07 ngày 05/12/2026");
   });
 
   test("bản lưu trữ không hiện dòng trạng thái cập nhật", async ({ page }) => {

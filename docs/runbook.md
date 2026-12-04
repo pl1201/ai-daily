@@ -9,6 +9,7 @@
 2. [Workflow `daily` bị đỏ](#2-workflow-daily-bị-đỏ)
 3. [Trang không có dữ liệu mới](#3-trang-không-có-dữ-liệu-mới)
 4. [Chạy lại một lần](#4-chạy-lại-một-lần)
+   - [Bảo đảm cập nhật 7h sáng](#4b-bảo-đảm-cập-nhật-7h-sáng)
 5. [Cron bị GitHub tự tắt](#5-cron-bị-github-tự-tắt)
 6. [Bật Telegram, đổi token](#6-bật-telegram-đổi-token)
 7. [Thêm, tắt, sửa nguồn](#7-thêm-tắt-sửa-nguồn)
@@ -72,6 +73,18 @@ gh run watch                   # xem tiến trình
 ```
 
 Không backfill được ngày cũ: các nguồn chỉ trả "24 giờ qua / 7 ngày qua" tính từ lúc gọi. Chạy lại không xóa phần agent đã có trong ngày ([agent.md](agent.md)).
+
+## 4b. Bảo đảm cập nhật 7h sáng
+
+Tài liệu GitHub (đọc 2026-12-03): lịch `schedule` "can be delayed during periods of high loads", và "some queued jobs may be dropped"; không có cam kết giờ chính xác. Thực tế: 3 mốc lịch đầu tiên (2-3/12/2026) không chạy dù cấu hình đúng; sau đó lịch bắt đầu chạy nhưng trễ: `quant-evening` 19:27 chạy lúc 22:11 ngày 3/12 (trễ ~2 giờ 45), `daily` 07:07 chạy lúc 07:47 ngày 4/12 (trễ 40 phút). Vì vậy:
+
+1. **Ba lượt thử mỗi sáng:** `daily` có lịch 07:07, 07:37 và 09:17 giờ VN. Job `gate` (`crawler/should_run.py`) bỏ qua lượt theo lịch nếu đã có `data/<hôm nay>.json`, nên chỉ một lượt thật sự crawl và gửi Telegram. Chạy tay (`gh workflow run daily`) luôn chạy.
+2. **Dự phòng ngoài GitHub (tùy chọn, cần máy bạn bật):** `scripts/kick-daily.ps1` hỏi GitHub đã có dữ liệu hôm nay chưa; chưa có thì gọi `gh workflow run daily`. Đăng ký chạy 07:45 mỗi ngày bằng Task Scheduler:
+   ```powershell
+   schtasks /Create /SC DAILY /ST 07:45 /TN "ai-daily-kick" /TR "powershell -NoProfile -ExecutionPolicy Bypass -File d:\ai_daily\scripts\kick-daily.ps1"
+   ```
+   Gỡ: `schtasks /Delete /TN "ai-daily-kick" /F`. Không lưu token nào mới: script dùng `gh` đã đăng nhập trên máy bạn.
+3. **Theo dõi:** trang Hôm nay ghi rõ "bản tin sáng nay chưa có" khi đã qua 07:37 mà chưa có dữ liệu ngày; `make health` cho biết lượt theo lịch nào đã chạy.
 
 ## 5. Cron bị GitHub tự tắt
 

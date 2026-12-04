@@ -59,8 +59,8 @@ const precache = [lesson ? baseUrl(`/lesson/${lesson.id}`) : "", baseUrl("/conte
         }
         {
           !archive && (
-            <p class="update-status" id="update-status" role="status">
-              <span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate()}.</span>
+            <p class="update-status" id="update-status" role="status" data-day={day.date}>
+              <span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate(new Date(), day.date)}.</span> <strong id="missed-update" hidden></strong>
             </p>
           )
         }

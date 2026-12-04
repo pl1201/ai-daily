@@ -98,11 +98,18 @@ const footerLinks = [
       import { todayVN } from "../lib/schedule.ts";
       import { displayStreak } from "../lib/streak.ts";
       import { shortcutAction } from "../lib/shortcuts.ts";
-      import { formatNextUpdate } from "../lib/update-schedule.ts";
+      import { formatNextUpdate, missedTodayMessage } from "../lib/update-schedule.ts";
 
       // Văn bản "lần kế tiếp" được build sẵn; tính lại theo giờ hiện tại của người xem cho khỏi cũ.
       const next = document.getElementById("next-update");
-      if (next) next.textContent = `Lần kế tiếp: ${formatNextUpdate()}.`;
+      const lastDay = document.getElementById("update-status")?.dataset.day ?? null;
+      if (next) next.textContent = `Lần kế tiếp: ${formatNextUpdate(new Date(), lastDay)}.`;
+      const missed = document.getElementById("missed-update");
+      const missedMsg = missedTodayMessage(new Date(), lastDay);
+      if (missed && missedMsg) {
+        missed.textContent = missedMsg;
+        missed.hidden = false;
+      }
 
       // Phím tắt `q` dùng được ở mọi trang (j/k/o/s nằm ở item-actions, chỉ có trên trang có thẻ tin).
       document.addEventListener("keydown", (ev) => {

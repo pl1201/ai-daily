@@ -1,25 +1,49 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { UPDATE_CRON_UTC, formatNextUpdate, nextUpdate } from "../src/lib/update-schedule.ts";
+import { UPDATE_CRONS_UTC, UPDATE_SLOTS_VN, formatNextUpdate, missedTodayMessage, nextUpdate } from "../src/lib/update-schedule.ts";
 
-test("khớp cron trong workflow daily", () => {
+const vn = (iso: string) => new Date(`${iso}+07:00`);
+
+test("khớp mọi dòng cron trong workflow daily, và cron UTC = giờ VN trừ 7", () => {
   const yml = readFileSync("../.github/workflows/daily.yml", "utf-8");
-  assert.ok(yml.includes(`cron: "${UPDATE_CRON_UTC}"`), "dòng cron trong daily.yml phải khớp UPDATE_CRON_UTC");
-  assert.equal(UPDATE_CRON_UTC, "7 0 * * *", "00:07 UTC = 07:07 giờ Việt Nam");
+  const crons = [...yml.matchAll(/cron: "([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(crons, [...UPDATE_CRONS_UTC]);
+  for (const [i, c] of UPDATE_CRONS_UTC.entries()) {
+    const [min, hourUtc] = c.split(" ").map(Number);
+    const [h, m] = UPDATE_SLOTS_VN[i].split(":").map(Number);
+    assert.equal((hourUtc + 7) % 24, h, c);
+    assert.equal(min, m, c);
+  }
 });
 
-test("lần cập nhật kế tiếp: trước 07:07 là hôm nay, từ 07:07 là ngày mai", () => {
-  const vn = (iso: string) => new Date(`${iso}+07:00`);
-  assert.deepEqual(nextUpdate(vn("2026-12-02T06:59:00")), { date: "2026-12-02", time: "07:07" });
-  assert.deepEqual(nextUpdate(vn("2026-12-02T07:06:59")), { date: "2026-12-02", time: "07:07" });
-  assert.deepEqual(nextUpdate(vn("2026-12-02T07:07:00")), { date: "2026-12-03", time: "07:07" });
-  assert.deepEqual(nextUpdate(vn("2026-12-02T23:59:00")), { date: "2026-12-03", time: "07:07" });
-  assert.deepEqual(nextUpdate(vn("2026-12-31T20:00:00")), { date: "2027-01-01", time: "07:07" }, "qua năm mới");
-  assert.deepEqual(nextUpdate(vn("2026-12-03T00:30:00")), { date: "2026-12-03", time: "07:07" }, "sau nửa đêm giờ VN vẫn là ngày VN mới");
+test("đã có dữ liệu hôm nay: lần kế tiếp là 07:07 ngày mai", () => {
+  assert.deepEqual(nextUpdate(vn("2026-12-03T08:00:00"), "2026-12-03"), { date: "2026-12-04", time: "07:07" });
+  assert.deepEqual(nextUpdate(vn("2026-12-03T07:10:00"), "2026-12-03"), { date: "2026-12-04", time: "07:07" });
+});
+
+test("chưa có dữ liệu hôm nay: lần kế tiếp là lượt còn lại trong sáng, hết lượt thì sang mai", () => {
+  const y = "2026-12-02";
+  assert.deepEqual(nextUpdate(vn("2026-12-03T06:00:00"), y), { date: "2026-12-03", time: "07:07" });
+  assert.deepEqual(nextUpdate(vn("2026-12-03T07:20:00"), y), { date: "2026-12-03", time: "07:37" });
+  assert.deepEqual(nextUpdate(vn("2026-12-03T08:00:00"), y), { date: "2026-12-03", time: "09:17" });
+  assert.deepEqual(nextUpdate(vn("2026-12-03T16:00:00"), y), { date: "2026-12-04", time: "07:07" });
+  assert.deepEqual(nextUpdate(vn("2026-12-31T23:59:00"), "2026-12-31"), { date: "2027-01-01", time: "07:07" }, "qua năm mới");
+});
+
+test("không biết ngày dữ liệu (trang khác): như trước, trước 07:07 là hôm nay", () => {
+  assert.deepEqual(nextUpdate(vn("2026-12-03T06:59:00")), { date: "2026-12-03", time: "07:07" });
+  assert.deepEqual(nextUpdate(vn("2026-12-03T06:59:00"), null), { date: "2026-12-03", time: "07:07" });
 });
 
 test("không phụ thuộc múi giờ của máy: tính theo UTC", () => {
-  assert.equal(formatNextUpdate(new Date("2026-12-01T23:30:00Z")), "07:07 ngày 02/12/2026"); // 06:30 giờ VN
-  assert.equal(formatNextUpdate(new Date("2026-12-02T00:30:00Z")), "07:07 ngày 03/12/2026"); // 07:30 giờ VN
+  assert.equal(formatNextUpdate(new Date("2026-12-01T23:30:00Z"), "2026-12-01"), "07:07 ngày 02/12/2026"); // 06:30 VN
+  assert.equal(formatNextUpdate(new Date("2026-12-02T00:30:00Z"), "2026-12-02"), "07:07 ngày 03/12/2026"); // 07:30 VN, đã có
+});
+
+test("báo bản tin sáng nay chưa có: chỉ khi đã qua 07:37 và dữ liệu là ngày cũ", () => {
+  assert.equal(missedTodayMessage(vn("2026-12-03T07:30:00"), "2026-12-02"), null, "còn lượt 07:37");
+  assert.match(missedTodayMessage(vn("2026-12-03T09:00:00"), "2026-12-02")!, /sáng nay \(03\/12\/2026\) chưa có.*02\/12\/2026/);
+  assert.equal(missedTodayMessage(vn("2026-12-03T09:00:00"), "2026-12-03"), null);
+  assert.equal(missedTodayMessage(vn("2026-12-03T09:00:00"), null), null);
 });

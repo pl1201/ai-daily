@@ -14,6 +14,13 @@
 - **Đã chạy thật trên GitHub (2026-12-02):** CI xanh, `daily` với nguồn tin quant (15 tin từ 5 nguồn), `quant-evening` (bỏ qua gửi vì thiếu secret).
 - **Chưa kiểm chứng:** gửi Telegram thật, cron `quant-evening` nhiều ngày liên tiếp, thiết bị thật. Bài xác suất và bài học chờ chủ dự án duyệt.
 
+### Bảo đảm cập nhật 7h sáng (2026-12-03)
+
+- Phát hiện: 3 mốc lịch đầu tiên (06:07 và 19:27 ngày 2/12, 07:07 ngày 3/12) đều không chạy dù cấu hình đúng; sau đó lịch chạy nhưng trễ (19:27 → 22:11 ngày 3/12; 07:07 → 07:47 ngày 4/12). Tài liệu GitHub nói lịch có thể trễ hoặc bị bỏ khi tải cao.
+- `daily` có 3 lượt mỗi sáng (07:07, 07:37, 09:17 giờ VN) và job `gate` bỏ qua lượt theo lịch khi đã có dữ liệu hôm nay (không crawl hai lần, không gửi Telegram hai lần).
+- Trang Hôm nay và /status: "Lần kế tiếp" tính theo các lượt còn lại trong sáng; quá 07:37 mà chưa có bản tin hôm nay thì ghi rõ. Sửa lỗi cũ: trước đây trang ghi "lần kế tiếp: ngày mai" dù sáng nay chưa cập nhật.
+- `scripts/kick-daily.ps1`: dự phòng tùy chọn bằng Task Scheduler trên máy bạn (runbook mục 4b).
+
 ### Đồng bộ, buổi học dẫn đường, duyệt nội dung, sức khỏe (2026-12-02)
 
 - **Đồng bộ Gist mã hóa** (Cài đặt): gộp theo hợp tiến độ AI/Ops và Quant giữa các thiết bị; mã hóa PBKDF2 → AES-GCM trong trình duyệt vì Gist "bí mật" không riêng tư; token mặc định chỉ ở sessionStorage. Kiểm bằng GitHub giả (hai thiết bị, sai mật khẩu, lỗi 401/403/404). Chưa kiểm với GitHub thật. ADR-0008.

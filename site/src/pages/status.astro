@@ -16,7 +16,7 @@ const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e
   <header class="page-head">
     <h1>Trạng thái</h1>
     <p class="sub">Lần chạy gần nhất và tình trạng từng nguồn.</p>
-    <p class="update-status" role="status"><span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate()}.</span></p>
+    <p class="update-status" id="update-status" role="status" data-day={day?.date}><span aria-hidden="true">⟳</span> {UPDATE_TEXT} <span id="next-update">Lần kế tiếp: {formatNextUpdate(new Date(), day?.date ?? null)}.</span> <strong id="missed-update" hidden></strong></p>
   </header>
 
   {

@@ -1,11 +1,14 @@
 name: daily
 
-# 07:07 giờ Việt Nam (00:07 UTC). Tránh đầu giờ vì lúc đó Actions tải cao, cron dễ trễ hoặc bị bỏ.
-# Giao diện nói "mỗi ngày lúc 7h sáng" (site/src/lib/update-schedule.ts, có test khớp với dòng cron này).
+# 07:07 giờ Việt Nam (00:07 UTC), thử lại 07:37 và 09:17. Lịch GitHub "có thể trễ" và lượt có thể "bị bỏ" khi tải cao
+# (tài liệu chính thức), nên có 3 lượt; job `gate` bỏ qua lượt theo lịch khi đã có dữ liệu hôm nay (runbook mục 4b).
+# Tránh đầu giờ vì lúc đó Actions tải cao. Giao diện đọc cùng các mốc này (site/src/lib/update-schedule.ts, có test).
 # Build và deploy nằm CÙNG workflow: commit bằng GITHUB_TOKEN không kích hoạt workflow khác.
 on:
   schedule:
     - cron: "7 0 * * *"
+    - cron: "37 0 * * *"
+    - cron: "17 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +19,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    # Lượt theo lịch chỉ chạy khi chưa có dữ liệu hôm nay; chạy tay luôn chạy. Chỉ cần Python có sẵn trên runner.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: decide
+        run: python3 -m crawler.should_run
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+
   crawl:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
