@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-02",
+  "latest": "2026-12-04",
   "days": [
+    {
+      "date": "2026-12-04",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "llm-engineering/hybrid-search-and-reranking"
+    },
     {
       "date": "2026-12-02",
       "items": 73,
