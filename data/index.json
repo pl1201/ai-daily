@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-04",
+  "latest": "2026-12-05",
   "days": [
+    {
+      "date": "2026-12-05",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "evaluation-stats/confidence-intervals-for-evals"
+    },
     {
       "date": "2026-12-04",
       "items": 75,
