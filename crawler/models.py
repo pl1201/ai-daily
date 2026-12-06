@@ -6,7 +6,7 @@ from datetime import date as Date
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
 
 SCHEMA_VERSION = 1
 
@@ -37,6 +37,8 @@ class Item(BaseModel):
     related_lessons: list[str] = Field(default_factory=list)
     related_terms: list[str] = Field(default_factory=list)
     also_on: list[str] = Field(default_factory=list)
+    # Abstract đầy đủ (paper). Không nằm trong file ngày (không serialize); ghi riêng vào abstracts/ (ADR-0010).
+    _abstract: str | None = PrivateAttr(default=None)
 
 
 class SourceStatus(BaseModel):

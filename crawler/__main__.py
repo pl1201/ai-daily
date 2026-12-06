@@ -10,7 +10,7 @@ from pathlib import Path
 
 import yaml
 
-from crawler import http, storage
+from crawler import abstracts, http, storage
 from crawler.agent import editor as agent_editor
 from crawler.agent.providers import ProviderError, make_provider
 from crawler.pipeline.rank import load_interests
@@ -63,6 +63,15 @@ def main(argv: list[str] | None = None) -> int:
     except storage.SchemaError as exc:
         logging.error("Dữ liệu sai schema, không ghi file: %s", exc)
         return 2
+
+    # Abstract đầy đủ của paper đã vào bản tin (ADR-0010). Lỗi ở đây không được làm hỏng lần chạy.
+    try:
+        abs_path, added = abstracts.append(
+            Path(os.environ.get("ABSTRACTS_DIR", data_dir.parent / "abstracts")), day
+        )
+        logging.info("abstract: thêm %d dòng vào %s", added, abs_path.name)
+    except OSError as exc:
+        logging.warning("không ghi được abstract: %s", exc)
 
     summary = {n: (s.status, s.count) for n, s in day.sources.items()}
     logging.info("Đã ghi %s | nguồn: %s", path, summary)

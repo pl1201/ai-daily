@@ -170,6 +170,10 @@ Tách hẳn khỏi `ai-daily:v1` để thẻ ôn tập quant không lẫn với 
 
 File export là `{app: "ai-daily-quant", exported_at, state}`; nhập nhầm file của phần AI/Ops (`app: "ai-daily"`) bị từ chối.
 
+### `abstracts/YYYY-MM.jsonl` (ADR-0010)
+
+Mỗi dòng là một paper đã vào bản tin (paper AI và arXiv q-fin): `{"id", "url", "title", "source", "date", "abstract"}`. `abstract` là toàn văn abstract lấy từ feed/API arXiv hoặc HF Daily Papers (điều khoản arXiv cho phép lưu metadata). Không trùng `id` trong cùng tháng. Dùng cho trích xuất tri thức chạy theo lô trên máy; site không đọc file này.
+
 ### `quant/problems/_results.json`
 
 Sinh bởi `make verify-problems ARGS=--write`: `{z_max, problems: {slug: {n, estimate, se, z, answer, ok}}}`. CI chạy lại mô phỏng và so (đáp án đổi mà chưa cập nhật file này là lỗi).

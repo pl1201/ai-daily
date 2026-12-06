@@ -84,6 +84,19 @@ export function listAllDays(): { date: string; items: number; archived: boolean 
   return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
+/** Mọi ngày (data/ và archive/) dưới dạng bản ghi vận hành, cho số liệu ở /status (ADR-0010). */
+export function loadOpsRecords(): { date: string; generated_at: string; trigger: string; sources: Record<string, string> }[] {
+  return listAllDays()
+    .map((d) => loadDay(d.date))
+    .filter((d): d is DailyData => d !== null)
+    .map((d) => ({
+      date: d.date,
+      generated_at: d.generated_at,
+      trigger: d.run.trigger,
+      sources: Object.fromEntries(Object.entries(d.sources).map(([k, v]) => [k, v.status])),
+    }));
+}
+
 /** Trạng thái nguồn của `n` ngày gần nhất (mới nhất trước), để tính số ngày lỗi liên tiếp. */
 export function loadRecentStatuses(n = 14): Record<string, string>[] {
   const out: Record<string, string>[] = [];

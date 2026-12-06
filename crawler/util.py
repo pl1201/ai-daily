@@ -42,6 +42,14 @@ def short_summary(text: str | None, max_sentences: int = 2, max_chars: int = 300
     return out
 
 
+def clean_text(text: str | None, max_chars: int = 5000) -> str:
+    """Toàn văn ngắn (ví dụ abstract): bỏ thẻ HTML đơn giản, gộp khoảng trắng, giới hạn độ dài."""
+    if not text:
+        return ""
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip()[:max_chars]
+
+
 def setup_console() -> None:
     """Console Windows mặc định cp1252 không in được tiếng Việt: ép stdout/stderr sang UTF-8."""
     for stream in (sys.stdout, sys.stderr):

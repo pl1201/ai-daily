@@ -63,6 +63,8 @@ jobs:
           git add --all -- data
           # archive/ chỉ tồn tại khi đã có dữ liệu cũ hơn 90 ngày; `git add` thư mục không có sẽ lỗi.
           if [ -d archive ]; then git add --all -- archive; fi
+          # abstracts/ (ADR-0010): abstract đầy đủ của paper đã vào bản tin.
+          if [ -d abstracts ]; then git add --all -- abstracts; fi
           if git diff --cached --quiet; then
             echo "Không có thay đổi dữ liệu."
             exit 0

@@ -2,6 +2,12 @@
 
 ## [Chưa phát hành]
 
+### Đường ống tri thức, bước 1 (2026-12-06, ADR-0010)
+
+- Lưu **abstract đầy đủ** của paper (arXiv, HF Daily Papers, arXiv quant) vào `abstracts/YYYY-MM.jsonl`, không trùng id; file ngày vẫn chỉ giữ tóm tắt ≤ 300 ký tự. Đây là dữ liệu cho trích xuất đồ thị tri thức và đánh giá xếp hạng ở các bước sau.
+- Trang `/status` có mục **Số liệu vận hành**: số ngày có bản tin trên khoảng, ngày thiếu, chuỗi ngày, lượt theo lịch/chạy tay, độ trễ trung vị và lớn nhất so với 07:07, tỉ lệ thành công từng nguồn.
+- Chưa làm (chờ dữ liệu hoặc cài đặt): agent Ollama và bộ đánh giá ~100 mục, khử trùng ngữ nghĩa, đồ thị tri thức, đánh giá xếp hạng.
+
 ### Giai đoạn 7 – Mục Quant (2026-12-02)
 
 - **Q0:** `QUANT.md`, `docs/quant.md`, hai luồng 4.7 và 4.8 trong `docs/flows.md`, ADR-0006.

@@ -15,7 +15,7 @@ from crawler import http
 from crawler.adapters.arxiv import abs_url
 from crawler.adapters.base import Adapter
 from crawler.models import Item
-from crawler.util import make_id, parse_iso, short_summary
+from crawler.util import clean_text, make_id, parse_iso, short_summary
 
 API = "https://huggingface.co/api/daily_papers"
 
@@ -48,17 +48,17 @@ class HfPapers(Adapter):
                 continue
             url = abs_url(f"/abs/{paper['id']}")
             tags = ["hf-daily-papers"] + (["has-code"] if paper.get("githubRepo") else [])
-            items.append(
-                Item(
-                    id=make_id(url),
-                    title=title,
-                    url=url,
-                    source=self.name,
-                    category=self.config["category"],
-                    published_at=parse_iso(paper["publishedAt"]),
-                    metrics={"upvotes": int(paper.get("upvotes") or 0)},
-                    tags=tags,
-                    summary=short_summary(paper.get("summary") or row.get("summary")),
-                )
+            item = Item(
+                id=make_id(url),
+                title=title,
+                url=url,
+                source=self.name,
+                category=self.config["category"],
+                published_at=parse_iso(paper["publishedAt"]),
+                metrics={"upvotes": int(paper.get("upvotes") or 0)},
+                tags=tags,
+                summary=short_summary(paper.get("summary") or row.get("summary")),
             )
+            item._abstract = clean_text(paper.get("summary") or row.get("summary"))
+            items.append(item)
         return items

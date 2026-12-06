@@ -17,7 +17,7 @@ from crawler import http
 from crawler.adapters import feed
 from crawler.adapters.base import Adapter
 from crawler.models import Item
-from crawler.util import make_id, short_summary
+from crawler.util import clean_text, make_id, short_summary
 
 log = logging.getLogger("crawler.arxiv")
 
@@ -72,18 +72,18 @@ class Arxiv(Adapter):
             if "/abs/" not in entry_id or not title or published < oldest:
                 continue
             url = abs_url(entry_id)
-            items.append(
-                Item(
-                    id=make_id(url),
-                    title=title,
-                    url=url,
-                    source=self.name,
-                    category=cfg["category"],
-                    published_at=published,
-                    tags=feed.entry_tags(entry, limit=4),
-                    summary=feed.entry_summary(entry),
-                )
+            item = Item(
+                id=make_id(url),
+                title=title,
+                url=url,
+                source=self.name,
+                category=cfg["category"],
+                published_at=published,
+                tags=feed.entry_tags(entry, limit=4),
+                summary=feed.entry_summary(entry),
             )
+            item._abstract = clean_text(entry.get("summary"))
+            items.append(item)
         return items
 
     def _fetch_feed(self, client: httpx.Client, now: datetime) -> list[Item]:
@@ -113,18 +113,18 @@ class Arxiv(Adapter):
             if "/abs/" not in link or not title or published < oldest:
                 continue
             url_abs = abs_url(link)
-            items.append(
-                Item(
-                    id=make_id(url_abs),
-                    title=title,
-                    url=url_abs,
-                    source=self.name,
-                    category=cfg["category"],
-                    published_at=published,
-                    tags=feed.entry_tags(entry, limit=4),
-                    summary=short_summary(m.group(2)),
-                )
+            item = Item(
+                id=make_id(url_abs),
+                title=title,
+                url=url_abs,
+                source=self.name,
+                category=cfg["category"],
+                published_at=published,
+                tags=feed.entry_tags(entry, limit=4),
+                summary=short_summary(m.group(2)),
             )
+            item._abstract = clean_text(m.group(2))
+            items.append(item)
             if len(items) >= cfg.get("feed_limit", 500):
                 break
         return items

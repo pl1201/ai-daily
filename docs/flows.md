@@ -19,6 +19,7 @@
 - [4.12 Luồng duyệt nội dung nháp](#412-luồng-duyệt-nội-dung-nháp)
 - [4.13 Luồng theo dõi sức khỏe](#413-luồng-theo-dõi-sức-khỏe)
 - [4.14 Luồng đào sâu một chủ đề](#414-luồng-đào-sâu-một-chủ-đề)
+- [4.15 Đường ống tri thức](#415-đường-ống-tri-thức)
 
 ---
 
@@ -505,3 +506,32 @@ gia sư AI sai ở đâu]
 | Gói, lint, chạy lời giải mẫu | `deepdives/*.md`, `deepdives/*_solution.py`, `crawler/deepdives.py` (`make deepdive-lint`) |
 | Prompt gia sư, trạng thái, xuất .md | `site/src/lib/deepdive.ts`, `site/src/lib/deep-state.ts` |
 | Trang | `site/src/pages/dao-sau/index.astro`, `site/src/pages/dao-sau/[slug].astro`, `site/src/pages/dao-sau/tu-paper.astro` |
+
+---
+
+## 4.15 Đường ống tri thức
+
+```mermaid
+flowchart LR
+  subgraph Actions[GitHub Actions, CPU, hằng ngày]
+    C[Crawl] --> D[data/ngày.json]
+    C --> A[abstracts/YYYY-MM.jsonl
+abstract đầy đủ của paper đã chọn]
+    D --> O[Số liệu vận hành ở /status]
+  end
+  subgraph Local[Máy chủ dự án, GPU 8 GB, hằng tuần]
+    A --> X[Trích xuất bằng LLM qua Ollama
+model, dataset, benchmark, kết quả]
+    X --> G[Gộp thực thể, knowledge graph]
+    G --> R[Báo cáo tuần có trích dẫn]
+  end
+  R -->|commit| D
+  L[Trang gán nhãn trên site] -->|xuất JSON, commit| E[eval/labels/] --> M[Đo precision, recall, F1, nDCG
+kèm bootstrap CI]
+```
+
+| Bước | File |
+| --- | --- |
+| Lưu abstract | `crawler/abstracts.py`, `crawler/__main__.py`, `crawler/adapters/arxiv.py`, `crawler/adapters/hf_papers.py`, bước commit trong `.github/workflows/daily.yml` |
+| Số liệu vận hành | `site/src/lib/ops-metrics.ts`, `loadOpsRecords` trong `site/src/lib/data.ts`, `site/src/pages/status.astro` |
+| Trích xuất, gộp, báo cáo, gán nhãn, đánh giá | chưa có (bước 2-4 của ADR-0010) |

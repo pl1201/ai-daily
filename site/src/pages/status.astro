@@ -2,12 +2,15 @@
 import Base from "../layouts/Base.astro";
 import { formatDateTime, loadIndex, loadLatest, loadRecentStatuses, sourceLabel } from "../lib/data";
 import { STREAK_WARN, failureStreaks } from "../lib/health";
+import { fmtMinutes, opsMetrics } from "../lib/ops-metrics";
+import { loadOpsRecords } from "../lib/data";
 import { UPDATE_TEXT, formatNextUpdate } from "../lib/update-schedule";
 
 const day = loadLatest();
 const index = loadIndex();
 const rows = day ? Object.entries(day.sources) : [];
 const streaks = failureStreaks(loadRecentStatuses(14));
+const ops = opsMetrics(loadOpsRecords());
 const alerting = Object.entries(streaks).filter(([, n]) => n >= STREAK_WARN);
 const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e5 : null;
 ---
@@ -64,6 +67,35 @@ const ageHours = day ? (Date.now() - new Date(day.generated_at).getTime()) / 36e
             ))}
           </tbody>
         </table>
+
+        <h2 id="ops">Số liệu vận hành</h2>
+        <dl class="facts">
+          <div><dt>Ngày có bản tin</dt><dd>{ops.days}/{ops.span}</dd></div>
+          <div><dt>Chuỗi ngày liên tiếp</dt><dd>{ops.streak}</dd></div>
+          <div><dt>Lượt theo lịch / chạy tay</dt><dd>{ops.scheduled} / {ops.manual}</dd></div>
+          <div><dt>Trễ so với 07:07 (trung vị)</dt><dd>{fmtMinutes(ops.delayMedian)}</dd></div>
+          <div><dt>Trễ lớn nhất</dt><dd>{fmtMinutes(ops.delayMax)}</dd></div>
+        </dl>
+        {ops.missing.length > 0 && <p class="muted">Ngày không có bản tin: {ops.missing.join(", ")}.</p>}
+        <div class="table-scroll">
+          <table id="ops-sources">
+            <thead><tr><th>Nguồn</th><th class="num">Thành công</th><th class="num">Lỗi</th><th class="num">Tỉ lệ</th></tr></thead>
+            <tbody>
+              {ops.sources.map((s) => (
+                <tr>
+                  <td>{sourceLabel(s.name)}</td>
+                  <td class="num">{s.ok}</td>
+                  <td class="num">{s.failed}</td>
+                  <td class="num">{s.rate === null ? "—" : `${Math.round(s.rate * 100)}%`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="caption">
+          <b>Bảng.</b> Tính từ mọi file ngày trong <code>data/</code> và <code>archive/</code>. Độ trễ chỉ tính lượt chạy theo lịch, so với 07:07 giờ VN;
+          ngày bị chạy tay đè lên thì không tính. Nguồn tệ nhất xếp trước.
+        </p>
 
         <h2>Các ngày gần đây</h2>
         <table>

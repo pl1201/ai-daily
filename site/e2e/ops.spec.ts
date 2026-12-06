@@ -299,3 +299,15 @@ test.describe("Theo dõi sức khỏe", () => {
     await expect(page.locator(".footer-links").getByRole("link", { name: "Duyệt nội dung" })).toBeVisible();
   });
 });
+
+test.describe("Số liệu vận hành", () => {
+  test("/status có số ngày, chuỗi ngày, độ trễ và bảng tỉ lệ thành công từng nguồn", async ({ page }) => {
+    await page.goto("status");
+    await expect(page.getByRole("heading", { name: "Số liệu vận hành" })).toBeVisible();
+    await expect(page.locator("#ops ~ .facts")).toContainText("Ngày có bản tin");
+    const rows = page.locator("#ops-sources tbody tr");
+    expect(await rows.count()).toBeGreaterThan(5);
+    const rates = await rows.locator("td:last-child").allTextContents();
+    expect(rates.every((r) => /^(\d{1,3}%|—)$/.test(r.trim()))).toBe(true);
+  });
+});
