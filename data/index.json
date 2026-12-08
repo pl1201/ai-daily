@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-07",
+  "latest": "2026-12-08",
   "days": [
+    {
+      "date": "2026-12-08",
+      "items": 75,
+      "sources_failed": [
+        "rss:quantocracy"
+      ],
+      "lesson": "devops-sre/kubernetes-resources-and-gpu-scheduling"
+    },
     {
       "date": "2026-12-07",
       "items": 75,
