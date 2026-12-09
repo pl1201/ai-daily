@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-08",
+  "latest": "2026-12-09",
   "days": [
+    {
+      "date": "2026-12-09",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "ai-ml-foundations/mixed-precision-and-numerics"
+    },
     {
       "date": "2026-12-08",
       "items": 75,
