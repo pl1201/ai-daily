@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-09",
+  "latest": "2026-12-10",
   "days": [
+    {
+      "date": "2026-12-10",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "llm-engineering/tool-calling-and-agent-loop"
+    },
     {
       "date": "2026-12-09",
       "items": 75,
