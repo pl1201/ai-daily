@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-10",
+  "latest": "2026-12-11",
   "days": [
+    {
+      "date": "2026-12-11",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "evaluation-stats/paired-model-comparison"
+    },
     {
       "date": "2026-12-10",
       "items": 75,
