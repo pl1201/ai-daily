@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-11",
+  "latest": "2026-12-12",
   "days": [
+    {
+      "date": "2026-12-12",
+      "items": 73,
+      "sources_failed": [],
+      "lesson": "inference-optimization/speculative-decoding"
+    },
     {
       "date": "2026-12-11",
       "items": 75,
