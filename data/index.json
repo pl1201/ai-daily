@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-12",
+  "latest": "2026-12-13",
   "days": [
+    {
+      "date": "2026-12-13",
+      "items": 71,
+      "sources_failed": [],
+      "lesson": "mlops/drift-detection-and-monitoring"
+    },
     {
       "date": "2026-12-12",
       "items": 73,
