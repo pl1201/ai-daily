@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-13",
+  "latest": "2026-12-14",
   "days": [
+    {
+      "date": "2026-12-14",
+      "items": 67,
+      "sources_failed": [],
+      "lesson": "devops-sre/ci-cd-github-actions-deploy"
+    },
     {
       "date": "2026-12-13",
       "items": 71,
