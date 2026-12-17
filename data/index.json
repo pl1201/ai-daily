@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-16",
+  "latest": "2026-12-17",
   "days": [
+    {
+      "date": "2026-12-17",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "evaluation-stats/llm-as-judge-pitfalls"
+    },
     {
       "date": "2026-12-16",
       "items": 75,
