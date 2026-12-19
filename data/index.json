@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-18",
+  "latest": "2026-12-19",
   "days": [
+    {
+      "date": "2026-12-19",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "mlops/ci-cd-for-ml-pipelines"
+    },
     {
       "date": "2026-12-18",
       "items": 75,
