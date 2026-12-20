@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-19",
+  "latest": "2026-12-20",
   "days": [
+    {
+      "date": "2026-12-20",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "devops-sre/slo-sli-error-budgets"
+    },
     {
       "date": "2026-12-19",
       "items": 75,
