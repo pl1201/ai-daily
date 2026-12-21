@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-20",
+  "latest": "2026-12-21",
   "days": [
+    {
+      "date": "2026-12-21",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "ai-ml-foundations/lora-and-qlora-finetuning"
+    },
     {
       "date": "2026-12-20",
       "items": 75,
