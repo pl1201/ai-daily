@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-22",
+  "latest": "2026-12-23",
   "days": [
+    {
+      "date": "2026-12-23",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "evaluation-stats/pairwise-ranking-bradley-terry"
+    },
     {
       "date": "2026-12-22",
       "items": 75,
