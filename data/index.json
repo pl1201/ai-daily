@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-23",
+  "latest": "2026-12-24",
   "days": [
+    {
+      "date": "2026-12-24",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "inference-optimization/flash-attention-io-awareness"
+    },
     {
       "date": "2026-12-23",
       "items": 75,
