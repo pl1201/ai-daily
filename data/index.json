@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-25",
+  "latest": "2026-12-26",
   "days": [
+    {
+      "date": "2026-12-26",
+      "items": 75,
+      "sources_failed": [],
+      "lesson": "devops-sre/prometheus-grafana-monitoring"
+    },
     {
       "date": "2026-12-25",
       "items": 75,
