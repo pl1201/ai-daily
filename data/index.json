@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-26",
+  "latest": "2026-12-27",
   "days": [
+    {
+      "date": "2026-12-27",
+      "items": 73,
+      "sources_failed": [],
+      "lesson": "ai-ml-foundations/transformer-compute-and-memory"
+    },
     {
       "date": "2026-12-26",
       "items": 75,
