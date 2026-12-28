@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-27",
+  "latest": "2026-12-28",
   "days": [
+    {
+      "date": "2026-12-28",
+      "items": 69,
+      "sources_failed": [
+        "rss:quantinsti"
+      ],
+      "lesson": "llm-engineering/rag-pipeline-design"
+    },
     {
       "date": "2026-12-27",
       "items": 73,
