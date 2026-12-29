@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-28",
+  "latest": "2026-12-29",
   "days": [
+    {
+      "date": "2026-12-29",
+      "items": 74,
+      "sources_failed": [],
+      "lesson": "evaluation-stats/eval-set-design-and-contamination"
+    },
     {
       "date": "2026-12-28",
       "items": 69,
