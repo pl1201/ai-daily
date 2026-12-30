@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-29",
+  "latest": "2026-12-30",
   "days": [
+    {
+      "date": "2026-12-30",
+      "items": 69,
+      "sources_failed": [],
+      "lesson": "inference-optimization/kv-cache-and-paged-attention"
+    },
     {
       "date": "2026-12-29",
       "items": 74,
