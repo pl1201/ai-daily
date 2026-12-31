@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2026-12-30",
+  "latest": "2026-12-31",
   "days": [
+    {
+      "date": "2026-12-31",
+      "items": 70,
+      "sources_failed": [],
+      "lesson": "mlops/experiment-tracking-and-reproducibility"
+    },
     {
       "date": "2026-12-30",
       "items": 69,
