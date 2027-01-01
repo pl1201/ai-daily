@@ -1,0 +1,1967 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:20:20.453574Z",
+  "run": {
+    "run_id": "0b4f99c0ccc1",
+    "trigger": "schedule",
+    "duration_s": 32.08,
+    "agent": null
+  },
+  "sources": {
+    "hackernews": {
+      "status": "ok",
+      "count": 50,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "lobsters": {
+      "status": "ok",
+      "count": 4,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "devto": {
+      "status": "ok",
+      "count": 111,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "github": {
+      "status": "ok",
+      "count": 37,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "arxiv": {
+      "status": "ok",
+      "count": 100,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "hf_papers": {
+      "status": "ok",
+      "count": 50,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "arxiv_quant": {
+      "status": "ok",
+      "count": 19,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "github_quant": {
+      "status": "ok",
+      "count": 35,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:openai": {
+      "status": "ok",
+      "count": 0,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:deepmind": {
+      "status": "ok",
+      "count": 1,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:google-research": {
+      "status": "ok",
+      "count": 0,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:google-ai": {
+      "status": "ok",
+      "count": 3,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:huggingface": {
+      "status": "ok",
+      "count": 1,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:pytorch": {
+      "status": "ok",
+      "count": 2,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:mistral": {
+      "status": "ok",
+      "count": 0,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:nvidia": {
+      "status": "ok",
+      "count": 0,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:meta-engineering": {
+      "status": "ok",
+      "count": 0,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:aws-ml": {
+      "status": "ok",
+      "count": 10,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:quantocracy": {
+      "status": "ok",
+      "count": 7,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:quantpedia": {
+      "status": "ok",
+      "count": 5,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    },
+    "rss:quantinsti": {
+      "status": "ok",
+      "count": 7,
+      "error": null,
+      "fetched_at": "2027-01-01T06:20:20.453574Z"
+    }
+  },
+  "headline": null,
+  "lesson_of_the_day": "devops-sre/docker-image-best-practices",
+  "sections": {
+    "dev_news": [
+      {
+        "id": "a2cd9b16932b",
+        "title": "What Engineering Teams Should Plan for Agentic AI in 2027",
+        "url": "https://dev.to/startupcafe/what-engineering-teams-should-plan-for-agentic-ai-in-2027-13in",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T07:16:38Z",
+        "score": 78.4,
+        "metrics": {
+          "reactions": 34,
+          "comments": 2
+        },
+        "tags": [
+          "ai",
+          "agents",
+          "python",
+          "architecture"
+        ],
+        "summary": "Build an agentic AI roadmap from the parts your agents share, with a tested Python script that puts agents, shared parts and outside dates on one calendar.",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "fd82ef929fc6",
+        "title": "\"Good Enough\" Local Inference on Mac",
+        "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-12-31T14:04:36Z",
+        "score": 74.4,
+        "metrics": {
+          "points": 260,
+          "comments": 152
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "260 điểm, 152 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "fa555dc26e80",
+        "title": "Your AI Evaluation Score Improved. Did the Model Actually Get Better?",
+        "url": "https://dev.to/katul1512/your-ai-evaluation-score-improved-did-the-model-actually-get-better-22k0",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2027-01-01T03:28:47Z",
+        "score": 72.3,
+        "metrics": {
+          "reactions": 5,
+          "comments": 1
+        },
+        "tags": [
+          "ai",
+          "machinelearning",
+          "rag",
+          "software"
+        ],
+        "summary": "Why benchmark improvements can hide regressions in real-world AI performance. There is something...",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/confidence-intervals-for-evals",
+          "evaluation-stats/eval-set-design-and-contamination",
+          "evaluation-stats/llm-as-judge-pitfalls"
+        ],
+        "related_terms": [
+          "rag"
+        ],
+        "also_on": []
+      },
+      {
+        "id": "c4f410120668",
+        "title": "My AI Agent Follows Instructions. Even the Malware's.",
+        "url": "https://dev.to/startupcafe/my-ai-agent-follows-instructions-even-the-malwares-3n9f",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T16:18:36Z",
+        "score": 71.3,
+        "metrics": {
+          "reactions": 12,
+          "comments": 26
+        },
+        "tags": [
+          "ai",
+          "opensource",
+          "cli",
+          "security"
+        ],
+        "summary": "On December 21, security researchers disclosed something that should bother every developer using an...",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "0f09211740f4",
+        "title": "The newest Claude is on AWS. If your data stays in the UK, you want the older one",
+        "url": "https://dev.to/ndcodes/the-newest-claude-is-on-aws-if-your-data-stays-in-the-uk-you-want-the-older-one-4cgc",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T06:17:41Z",
+        "score": 71.2,
+        "metrics": {
+          "reactions": 45,
+          "comments": 19
+        },
+        "tags": [
+          "aws",
+          "ai",
+          "discuss",
+          "cloud"
+        ],
+        "summary": "Claude Opus 5.6 and Sonnet 5.6 are now on Amazon Bedrock, the AWS service for calling AI models. If...",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "a0ab6fc57c44",
+        "title": "Regex or a language model?",
+        "url": "https://dev.to/nanziegee/regex-or-a-language-model-21l8",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T08:04:12Z",
+        "score": 69.3,
+        "metrics": {
+          "reactions": 36,
+          "comments": 6
+        },
+        "tags": [
+          "python",
+          "ai",
+          "regex",
+          "beginners"
+        ],
+        "summary": "You have a pile of text and you need something out of it. Do you write a regular expression or send...",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1a2c872691ab",
+        "title": "Legacy Architecture vs. Modern Models: Modernizing the Core Before Ingesting the Cloud",
+        "url": "https://dev.to/debashish_ghosal/legacy-architecture-vs-modern-models-modernizing-the-core-before-ingesting-the-cloud-189m",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T06:00:00Z",
+        "score": 69.0,
+        "metrics": {
+          "reactions": 24,
+          "comments": 2
+        },
+        "tags": [
+          "discuss",
+          "ai",
+          "devops",
+          "architecture"
+        ],
+        "summary": "Legacy Architecture vs. Modern Models: Modernizing the Core Before Ingesting the...",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "f0f5e73fa2f2",
+        "title": "Please Do Not Install Code Generated by LLMs into GNU Packages",
+        "url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-12-31T12:16:33Z",
+        "score": 67.7,
+        "metrics": {
+          "points": 102,
+          "comments": 111
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "102 điểm, 111 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "b0f3e667c3c2",
+        "title": "I Built an Open-Source Android Browser With Zero JNI, a Tablet Split View, and a Built-In MCP Server",
+        "url": "https://dev.to/nandan_das_369/i-built-an-open-source-android-browser-with-zero-jni-a-tablet-split-view-and-a-built-in-mcp-server-166i",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T08:59:29Z",
+        "score": 66.5,
+        "metrics": {
+          "reactions": 11,
+          "comments": 1
+        },
+        "tags": [
+          "android",
+          "opensource",
+          "kotlin",
+          "ai"
+        ],
+        "summary": "How I shipped Crimson Browser v1.0.0 for Android phones and tablets — process-isolated native tabs over stdin/stdout, hardened System WebView fallback, ZIP extensions, and a loopback-only MCP server you can drive over adb forward.",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/training-memory-and-compute-budgeting",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "372165c9265d",
+        "title": "I rebuilt India's monuments in three.js with Claude Opus 5.6, and now they have weather",
+        "url": "https://dev.to/amananandrai/i-rebuilt-indias-monuments-in-threejs-with-claude-opus-56-and-now-they-have-weather-enp",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T11:12:50Z",
+        "score": 66.0,
+        "metrics": {
+          "reactions": 37,
+          "comments": 25
+        },
+        "tags": [
+          "threejs",
+          "javascript",
+          "ai",
+          "showdev"
+        ],
+        "summary": "Claude Opus 5.6 dropped, and my feed filled up with 3D scenes. Realistic-looking ones, made with...",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "d4e2f490801d",
+        "title": "Your Trading Agent Bought Bitcoin Twice. TLA+ Knows Why.",
+        "url": "https://dev.to/copyleftdev/your-trading-agent-bought-bitcoin-twice-tla-knows-why-5ck3",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T06:48:47Z",
+        "score": 65.6,
+        "metrics": {
+          "reactions": 11,
+          "comments": 16
+        },
+        "tags": [
+          "ai",
+          "distributedsystems",
+          "python",
+          "formalmethods"
+        ],
+        "summary": "One Bitcoin order, one saved client ID and an empty order list. Step through the retry that doubles a purchase, then challenge it in 14 TLA+ models.",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1f3e04429abe",
+        "title": "FOSSY 2026: Copyright is bad, actually, and maybe not all the LLMs are by Matthew Garrett",
+        "url": "https://www.youtube.com/watch?v=ec9bL6xDotI",
+        "source": "lobsters",
+        "category": "dev_news",
+        "published_at": "2026-12-31T16:59:06Z",
+        "score": 64.1,
+        "metrics": {},
+        "tags": [
+          "video",
+          "ai"
+        ],
+        "summary": "",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "90f724a692a3",
+        "title": "River-1-Base: 2.66T-parameter open-weight model",
+        "url": "https://river.ai/river-1-base",
+        "source": "hackernews",
+        "category": "dev_news",
+        "published_at": "2026-12-31T18:35:42Z",
+        "score": 64.0,
+        "metrics": {
+          "points": 751,
+          "comments": 181
+        },
+        "tags": [
+          "hacker-news"
+        ],
+        "summary": "751 điểm, 181 bình luận trên Hacker News.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "a7dc1f9d633a",
+        "title": "AI Agents: My Recap of 2026 and an Outlook to 2027",
+        "url": "https://dev.to/expecho/ai-agents-my-recap-of-2026-and-an-outlook-to-2027-42mk",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T12:24:40Z",
+        "score": 63.3,
+        "metrics": {
+          "reactions": 7,
+          "comments": 4
+        },
+        "tags": [
+          "ai",
+          "agents",
+          "devops",
+          "mcp"
+        ],
+        "summary": "2026 was all about the harness. In 2027 I want to close the loop: feed telemetry, customer response and adoption metrics back to the agent.",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c4c3f87dd2cf",
+        "title": "Why I Built a Zero-Dependency Rust Language to Stop AI Agents From Faking Scientific Proofs",
+        "url": "https://dev.to/l4rp7/why-i-built-a-zero-dependency-rust-language-to-stop-ai-agents-from-faking-scientific-proofs-3n2p",
+        "source": "devto",
+        "category": "dev_news",
+        "published_at": "2026-12-31T17:11:26Z",
+        "score": 62.8,
+        "metrics": {
+          "reactions": 5,
+          "comments": 3
+        },
+        "tags": [
+          "ai",
+          "rust",
+          "programming",
+          "opensource"
+        ],
+        "summary": "LLMs are surprisingly good at proposing derivations, PDEs, and formal proof sketches, and dangerously...",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/training-memory-and-compute-budgeting"
+        ],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "ai_news": [
+      {
+        "id": "5ad9c8e16bd3",
+        "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery",
+        "source": "rss:huggingface",
+        "category": "ai_news",
+        "published_at": "2026-12-30T00:00:00Z",
+        "score": 61.3,
+        "metrics": {},
+        "tags": [],
+        "summary": "",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1c94f3bb5a31",
+        "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+        "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+        "source": "rss:aws-ml",
+        "category": "ai_news",
+        "published_at": "2026-12-29T16:50:05Z",
+        "score": 60.1,
+        "metrics": {},
+        "tags": [
+          "advanced-(300)",
+          "amazon-bedrock",
+          "amazon-bedrock-agentcore",
+          "technical-how-to"
+        ],
+        "summary": "Coding agents increasingly run unattended, with no human present to complete a browser sign-in. This post shows how to give each agent its own short-lived, revocable machine identity and governed access to models through Amazon Bedrock AgentCore gateway inference targets, using the OAuth 2.0 client…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "8226824eac57",
+        "title": "From Atomic Contention to 100x Speedups: Redesigning PyTorch’s index_select Backward on AMD GPUs",
+        "url": "https://pytorch.org/blog/from-atomic-contention-to-100x-speedups-redesigning-pytorchs-index_select-backward-on-amd-gpus/",
+        "source": "rss:pytorch",
+        "category": "ai_news",
+        "published_at": "2026-12-29T17:55:00Z",
+        "score": 55.3,
+        "metrics": {},
+        "tags": [
+          "blog"
+        ],
+        "summary": "TL;DR To eliminate severe atomic-addition contention on duplicate-heavy recommendation model batches, Meta and AMD contributors redesigned PyTorch’s index_select backward path on AMD GPUs (AMD Instinct™ MI300X and MI350X) by replacing... The post From Atomic Contention to 100x Speedups: Redesigning…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "b24021b6f9c8",
+        "title": "Reuse Layer: What compounds when AI engineers leave the room",
+        "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+        "source": "rss:aws-ml",
+        "category": "ai_news",
+        "published_at": "2026-12-29T16:52:04Z",
+        "score": 55.2,
+        "metrics": {},
+        "tags": [
+          "advanced-(300)",
+          "amazon-bedrock",
+          "amazon-bedrock-agentcore",
+          "technical-how-to"
+        ],
+        "summary": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find,…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "5b47fd950137",
+        "title": "The latest AI news we announced in December 2026",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+        "source": "rss:google-ai",
+        "category": "ai_news",
+        "published_at": "2026-12-29T15:00:00Z",
+        "score": 49.9,
+        "metrics": {},
+        "tags": [
+          "ai",
+          "gemini-models",
+          "google-labs",
+          "photos"
+        ],
+        "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "0a64d9598dfb",
+        "title": "60 of our biggest announcements in 2026",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+        "source": "rss:google-ai",
+        "category": "ai_news",
+        "published_at": "2026-12-29T15:00:00Z",
+        "score": 44.9,
+        "metrics": {},
+        "tags": [
+          "ai",
+          "gemini-models",
+          "gemini-app",
+          "search"
+        ],
+        "summary": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "409a095bc867",
+        "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+        "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+        "source": "rss:aws-ml",
+        "category": "ai_news",
+        "published_at": "2026-12-31T17:56:15Z",
+        "score": 25.3,
+        "metrics": {},
+        "tags": [
+          "amazon-elastic-block-store-(amazon-ebs)",
+          "announcements",
+          "aws-transform",
+          "intermediate-(200)"
+        ],
+        "summary": "Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the capacity you provision, so migrated volumes can keep their on-premises sizes without paying for empty space. AWS Transform recommends the right EBS volume type for each workload during a migration assessment and…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "repos": [
+      {
+        "id": "9eafbf3503ee",
+        "title": "unicodef1wn/aiskilltree",
+        "url": "https://github.com/unicodef1wn/aiskilltree",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-30T19:40:55Z",
+        "score": 81.5,
+        "metrics": {
+          "stars": 105,
+          "forks": 29
+        },
+        "tags": [
+          "ai-agents",
+          "ai-resources",
+          "artificial-intelligence",
+          "generative-ai",
+          "learning-roadmap",
+          "llm",
+          "machine-learning",
+          "prompt-engineering"
+        ],
+        "summary": "AI learning roadmap with 53,584 resources across 76 skills. Explore AI agents, local LLMs, machine learning and generative AI.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "8a1e8543d959",
+        "title": "melonlee/NeoHub",
+        "url": "https://github.com/melonlee/NeoHub",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-30T01:33:53Z",
+        "score": 81.5,
+        "metrics": {
+          "stars": 156,
+          "forks": 1
+        },
+        "tags": [
+          "ai-agents",
+          "ai-native",
+          "coding-agent",
+          "collaboration",
+          "electron",
+          "group-chat",
+          "image-generation",
+          "knowledge-base"
+        ],
+        "summary": "A self-hosted, AI-native collaboration platform for people and AI agents. Group chat, shared knowledge, image generation, and agent-powered app building.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "9c9c4fc8156d",
+        "title": "alesha-pro/Tundra",
+        "url": "https://github.com/alesha-pro/Tundra",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-26T08:00:49Z",
+        "score": 80.8,
+        "metrics": {
+          "stars": 478,
+          "forks": 68,
+          "stars_delta": 21
+        },
+        "tags": [
+          "ampere",
+          "cuda",
+          "gguf",
+          "inference",
+          "llm",
+          "local-ai",
+          "moe",
+          "openai-compatible"
+        ],
+        "summary": "Ampere-first LLM inference engine.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1c0d6f3388e9",
+        "title": "pusherka999/devops",
+        "url": "https://github.com/pusherka999/devops",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-29T22:47:35Z",
+        "score": 78.2,
+        "metrics": {
+          "stars": 104,
+          "forks": 0
+        },
+        "tags": [
+          "bash",
+          "course",
+          "devops",
+          "docker",
+          "interview-preparation",
+          "kubernetes",
+          "linux",
+          "python"
+        ],
+        "summary": "Интерактивный курс DevOps и SRE для Ubuntu. 24 недели, лабораторные Bash, задачи Python и подготовка к собеседованию.",
+        "why_read": null,
+        "related_lessons": [
+          "devops-sre/docker-image-best-practices",
+          "devops-sre/kubernetes-resources-and-gpu-scheduling"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "9f12aa9d7ffb",
+        "title": "Heman10x-NGU/llama.blood",
+        "url": "https://github.com/Heman10x-NGU/llama.blood",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-25T12:11:51Z",
+        "score": 76.7,
+        "metrics": {
+          "stars": 313,
+          "forks": 39,
+          "stars_delta": 14
+        },
+        "tags": [
+          "anthropic",
+          "apple-silicon",
+          "blood-lang",
+          "claude-code",
+          "cuda",
+          "gguf",
+          "h100",
+          "inference"
+        ],
+        "summary": "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "709e1feffee2",
+        "title": "Aero-by-AI/demiurge",
+        "url": "https://github.com/Aero-by-AI/demiurge",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-29T06:37:25Z",
+        "score": 76.3,
+        "metrics": {
+          "stars": 108,
+          "forks": 13,
+          "stars_delta": 19
+        },
+        "tags": [
+          "cpp",
+          "cpu-inference",
+          "gguf",
+          "inference-engine",
+          "interpretability",
+          "llama-cpp",
+          "llm",
+          "llm-debugger"
+        ],
+        "summary": "Give your AI agent the tools to open up another AI. Through MCP, it asks why a running Qwen4 35B preferred one word, pulls out the attention heads and experts it suspects, reruns the decision and checks itself against random pieces.",
+        "why_read": null,
+        "related_lessons": [
+          "quant-interview/trinh-bay-alpha-va-coding"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "54939bf731f1",
+        "title": "binkljinokef/anthropics-skills",
+        "url": "https://github.com/binkljinokef/anthropics-skills",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-26T20:20:26Z",
+        "score": 75.6,
+        "metrics": {
+          "stars": 206,
+          "forks": 10,
+          "stars_delta": 0
+        },
+        "tags": [
+          "agent-skills",
+          "ai-agents",
+          "claude",
+          "llm",
+          "skill-md",
+          "skills",
+          "python"
+        ],
+        "summary": "What are Agent Skills?",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "d681411f1cfb",
+        "title": "zeeekh35k/agent-browser",
+        "url": "https://github.com/zeeekh35k/agent-browser",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-26T20:19:17Z",
+        "score": 75.6,
+        "metrics": {
+          "stars": 206,
+          "forks": 10,
+          "stars_delta": 0
+        },
+        "tags": [
+          "accessibility",
+          "agent-browser",
+          "ai-agents",
+          "browser",
+          "cli",
+          "llm",
+          "python"
+        ],
+        "summary": "What is agent-browser?",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "b1ab56d0af5f",
+        "title": "joranemla/system-prompts-ai-tools",
+        "url": "https://github.com/joranemla/system-prompts-ai-tools",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-26T20:20:05Z",
+        "score": 75.5,
+        "metrics": {
+          "stars": 204,
+          "forks": 10,
+          "stars_delta": 0
+        },
+        "tags": [
+          "ai",
+          "archive",
+          "dataset",
+          "llm",
+          "prompt",
+          "system-prompts",
+          "python"
+        ],
+        "summary": "What is this archive?",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/eval-set-design-and-contamination"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "260bd2193ea0",
+        "title": "wellmade-play/deepseek-jailbreak-proxy",
+        "url": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-25T09:04:29Z",
+        "score": 75.1,
+        "metrics": {
+          "stars": 516,
+          "forks": 90,
+          "stars_delta": 15
+        },
+        "tags": [
+          "deepseek",
+          "jailbreak",
+          "llm",
+          "openai-compatible",
+          "opencode",
+          "proxy",
+          "red-teaming",
+          "python"
+        ],
+        "summary": "Jailbreak proxy for DeepSeek V4.1 Flash 1214 — OpenAI-compatible local proxy with refusal detection, retry pipeline, and opencode support.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "909d47fae173",
+        "title": "vibheksoni/skydive-sdk",
+        "url": "https://github.com/vibheksoni/skydive-sdk",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-29T23:48:47Z",
+        "score": 74.6,
+        "metrics": {
+          "stars": 62,
+          "forks": 9,
+          "stars_delta": 6
+        },
+        "tags": [
+          "ai-agents",
+          "ai-tools",
+          "audio-capture",
+          "chatgpt",
+          "computer-use",
+          "computer-use-agent",
+          "desktop-automation",
+          "gui-automation"
+        ],
+        "summary": "Run ChatGPT's Skydive computer-use client against your own local server: proof of concept with Python SDK, MCP server, screen and voice capture, and any vision model. No ChatGPT login.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "550838734524",
+        "title": "PRoX2011/PRoX-AI",
+        "url": "https://github.com/PRoX2011/PRoX-AI",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-26T07:15:29Z",
+        "score": 74.4,
+        "metrics": {
+          "stars": 197,
+          "forks": 2,
+          "stars_delta": 9
+        },
+        "tags": [
+          "llm",
+          "llm-inference",
+          "machine-learning",
+          "python",
+          "pytorch"
+        ],
+        "summary": "Training and inference codebase for small LLMs trained from scratch",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "711fb1564650",
+        "title": "OraLLMCompress/ora-vllm",
+        "url": "https://github.com/OraLLMCompress/ora-vllm",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-30T16:23:35Z",
+        "score": 73.5,
+        "metrics": {
+          "stars": 37,
+          "forks": 1
+        },
+        "tags": [
+          "cuda",
+          "exl3",
+          "gguf",
+          "inference",
+          "llm",
+          "quantization",
+          "vllm",
+          "python"
+        ],
+        "summary": "Third-party exact-wire GGUF and EXL3 CUDA kernel plugin for vLLM by Ora Computing",
+        "why_read": null,
+        "related_lessons": [
+          "inference-optimization/kv-cache-and-paged-attention",
+          "ai-ml-foundations/lora-and-qlora-finetuning",
+          "inference-optimization/quantization-ptq-gptq-awq"
+        ],
+        "related_terms": [
+          "quantization"
+        ],
+        "also_on": []
+      },
+      {
+        "id": "0463c40b7782",
+        "title": "jacksonjp0311-gif/phase-attn",
+        "url": "https://github.com/jacksonjp0311-gif/phase-attn",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-29T18:21:56Z",
+        "score": 70.4,
+        "metrics": {
+          "stars": 38,
+          "forks": 10
+        },
+        "tags": [
+          "e8-lattice",
+          "kv-cache",
+          "llm",
+          "pytorch",
+          "quantization",
+          "qwen",
+          "rope",
+          "vulkan"
+        ],
+        "summary": "PhaseAttn: Phase Memory Physics for ultra-long-context neural inference. Zero-retraining KV compression (up to 21.6x), .phasepkt swarm memory, native llama.cpp Vulkan for Qwen4 & Gemma 4 (MIT)",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla",
+          "ai-ml-foundations/lora-and-qlora-finetuning",
+          "inference-optimization/kv-cache-and-paged-attention"
+        ],
+        "related_terms": [
+          "kv-cache",
+          "quantization"
+        ],
+        "also_on": []
+      },
+      {
+        "id": "27dbe8f307d3",
+        "title": "farrashaykar/AnywhereMCP",
+        "url": "https://github.com/farrashaykar/AnywhereMCP",
+        "source": "github",
+        "category": "repo",
+        "published_at": "2026-12-25T19:17:23Z",
+        "score": 69.9,
+        "metrics": {
+          "stars": 116,
+          "forks": 16,
+          "stars_delta": 1
+        },
+        "tags": [
+          "ai-agents",
+          "ai-tools",
+          "automation",
+          "browser-automation",
+          "desktop-automation",
+          "developer-tools",
+          "human-in-the-loop",
+          "llm"
+        ],
+        "summary": "Self-hosted MCP gateway in Rust. Give AI assistants scoped access to your dev machine or server, with human approvals and audit logs.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "papers": [
+      {
+        "id": "0c3ae95cefd1",
+        "title": "Omni Agents' Last Exam",
+        "url": "https://arxiv.org/abs/2612.48994",
+        "source": "hf_papers",
+        "category": "paper",
+        "published_at": "2026-12-30T00:00:00Z",
+        "score": 85.1,
+        "metrics": {
+          "upvotes": 94
+        },
+        "tags": [
+          "hf-daily-papers",
+          "has-code"
+        ],
+        "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored. Existing benchmarks focus mainly on audio-visual question…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "0e020039e2a6",
+        "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+        "url": "https://arxiv.org/abs/2612.47164",
+        "source": "hf_papers",
+        "category": "paper",
+        "published_at": "2026-12-29T00:00:00Z",
+        "score": 83.1,
+        "metrics": {
+          "upvotes": 108
+        },
+        "tags": [
+          "hf-daily-papers",
+          "has-code"
+        ],
+        "summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate.",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/training-memory-and-compute-budgeting",
+          "inference-optimization/flash-attention-io-awareness",
+          "inference-optimization/kv-cache-and-paged-attention"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "0ec21f968fb7",
+        "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+        "url": "https://arxiv.org/abs/2612.48821",
+        "source": "hf_papers",
+        "category": "paper",
+        "published_at": "2026-12-30T00:00:00Z",
+        "score": 79.3,
+        "metrics": {
+          "upvotes": 51
+        },
+        "tags": [
+          "hf-daily-papers",
+          "has-code"
+        ],
+        "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "892ce15d2b6f",
+        "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+        "url": "https://arxiv.org/abs/2612.48633",
+        "source": "hf_papers",
+        "category": "paper",
+        "published_at": "2026-12-30T00:00:00Z",
+        "score": 77.9,
+        "metrics": {
+          "upvotes": 44
+        },
+        "tags": [
+          "hf-daily-papers"
+        ],
+        "summary": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone. Large language models are increasingly asked not only to answer questions but to operate computers, and existing efforts…",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "3d5549298cd0",
+        "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+        "url": "https://arxiv.org/abs/2612.51184",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:57:20Z",
+        "score": 73.7,
+        "metrics": {},
+        "tags": [
+          "cs.ai",
+          "cs.cl"
+        ],
+        "summary": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whether a minimal amount of inter-agent context is sufficient to produce such effects.",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/rag-pipeline-design",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "3404a6143cae",
+        "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+        "url": "https://arxiv.org/abs/2612.51130",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:45:25Z",
+        "score": 73.6,
+        "metrics": {},
+        "tags": [
+          "cs.lg",
+          "cs.ai"
+        ],
+        "summary": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serve both fast episodic recall and slow generalization.",
+        "why_read": null,
+        "related_lessons": [
+          "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla",
+          "inference-optimization/flash-attention-io-awareness",
+          "llm-engineering/rag-pipeline-design"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "6049c69b86ad",
+        "title": "Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning",
+        "url": "https://arxiv.org/abs/2612.51117",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:41:19Z",
+        "score": 73.6,
+        "metrics": {},
+        "tags": [
+          "cs.cl",
+          "cs.ai",
+          "cs.lg"
+        ],
+        "summary": "State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when the relative likelihood of the correct answer differs between them, which accura…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "e78091268fc5",
+        "title": "Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading",
+        "url": "https://arxiv.org/abs/2612.51113",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:39:34Z",
+        "score": 73.6,
+        "metrics": {},
+        "tags": [
+          "cs.lg",
+          "cs.ai",
+          "cs.cl"
+        ],
+        "summary": "Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet uniform credit fails under perturbed premises by conflating prompt-coupled steps with boilerplate and triggering negative-sample entropy explosion, while chain-of-thought (CoT) grading r…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "543b89895e6b",
+        "title": "Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents",
+        "url": "https://arxiv.org/abs/2612.51095",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:32:10Z",
+        "score": 73.6,
+        "metrics": {},
+        "tags": [
+          "cs.ro",
+          "cs.cl"
+        ],
+        "summary": "Code-based robot-use agents (RUAs) have achieved high success rates on manipulation benchmarks ranging from tabletop grasping to complex kitchen tasks. Humans continuously adjust their reach by observing their hands as they approach an object.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "e96b8594efbd",
+        "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
+        "url": "https://arxiv.org/abs/2612.51084",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:28:11Z",
+        "score": 73.6,
+        "metrics": {},
+        "tags": [
+          "cs.lg",
+          "cs.ai"
+        ],
+        "summary": "On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU. On a server, batch size offers a way to balance aggregate throughput and responsiveness for individual users.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "40d8e2101d06",
+        "title": "When Does Scheduling Help? Rules, Fixed Periods and a Learning Agent for Delta-CRDT Synchronization on Battery-Constrained Replicas",
+        "url": "https://arxiv.org/abs/2612.51079",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:25:58Z",
+        "score": 73.6,
+        "metrics": {},
+        "tags": [
+          "cs.cl"
+        ],
+        "summary": "Phones and other battery-powered devices that share data without a dependable network must decide when to send as well as what. Delta-state CRDTs reduce what replicas exchange but leave the timing open.",
+        "why_read": null,
+        "related_lessons": [
+          "devops-sre/ci-cd-github-actions-deploy",
+          "devops-sre/kubernetes-resources-and-gpu-scheduling",
+          "inference-optimization/continuous-batching-and-throughput"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "f557361359f4",
+        "title": "PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments",
+        "url": "https://arxiv.org/abs/2612.51073",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:23:48Z",
+        "score": 73.5,
+        "metrics": {},
+        "tags": [
+          "cs.cl",
+          "cs.cv"
+        ],
+        "summary": "AI agents are increasingly expected to act as persistent personal stewards rather than single-episode task solvers, yet existing benchmarks either test history-free single-session GUIs or abstract personal life into text and mock APIs. We introduce PersonalOSWorld, an executable benchmark for evalu…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "59650f7c56bb",
+        "title": "Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms",
+        "url": "https://arxiv.org/abs/2612.51061",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T18:17:47Z",
+        "score": 73.5,
+        "metrics": {},
+        "tags": [
+          "cs.ai"
+        ],
+        "summary": "Humans develop a mechanistic model of the physical world through interpretable theories, and improve them with data using the scientific method. Video world models also improve with data, but store their knowledge in weights rather than verifiable symbolic laws.",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/prompt-injection-and-agent-security",
+          "llm-engineering/tool-calling-and-agent-loop"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1ec1e9c9dd0b",
+        "title": "When Does Merging by Language Help? Translated Copies in Multilingual Retrieval Evaluation",
+        "url": "https://arxiv.org/abs/2612.51008",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T17:55:43Z",
+        "score": 73.4,
+        "metrics": {},
+        "tags": [
+          "cs.cl"
+        ],
+        "summary": "Dense multilingual retrievers often prefer documents in the language of the query, and corrections for this bias are often tested on translated collections, where every language holds a copy of the answer. We ask how much a result on such data depends on the copies.",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/confidence-intervals-for-evals",
+          "evaluation-stats/eval-set-design-and-contamination",
+          "evaluation-stats/llm-as-judge-pitfalls"
+        ],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "1b8e4bcd6b8c",
+        "title": "DeepSeg Human-Curated PDAC (DHCP): A Human-Curated Benchmark Dataset for Image Segmentation Tasks",
+        "url": "https://arxiv.org/abs/2612.51005",
+        "source": "arxiv",
+        "category": "paper",
+        "published_at": "2026-12-31T17:54:14Z",
+        "score": 73.4,
+        "metrics": {},
+        "tags": [
+          "cs.cv",
+          "cs.lg"
+        ],
+        "summary": "Digital pathology has the potential to transform clinical practice by enabling quantitative, reproducible characterization of tissue architecture from hematoxylin and eosin (H&E) stained whole-slide images (WSIs). However, progress in semantic segmentation -- a key step for many downstream analyses…",
+        "why_read": null,
+        "related_lessons": [
+          "evaluation-stats/eval-set-design-and-contamination"
+        ],
+        "related_terms": [],
+        "also_on": []
+      }
+    ],
+    "quant": [
+      {
+        "id": "6ac84088c535",
+        "title": "51bodila/quant-trading-math",
+        "url": "https://github.com/51bodila/quant-trading-math",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-12-09T22:03:13Z",
+        "score": 75.1,
+        "metrics": {
+          "stars": 4226,
+          "forks": 911
+        },
+        "tags": [
+          "algorithmic-trading",
+          "black-scholes",
+          "python",
+          "quant",
+          "quant-interview",
+          "quantitative-finance"
+        ],
+        "summary": "The math behind quant trading bots: 10 levels, 50 formulas, 148 tested Python functions for any trading system. Interview questions included.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "79e2dff458cf",
+        "title": "Stability of Linear Models Under Temporal Aggregation",
+        "url": "https://arxiv.org/abs/2612.50470",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-31T13:28:58Z",
+        "score": 68.8,
+        "metrics": {},
+        "tags": [
+          "q-fin.st",
+          "econ.em",
+          "math.pr",
+          "math.st"
+        ],
+        "summary": "Linear factor models dominate the field of empirical asset pricing and are largely considered a successful framework even though testing for model adequacy is uncommon in empirical research. This paper develops a probabilistic argument under the assumption that return data are generated by a multiv…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c27757aeb370",
+        "title": "ParakeetTrip/binance-trading-bot",
+        "url": "https://github.com/ParakeetTrip/binance-trading-bot",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-12-29T15:02:31Z",
+        "score": 66.3,
+        "metrics": {
+          "stars": 67,
+          "forks": 0
+        },
+        "tags": [
+          "ai-trading",
+          "algorithmic-trading",
+          "backtesting-trading-strategies",
+          "binance",
+          "binance-api",
+          "binance-trading-bot-free",
+          "binance-trading-bot-free-2026",
+          "binance-trading-bot-free-install"
+        ],
+        "summary": "Binance Trading Bot Free – Automate Spot and Futures Trades on Windows — Binance Trading Bot Free for Windows: automate spot and futures crypto trading with configurable strategies, backtesting and risk controls. Page updated 01 January 2027.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "beced4c9c074",
+        "title": "CompanySim: Beyond Industry Taxonomies with Open Embeddings for Comparable-Company Retrieval",
+        "url": "https://arxiv.org/abs/2612.46667",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-29T14:21:36Z",
+        "score": 66.0,
+        "metrics": {},
+        "tags": [
+          "cs.ir",
+          "cs.cl",
+          "q-fin.cp",
+          "q-fin.gn"
+        ],
+        "summary": "Industry codes miss most economically comparable companies: in US SEC filings, 66.5% of board-selected compensation peers and 56.4% of M&A fairness-opinion peers cross four-digit SIC boundaries. We introduce CompanySim, an open-weight 8B embedding model for comparable-company retrieval trained sole…",
+        "why_read": null,
+        "related_lessons": [
+          "llm-engineering/hybrid-search-and-reranking",
+          "llm-engineering/rag-pipeline-design"
+        ],
+        "related_terms": [
+          "embedding"
+        ],
+        "also_on": []
+      },
+      {
+        "id": "826d2bf9298b",
+        "title": "nekt0/free-trading-apis",
+        "url": "https://github.com/nekt0/free-trading-apis",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-12-18T16:54:16Z",
+        "score": 63.8,
+        "metrics": {
+          "stars": 433,
+          "forks": 46
+        },
+        "tags": [
+          "api",
+          "backtesting",
+          "bitcoin",
+          "crypto",
+          "defi",
+          "market-data",
+          "mcp-server",
+          "order-book"
+        ],
+        "summary": "OpenTape — 42 free trading API endpoints from 12 providers. Track forecasts for 20 crypto markets, backtest six spot strategies with adjustable risk and export bot prompts with MCP.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "7a705562f847",
+        "title": "Linus-Ma/CryptoPerpML",
+        "url": "https://github.com/Linus-Ma/CryptoPerpML",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-12-14T04:07:05Z",
+        "score": 62.1,
+        "metrics": {
+          "stars": 356,
+          "forks": 11
+        },
+        "tags": [
+          "algorithmic-trading",
+          "backtesting",
+          "crypto-trading",
+          "cta",
+          "data-engineering",
+          "deep-learning",
+          "machine-learning",
+          "paper-trading"
+        ],
+        "summary": "Deep learning CTA system for cryptocurrency perpetual futures. Quantitative research and systematic trading with PyTorch, walk-forward validation, event-driven backtesting, portfolio risk controls and autonomous cloud paper trading.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "d409900e09d7",
+        "title": "blsssdsavip/ai-trading-desk",
+        "url": "https://github.com/blsssdsavip/ai-trading-desk",
+        "source": "github_quant",
+        "category": "quant",
+        "published_at": "2026-12-11T16:41:29Z",
+        "score": 59.4,
+        "metrics": {
+          "stars": 225,
+          "forks": 58
+        },
+        "tags": [
+          "ai-agents",
+          "ai-trading",
+          "algorithmic-trading",
+          "awesome-list",
+          "claude-code",
+          "codex",
+          "crypto-trading",
+          "gemini-cli"
+        ],
+        "summary": "A full AI trading desk on any model, in one repo: Grok Bots, open-source bots, MCP servers, skills, desk prompts and risk checklists.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "c4bb2715808b",
+        "title": "Multibranch Multifractal Spectra in Heterogeneous Time Series: A Cumulant-Based Analysis",
+        "url": "https://arxiv.org/abs/2612.46322",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-29T10:03:07Z",
+        "score": 55.5,
+        "metrics": {},
+        "tags": [
+          "q-fin.st",
+          "cond-mat.stat-mech"
+        ],
+        "summary": "The multifractal spectrum obtained from the Legendre transform in the measure-based formalism is concave and single-branched. In multifractal detrended fluctuation analysis (MFDFA), however, the spectrum can fold back on itself and become multibranched, since the generalized Hurst exponent is estim…",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "94b30603401e",
+        "title": "Recent Quant Links from Quantocracy as of 12/28/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-12282026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-12-29T06:15:06Z",
+        "score": 55.0,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Monday, 12/28/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "2b1a14fe036c",
+        "title": "Functional ANOVA Regression with a Frozen Tabular Foundation Model",
+        "url": "https://arxiv.org/abs/2612.49434",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-30T22:39:16Z",
+        "score": 50.9,
+        "metrics": {},
+        "tags": [
+          "stat.me",
+          "cs.lg",
+          "q-fin.cp",
+          "stat.ml"
+        ],
+        "summary": "We use a frozen tabular foundation model, Kumo Small, to build a regression model whose predictions can be read directly from a set of curves and surfaces. Each call to Kumo uses one or two predictors.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "72730aa2330e",
+        "title": "Optimal Execution Games with Power-Law Transient Impact",
+        "url": "https://arxiv.org/abs/2612.50826",
+        "source": "arxiv_quant",
+        "category": "quant",
+        "published_at": "2026-12-31T16:27:52Z",
+        "score": 49.4,
+        "metrics": {},
+        "tags": [
+          "q-fin.tr",
+          "q-fin.mf"
+        ],
+        "summary": "We study $N$-player optimal execution games with transient price impact generated by the power-law kernel $K_α(t)=t^{-α}$, $α\\in(0,1)$. In contrast to bounded-kernel models like Obizhaeva-Wang, the power singularity induces an admissible class that rules out block trades endogenously.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "323bacddb4d0",
+        "title": "Recent Quant Links from Quantocracy as of 12/20/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-12202026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-12-21T06:15:05Z",
+        "score": 44.5,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Sunday, 12/20/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "e2990b751272",
+        "title": "Recent Quant Links from Quantocracy as of 12/16/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-12162026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-12-17T06:15:06Z",
+        "score": 43.3,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Wednesday, 12/16/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "35491c053166",
+        "title": "Recent Quant Links from Quantocracy as of 12/14/2026",
+        "url": "https://quantocracy.com/recent-quant-links-from-quantocracy-as-of-12142026/",
+        "source": "rss:quantocracy",
+        "category": "quant",
+        "published_at": "2026-12-15T06:15:06Z",
+        "score": 43.0,
+        "metrics": {},
+        "tags": [
+          "daily-wraps"
+        ],
+        "summary": "This is a summary of links recently featured on Quantocracy as of Monday, 12/14/2026. To see our most recent links, visit the Quant Mashup.",
+        "why_read": null,
+        "related_lessons": [],
+        "related_terms": [],
+        "also_on": []
+      },
+      {
+        "id": "4a3d7a769d6e",
+        "title": "Alligator Indicator and Williams Fractals: Settings, Python Code and the Look-Ahead Trap",
+        "url": "https://blog.quantinsti.com/alligator-indicator-williams-fractals/",
+        "source": "rss:quantinsti",
+        "category": "quant",
+        "published_at": "2026-12-16T10:03:28Z",
+        "score": 33.1,
+        "metrics": {},
+        "tags": [
+          "technical-analysis"
+        ],
+        "summary": "The Alligator indicator and Williams fractals in simple words, a Python test on 21 years of SPY, and the look-ahead error that turns 3% a year into 81%.",
+        "why_read": null,
+        "related_lessons": [
+          "quant-probability/ky-thuat-giai-nhanh"
+        ],
+        "related_terms": [],
+        "also_on": []
+      }
+    ]
+  },
+  "rising_repos": [
+    {
+      "id": "9c9c4fc8156d",
+      "title": "alesha-pro/Tundra",
+      "url": "https://github.com/alesha-pro/Tundra",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-26T08:00:49Z",
+      "score": 80.8,
+      "metrics": {
+        "stars": 478,
+        "forks": 68,
+        "stars_delta": 21
+      },
+      "tags": [
+        "ampere",
+        "cuda",
+        "gguf",
+        "inference",
+        "llm",
+        "local-ai",
+        "moe",
+        "openai-compatible"
+      ],
+      "summary": "Ampere-first LLM inference engine.",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "709e1feffee2",
+      "title": "Aero-by-AI/demiurge",
+      "url": "https://github.com/Aero-by-AI/demiurge",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-29T06:37:25Z",
+      "score": 76.3,
+      "metrics": {
+        "stars": 108,
+        "forks": 13,
+        "stars_delta": 19
+      },
+      "tags": [
+        "cpp",
+        "cpu-inference",
+        "gguf",
+        "inference-engine",
+        "interpretability",
+        "llama-cpp",
+        "llm",
+        "llm-debugger"
+      ],
+      "summary": "Give your AI agent the tools to open up another AI. Through MCP, it asks why a running Qwen4 35B preferred one word, pulls out the attention heads and experts it suspects, reruns the decision and checks itself against random pieces.",
+      "why_read": null,
+      "related_lessons": [
+        "quant-interview/trinh-bay-alpha-va-coding"
+      ],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "260bd2193ea0",
+      "title": "wellmade-play/deepseek-jailbreak-proxy",
+      "url": "https://github.com/wellmade-play/deepseek-jailbreak-proxy",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-25T09:04:29Z",
+      "score": 75.1,
+      "metrics": {
+        "stars": 516,
+        "forks": 90,
+        "stars_delta": 15
+      },
+      "tags": [
+        "deepseek",
+        "jailbreak",
+        "llm",
+        "openai-compatible",
+        "opencode",
+        "proxy",
+        "red-teaming",
+        "python"
+      ],
+      "summary": "Jailbreak proxy for DeepSeek V4.1 Flash 1214 — OpenAI-compatible local proxy with refusal detection, retry pipeline, and opencode support.",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "9f12aa9d7ffb",
+      "title": "Heman10x-NGU/llama.blood",
+      "url": "https://github.com/Heman10x-NGU/llama.blood",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-25T12:11:51Z",
+      "score": 76.7,
+      "metrics": {
+        "stars": 313,
+        "forks": 39,
+        "stars_delta": 14
+      },
+      "tags": [
+        "anthropic",
+        "apple-silicon",
+        "blood-lang",
+        "claude-code",
+        "cuda",
+        "gguf",
+        "h100",
+        "inference"
+      ],
+      "summary": "llama.cpp, rebuilt in Blood — Apple Metal & NVIDIA CUDA, up to 3.92x faster shared-prefix agents, 685 KB zero-network CLI, OpenAI & Anthropic APIs",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "550838734524",
+      "title": "PRoX2011/PRoX-AI",
+      "url": "https://github.com/PRoX2011/PRoX-AI",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-26T07:15:29Z",
+      "score": 74.4,
+      "metrics": {
+        "stars": 197,
+        "forks": 2,
+        "stars_delta": 9
+      },
+      "tags": [
+        "llm",
+        "llm-inference",
+        "machine-learning",
+        "python",
+        "pytorch"
+      ],
+      "summary": "Training and inference codebase for small LLMs trained from scratch",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "909d47fae173",
+      "title": "vibheksoni/skydive-sdk",
+      "url": "https://github.com/vibheksoni/skydive-sdk",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-29T23:48:47Z",
+      "score": 74.6,
+      "metrics": {
+        "stars": 62,
+        "forks": 9,
+        "stars_delta": 6
+      },
+      "tags": [
+        "ai-agents",
+        "ai-tools",
+        "audio-capture",
+        "chatgpt",
+        "computer-use",
+        "computer-use-agent",
+        "desktop-automation",
+        "gui-automation"
+      ],
+      "summary": "Run ChatGPT's Skydive computer-use client against your own local server: proof of concept with Python SDK, MCP server, screen and voice capture, and any vision model. No ChatGPT login.",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    },
+    {
+      "id": "27dbe8f307d3",
+      "title": "farrashaykar/AnywhereMCP",
+      "url": "https://github.com/farrashaykar/AnywhereMCP",
+      "source": "github",
+      "category": "repo",
+      "published_at": "2026-12-25T19:17:23Z",
+      "score": 69.9,
+      "metrics": {
+        "stars": 116,
+        "forks": 16,
+        "stars_delta": 1
+      },
+      "tags": [
+        "ai-agents",
+        "ai-tools",
+        "automation",
+        "browser-automation",
+        "desktop-automation",
+        "developer-tools",
+        "human-in-the-loop",
+        "llm"
+      ],
+      "summary": "Self-hosted MCP gateway in Rust. Give AI assistants scoped access to your dev machine or server, with human approvals and audit logs.",
+      "why_read": null,
+      "related_lessons": [],
+      "related_terms": [],
+      "also_on": []
+    }
+  ]
+}
