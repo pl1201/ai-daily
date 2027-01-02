@@ -1,7 +1,13 @@
 {
   "schema_version": 1,
-  "latest": "2027-01-01",
+  "latest": "2027-01-02",
   "days": [
+    {
+      "date": "2027-01-02",
+      "items": 70,
+      "sources_failed": [],
+      "lesson": "ai-ml-foundations/attention-variants-mha-mqa-gqa-mla"
+    },
     {
       "date": "2027-01-01",
       "items": 67,
